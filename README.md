@@ -35,6 +35,15 @@ Tailspin Financial are fictitious.*
 
 ![One request, three possible paths](screenshots/process-overview.png)
 
+## Watch the demo
+
+[![Watch the 2½-minute demo](screenshots/demo-video-poster.png)](docs/video/transfer-out-agent-demo.mp4)
+
+A 2½-minute walkthrough: a scanned form goes to the Transfer-Out Agent, the good-order check flags what's missing,
+the fix-up email is drafted, and the request moves through the process in the Transfer Workbench.
+Select the image to play it ([`docs/video/transfer-out-agent-demo.mp4`](docs/video/transfer-out-agent-demo.mp4)),
+or download it from the [latest release](../../releases/latest).
+
 ---
 
 ## What it does
@@ -96,6 +105,8 @@ The agent's instructions and skills are in [`agent/`](agent) for reference.
 
 ### The Transfer Workbench
 
+![The Transfer Workbench](screenshots/workbench.png)
+
 A single generative page for the people in the loop:
 - **Queue**: filters and search, with each request's route, status and process stage.
 - **Process stepper**: shows where the selected request is.
@@ -117,6 +128,7 @@ agent/         Transfer-Out Agent instructions and skills (readable copy)
 data/          Client accounts to import for the demo (CSV)
 demo-forms/    Scanned-look sample transfer forms: three scenarios × three sets (A, B, C)
 docs/deck/     Four-slide executive overview to present before the demo (.pptx and .pdf)
+docs/video/    2½-minute demo recording (.mp4)
 screenshots/   Images used in this README
 ```
 
