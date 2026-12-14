@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="msse_OpsAnalystEmail">
+  <description default="Who approves exception outreach drafts.">
+    <label description="Who approves exception outreach drafts." languagecode="1033" />
+  </description>
+  <displayname default="Ops Analyst Email">
+    <label description="Ops Analyst Email" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

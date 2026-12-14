@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{0055ee7a-a381-43e3-aaaf-6faa4e6c26e2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="msse_name" select="1" icon="1" preview="1">
+        <row name="result" id="msse_transferrequestid">
+          <cell name="msse_requestnumber" width="100" />
+          <cell name="msse_transferamount" width="120" />
+          <cell name="msse_route" width="140" />
+          <cell name="msse_status" width="180" />
+          <cell name="msse_goodorderstatus" width="140" />
+          <cell name="msse_receivedon" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="msse_transferrequest">
+          <attribute name="msse_requestnumber" />
+          <attribute name="msse_transferamount" />
+          <attribute name="msse_route" />
+          <attribute name="msse_status" />
+          <attribute name="msse_goodorderstatus" />
+          <attribute name="msse_receivedon" />
+          <attribute name="msse_transferrequestid" />
+          <order attribute="msse_receivedon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Transfer Request Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

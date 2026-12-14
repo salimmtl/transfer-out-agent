@@ -1,0 +1,1845 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "type": "string",
+                  "description": "Email or Chat"
+                },
+                "submitterEmail": {
+                  "type": "string",
+                  "description": "Email of the person who submitted the form; receives the completion confirmation"
+                },
+                "clientName": {
+                  "type": "string",
+                  "description": "Client name exactly as written on the form"
+                },
+                "sinLast3": {
+                  "type": "string",
+                  "description": "Last 3 digits of the SIN on the form, or empty"
+                },
+                "accountNumber": {
+                  "type": "string",
+                  "description": "Account number at the relinquishing institution (Woodgrove Bank), e.g. WG-4471203"
+                },
+                "formType": {
+                  "type": "string",
+                  "description": "CA56 (non-registered form), CA63 (registered form) or Unknown"
+                },
+                "accountType": {
+                  "type": "string",
+                  "description": "Registered type ticked on the form: TFSA, RRSP, Spousal RRSP, RRIF, LIRA, LIF, RESP, or Non-registered for a CA56 form"
+                },
+                "receivingInstitution": {
+                  "type": "string",
+                  "description": "Firm receiving the assets"
+                },
+                "receivingAccountNumber": {
+                  "type": "string",
+                  "description": "Client account number at the receiving firm"
+                },
+                "transferMethod": {
+                  "type": "string",
+                  "description": "All in cash, All in kind, Mixed, Partial or Not specified"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "CAD, USD, All or Not specified"
+                },
+                "amount": {
+                  "type": "number",
+                  "description": "Total amount to transfer in CAD"
+                },
+                "signaturePresent": {
+                  "type": "boolean",
+                  "description": "True if the account holder signature box is signed"
+                },
+                "signatureDate": {
+                  "type": "string",
+                  "description": "Signature date as YYYY-MM-DD, or empty if the date box is blank"
+                },
+                "lowestConfidence": {
+                  "type": "number",
+                  "description": "Lowest confidence (0-1) across the extracted key fields"
+                },
+                "extractionJson": {
+                  "type": "string",
+                  "description": "The full extraction result as JSON text"
+                }
+              },
+              "required": [
+                "channel",
+                "submitterEmail",
+                "clientName",
+                "accountNumber",
+                "formType",
+                "accountType",
+                "transferMethod",
+                "currency",
+                "amount",
+                "signaturePresent",
+                "signatureDate",
+                "lowestConfidence"
+              ]
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Process transfer request",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "When an agent calls the flow",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "Skills",
+                          "operationName": "SkillsButton",
+                          "kind": "Skills",
+                          "inputs": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "channel": {
+                                  "type": "string",
+                                  "description": "Email or Chat",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Channel",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "submitterEmail": {
+                                  "type": "string",
+                                  "description": "Email of the person who submitted the form; receives the completion confirmation",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Submitter Email",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "clientName": {
+                                  "type": "string",
+                                  "description": "Client name exactly as written on the form",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Client Name",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "sinLast3": {
+                                  "type": "string",
+                                  "description": "Last 3 digits of the SIN on the form, or empty",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Sin Last3",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "accountNumber": {
+                                  "type": "string",
+                                  "description": "Account number at the relinquishing institution (Woodgrove Bank), e.g. WG-4471203",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Account Number",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "formType": {
+                                  "type": "string",
+                                  "description": "CA56 (non-registered form), CA63 (registered form) or Unknown",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Form Type",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "accountType": {
+                                  "type": "string",
+                                  "description": "Registered type ticked on the form: TFSA, RRSP, Spousal RRSP, RRIF, LIRA, LIF, RESP, or Non-registered for a CA56 form",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Account Type",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "receivingInstitution": {
+                                  "type": "string",
+                                  "description": "Firm receiving the assets",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Receiving Institution",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "receivingAccountNumber": {
+                                  "type": "string",
+                                  "description": "Client account number at the receiving firm",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Receiving Account Number",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "transferMethod": {
+                                  "type": "string",
+                                  "description": "All in cash, All in kind, Mixed, Partial or Not specified",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Transfer Method",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "currency": {
+                                  "type": "string",
+                                  "description": "CAD, USD, All or Not specified",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Currency",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "amount": {
+                                  "type": "number",
+                                  "description": "Total amount to transfer in CAD",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Amount",
+                                  "x-ms-content-hint": "NUMBER"
+                                },
+                                "signaturePresent": {
+                                  "type": "boolean",
+                                  "description": "True if the account holder signature box is signed",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Signature Present",
+                                  "x-ms-content-hint": "BOOLEAN"
+                                },
+                                "signatureDate": {
+                                  "type": "string",
+                                  "description": "Signature date as YYYY-MM-DD, or empty if the date box is blank",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Signature Date",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "lowestConfidence": {
+                                  "type": "number",
+                                  "description": "Lowest confidence (0-1) across the extracted key fields",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Lowest Confidence",
+                                  "x-ms-content-hint": "NUMBER"
+                                },
+                                "extractionJson": {
+                                  "type": "string",
+                                  "description": "The full extraction result as JSON text",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Extraction Json",
+                                  "x-ms-content-hint": "TEXT"
+                                }
+                              },
+                              "required": [
+                                "channel",
+                                "submitterEmail",
+                                "clientName",
+                                "accountNumber",
+                                "formType",
+                                "accountType",
+                                "transferMethod",
+                                "currency",
+                                "amount",
+                                "signaturePresent",
+                                "signatureDate",
+                                "lowestConfidence"
+                              ]
+                            }
+                          },
+                          "displayName": "When an agent calls the flow"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "List Policy",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "ListRecords",
+                        "parameters": {
+                          "entityName": "environmentvariabledefinitions",
+                          "$select": "schemaname,defaultvalue",
+                          "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+                          "$filter": "startswith(schemaname,'msse_')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "List_Policy"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Initialize Maps",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-2",
+                            "variableName": "Maps",
+                            "mode": "initialize",
+                            "type": "object",
+                            "value": "{\"accountType\":{\"TFSA\":677310000,\"RRSP\":677310001,\"Spousal RRSP\":677310002,\"RRIF\":677310003,\"LIRA\":677310004,\"LIF\":677310005,\"RESP\":677310006,\"Non-registered\":677310007},\"channel\":{\"Email\":677310000,\"Chat\":677310001},\"formType\":{\"CA56\":677310000,\"CA63\":677310001,\"Unknown\":677310002},\"method\":{\"All in cash\":677310000,\"All in kind\":677310001,\"Mixed\":677310002,\"Partial\":677310003,\"Not specified\":677310004},\"currency\":{\"CAD\":677310000,\"USD\":677310001,\"All\":677310002,\"Not specified\":677310003}}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Initialize Reason_Labels",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-3",
+                            "variableName": "Reason_Labels",
+                            "mode": "initialize",
+                            "type": "array",
+                            "value": "[\"Account not found\",\"Client name or SIN does not match the account\",\"Missing signature\",\"Missing signature date\",\"Wrong form for the account type on file\",\"Open orders on the account\",\"RRIF minimum payment not yet made\",\"Transfer method or currency not specified\",\"Low-confidence extraction\"]"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f",
+                    "name": "Threshold Var",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "query",
+                        "operationName": "query",
+                        "parameters": {
+                          "from": "@body('List_Policy')?['value']",
+                          "where": "{\"equals\":[\"@item()?['schemaname']\",\"msse_RetentionThreshold\"]}"
+                        },
+                        "displayName": "Threshold_Var",
+                        "description": "Filter an array based on a condition.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79",
+                    "name": "MinConfidence Var",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "query",
+                        "operationName": "query",
+                        "parameters": {
+                          "from": "@body('List_Policy')?['value']",
+                          "where": "{\"equals\":[\"@item()?['schemaname']\",\"msse_MinConfidence\"]}"
+                        },
+                        "displayName": "MinConfidence_Var",
+                        "description": "Filter an array based on a condition.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "Initialize Policy",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-4",
+                            "variableName": "Policy",
+                            "mode": "initialize",
+                            "type": "object",
+                            "value": "{\"threshold\":\"@coalesce(first(first(body('Threshold_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Threshold_Var'))?['defaultvalue'], '50000')\",\"minConfidence\":\"@coalesce(first(first(body('MinConfidence_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('MinConfidence_Var'))?['defaultvalue'], '0.8')\"}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f": [
+                            "Succeeded"
+                          ],
+                          "builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-5",
+                    "name": "List Account",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "ListRecords",
+                        "parameters": {
+                          "entityName": "msse_clientaccounts",
+                          "$filter": "@concat('msse_accountnumber eq ''', replace(trim(coalesce(triggerBody()?['accountNumber'], '')), '''', ''''''), '''')",
+                          "$top": 1
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "List_Account"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-4": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-6",
+                    "name": "Initialize Check_Results",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 3300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-6",
+                            "variableName": "Check_Results",
+                            "mode": "initialize",
+                            "type": "array",
+                            "value": "@createArray(if(empty(body('List_Account')?['value']), 1, 0), if(and(not(empty(body('List_Account')?['value'])), or(not(contains(toLower(coalesce(triggerBody()?['clientName'], '')), toLower(coalesce(first(body('List_Account')?['value'])?['msse_lastname'], '')))), not(contains(toLower(coalesce(triggerBody()?['clientName'], '')), toLower(coalesce(first(body('List_Account')?['value'])?['msse_firstname'], '')))), and(not(empty(coalesce(triggerBody()?['sinLast3'], ''))), not(equals(coalesce(triggerBody()?['sinLast3'], ''), coalesce(first(body('List_Account')?['value'])?['msse_sinlast3'], '')))))), 1, 0), if(equals(triggerBody()?['signaturePresent'], true), 0, 1), if(empty(coalesce(triggerBody()?['signatureDate'], '')), 1, 0), if(and(not(empty(body('List_Account')?['value'])), if(equals(first(body('List_Account')?['value'])?['msse_accounttype'], 677310007), not(equals(triggerBody()?['formType'], 'CA56')), not(equals(triggerBody()?['formType'], 'CA63')))), 1, 0), if(and(not(empty(body('List_Account')?['value'])), equals(first(body('List_Account')?['value'])?['msse_openorders'], true)), 1, 0), if(and(not(empty(body('List_Account')?['value'])), equals(first(body('List_Account')?['value'])?['msse_accounttype'], 677310003), not(equals(first(body('List_Account')?['value'])?['msse_rrifminimumpaid'], true))), 1, 0), if(or(equals(coalesce(triggerBody()?['transferMethod'], 'Not specified'), 'Not specified'), equals(coalesce(triggerBody()?['currency'], 'Not specified'), 'Not specified')), 1, 0), if(less(float(coalesce(triggerBody()?['lowestConfidence'], 0)), float(variables('Policy')?['minConfidence'])), 1, 0))"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-5": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2",
+                    "name": "Failed Checks",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 3700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "query",
+                        "operationName": "query",
+                        "parameters": {
+                          "from": "@range(0, 9)",
+                          "where": "{\"equals\":[\"@variables('Check_Results')[item()]\",1.0]}"
+                        },
+                        "displayName": "Failed_Checks",
+                        "description": "Filter an array based on a condition.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-6": [
+                            "Succeeded"
+                          ],
+                          "node-3": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e",
+                    "name": "Failed Values",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 4100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "select",
+                        "operationName": "select",
+                        "parameters": {
+                          "from": "@body('Failed_Checks')",
+                          "select": "@add(677310000, item())"
+                        },
+                        "displayName": "Failed_Values",
+                        "description": "Transform items in an array by selecting and mapping properties.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0",
+                    "name": "Failed Labels",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 4500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "select",
+                        "operationName": "select",
+                        "parameters": {
+                          "from": "@body('Failed_Checks')",
+                          "select": "@variables('Reason_Labels')?[item()]"
+                        },
+                        "displayName": "Failed_Labels",
+                        "description": "Transform items in an array by selecting and mapping properties.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-7",
+                    "name": "Initialize Decision",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 4900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-7",
+                            "variableName": "Decision",
+                            "mode": "initialize",
+                            "type": "object",
+                            "value": "{\"inGoodOrder\":\"@equals(length(body('Failed_Checks')), 0)\",\"retentionRequired\":\"@and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(variables('Policy')?['threshold'])))\",\"route\":\"@if(not(equals(length(body('Failed_Checks')), 0)), 'Exception outreach', if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(variables('Policy')?['threshold']))), 'Retention', 'Straight-through'))\",\"routeValue\":\"@if(not(equals(length(body('Failed_Checks')), 0)), 677310002, if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(variables('Policy')?['threshold']))), 677310001, 677310000))\",\"status\":\"@if(not(equals(length(body('Failed_Checks')), 0)), 'Awaiting outreach approval', if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(variables('Policy')?['threshold']))), 'Under retention review', 'Approved for processing'))\",\"statusValue\":\"@if(not(equals(length(body('Failed_Checks')), 0)), 677310002, if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(variables('Policy')?['threshold']))), 677310001, 677310004))\",\"reasons\":\"@join(body('Failed_Labels'), '; ')\",\"reasonValues\":\"@join(body('Failed_Values'), ',')\"}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e": [
+                            "Succeeded"
+                          ],
+                          "builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0": [
+                            "Succeeded"
+                          ],
+                          "node-2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-8",
+                    "name": "Create Request",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 5300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "item/msse_name": "@concat('Transfer-out - ', coalesce(triggerBody()?['clientName'], 'Unknown client'))",
+                          "item/msse_channel": "@variables('Maps')?['channel']?[coalesce(triggerBody()?['channel'], 'Chat')]",
+                          "item/msse_submitteremail": "@triggerBody()?['submitterEmail']",
+                          "item/msse_receivedon": "@utcNow()",
+                          "item/msse_targetdate": "@formatDateTime(addDays(utcNow(), 14), 'yyyy-MM-dd')",
+                          "item/msse_status": "@variables('Decision')?['statusValue']",
+                          "item/msse_route": "@variables('Decision')?['routeValue']",
+                          "item/msse_clientnameonform": "@triggerBody()?['clientName']",
+                          "item/msse_sinlast3onform": "@triggerBody()?['sinLast3']",
+                          "item/msse_accountnumberonform": "@triggerBody()?['accountNumber']",
+                          "item/msse_formtype": "@variables('Maps')?['formType']?[coalesce(triggerBody()?['formType'], 'Unknown')]",
+                          "item/msse_accounttypeonform": "@variables('Maps')?['accountType']?[coalesce(triggerBody()?['accountType'], 'Non-registered')]",
+                          "item/msse_receivinginstitution": "@triggerBody()?['receivingInstitution']",
+                          "item/msse_receivingaccountnumber": "@triggerBody()?['receivingAccountNumber']",
+                          "item/msse_transfermethod": "@variables('Maps')?['method']?[coalesce(triggerBody()?['transferMethod'], 'Not specified')]",
+                          "item/msse_currency": "@variables('Maps')?['currency']?[coalesce(triggerBody()?['currency'], 'Not specified')]",
+                          "item/msse_transferamount": "@float(coalesce(triggerBody()?['amount'], 0))",
+                          "item/msse_signaturepresent": "@equals(triggerBody()?['signaturePresent'], true)",
+                          "item/msse_signaturedate": "@if(empty(coalesce(triggerBody()?['signatureDate'], '')), null, triggerBody()?['signatureDate'])",
+                          "item/msse_lowestconfidence": "@float(coalesce(triggerBody()?['lowestConfidence'], 0))",
+                          "item/msse_extractionjson": "@triggerBody()?['extractionJson']",
+                          "item/msse_goodorderstatus": "@if(equals(length(body('Failed_Checks')), 0), 677310001, 677310002)",
+                          "item/msse_nigoreasons": "@if(empty(variables('Decision')?['reasonValues']), null, variables('Decision')?['reasonValues'])",
+                          "item/msse_goodordernotes": "@if(equals(length(body('Failed_Checks')), 0), 'All good-order checks passed.', concat('Failed checks: ', variables('Decision')?['reasons'], '.'))",
+                          "item/msse_retentionrequired": "@variables('Decision')?['retentionRequired']",
+                          "item/msse_amounttransferred": "@if(equals(variables('Decision')?['route'], 'Straight-through'), float(coalesce(triggerBody()?['amount'], 0)), null)"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Create_Request"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-7": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-9",
+                    "name": "Link Account",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 5700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "0",
+                            "name": "Condition 1",
+                            "expression": "{\"not\":[{\"empty\":[\"@body('List_Account')?['value']\"]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:0",
+                          "label": "Condition 1"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-8": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-10",
+                    "name": "Set Client Account",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 6100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@body('Create_Request')?['msse_transferrequestid']",
+                          "item/msse_ClientAccountRef@odata.bind": "@concat('/msse_clientaccounts(', first(body('List_Account')?['value'])?['msse_clientaccountid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Set_Client_Account"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-11",
+                    "name": "Audit Received",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 6100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Request received",
+                          "item/msse_actortype": 677310000,
+                          "item/msse_actor": "Transfer-Out Agent",
+                          "item/msse_decision": "@concat('Form read and submitted via ', coalesce(triggerBody()?['channel'], 'Chat'))",
+                          "item/msse_details": "@coalesce(triggerBody()?['extractionJson'], '')",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', body('Create_Request')?['msse_transferrequestid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Received"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-8": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-12",
+                    "name": "Audit Decision",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 6500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Good-order check and routing",
+                          "item/msse_actortype": 677310002,
+                          "item/msse_actor": "Transfers - Process transfer request",
+                          "item/msse_decision": "@concat(if(variables('Decision')?['inGoodOrder'], 'In good order', 'Not in good order'), ' -> ', variables('Decision')?['route'])",
+                          "item/msse_details": "@concat('Failed checks: ', if(empty(variables('Decision')?['reasons']), 'none', variables('Decision')?['reasons']), '. Amount: ', string(float(coalesce(triggerBody()?['amount'], 0))), '. Retention threshold: ', string(variables('Policy')?['threshold']), '. Minimum confidence: ', string(variables('Policy')?['minConfidence']), '. Account type on file: ', coalesce(first(body('List_Account')?['value'])?['msse_accounttype@OData.Community.Display.V1.FormattedValue'], 'n/a'), '.')",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', body('Create_Request')?['msse_transferrequestid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Decision"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-11": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1",
+                    "name": "Respond",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 6900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "response",
+                        "operationName": "response",
+                        "parameters": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Request Id",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_1": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Request Number",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_2": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Record Url",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_3": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Failed Checks",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_4": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Route",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_5": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Status",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_6": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Client Name On File",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_7": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Account Type On File",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_8": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Client Since",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_9": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Advisor Name",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_10": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Advisor Email",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "text_11": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Client Email",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "boolean": {
+                                "type": "boolean",
+                                "x-ms-dynamically-added": true,
+                                "title": "In Good Order",
+                                "x-ms-content-hint": "BOOLEAN"
+                              },
+                              "boolean_1": {
+                                "type": "boolean",
+                                "x-ms-dynamically-added": true,
+                                "title": "Retention Required",
+                                "x-ms-content-hint": "BOOLEAN"
+                              },
+                              "boolean_2": {
+                                "type": "boolean",
+                                "x-ms-dynamically-added": true,
+                                "title": "Account Found",
+                                "x-ms-content-hint": "BOOLEAN"
+                              },
+                              "number": {
+                                "type": "number",
+                                "x-ms-dynamically-added": true,
+                                "title": "Retention Threshold",
+                                "x-ms-content-hint": "NUMBER"
+                              },
+                              "number_1": {
+                                "type": "number",
+                                "x-ms-dynamically-added": true,
+                                "title": "Amount",
+                                "x-ms-content-hint": "NUMBER"
+                              },
+                              "number_2": {
+                                "type": "number",
+                                "x-ms-dynamically-added": true,
+                                "title": "Market Value",
+                                "x-ms-content-hint": "NUMBER"
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "text_1",
+                              "text_2",
+                              "text_3",
+                              "text_4",
+                              "text_5",
+                              "text_6",
+                              "text_7",
+                              "text_8",
+                              "text_9",
+                              "text_10",
+                              "text_11",
+                              "boolean",
+                              "boolean_1",
+                              "boolean_2",
+                              "number",
+                              "number_1",
+                              "number_2"
+                            ]
+                          },
+                          "body": {
+                            "text": "@body('Create_Request')?['msse_transferrequestid']",
+                            "text_1": "@body('Create_Request')?['msse_requestnumber']",
+                            "text_2": "@concat(first(split(coalesce(body('Create_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', body('Create_Request')?['msse_transferrequestid'])",
+                            "boolean": "@variables('Decision')?['inGoodOrder']",
+                            "text_3": "@variables('Decision')?['reasons']",
+                            "text_4": "@variables('Decision')?['route']",
+                            "text_5": "@variables('Decision')?['status']",
+                            "boolean_1": "@variables('Decision')?['retentionRequired']",
+                            "number": "@float(variables('Policy')?['threshold'])",
+                            "number_1": "@float(coalesce(triggerBody()?['amount'], 0))",
+                            "boolean_2": "@not(empty(body('List_Account')?['value']))",
+                            "text_6": "@coalesce(first(body('List_Account')?['value'])?['msse_name'], '')",
+                            "text_7": "@coalesce(first(body('List_Account')?['value'])?['msse_accounttype@OData.Community.Display.V1.FormattedValue'], '')",
+                            "number_2": "@float(coalesce(first(body('List_Account')?['value'])?['msse_marketvalue'], 0))",
+                            "text_8": "@coalesce(first(body('List_Account')?['value'])?['msse_clientsince'], '')",
+                            "text_9": "@coalesce(first(body('List_Account')?['value'])?['msse_advisorname'], '')",
+                            "text_10": "@coalesce(first(body('List_Account')?['value'])?['msse_advisoremail'], '')",
+                            "text_11": "@coalesce(first(body('List_Account')?['value'])?['msse_clientemail'], '')"
+                          },
+                          "statusCode": 200
+                        },
+                        "displayName": "Respond",
+                        "category": "request",
+                        "categoryDisplayName": "Request",
+                        "kind": "Skills"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-12": [
+                            "Succeeded"
+                          ],
+                          "node-10": [
+                            "Succeeded"
+                          ],
+                          "node-9": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-start-node-2",
+                    "source": "start",
+                    "target": "node-2"
+                  },
+                  {
+                    "id": "edge-start-node-3",
+                    "source": "start",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-1-builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f",
+                    "source": "node-1",
+                    "target": "builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f"
+                  },
+                  {
+                    "id": "edge-node-1-builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79",
+                    "source": "node-1",
+                    "target": "builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79"
+                  },
+                  {
+                    "id": "edge-builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f-node-4",
+                    "source": "builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f",
+                    "target": "node-4"
+                  },
+                  {
+                    "id": "edge-builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79-node-4",
+                    "source": "builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79",
+                    "target": "node-4"
+                  },
+                  {
+                    "id": "edge-node-4-node-5",
+                    "source": "node-4",
+                    "target": "node-5"
+                  },
+                  {
+                    "id": "edge-node-5-node-6",
+                    "source": "node-5",
+                    "target": "node-6"
+                  },
+                  {
+                    "id": "edge-node-6-builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2",
+                    "source": "node-6",
+                    "target": "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2"
+                  },
+                  {
+                    "id": "edge-node-3-builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2",
+                    "source": "node-3",
+                    "target": "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2"
+                  },
+                  {
+                    "id": "edge-builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2-builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e",
+                    "source": "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2",
+                    "target": "builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e"
+                  },
+                  {
+                    "id": "edge-builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2-builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0",
+                    "source": "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2",
+                    "target": "builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0"
+                  },
+                  {
+                    "id": "edge-builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e-node-7",
+                    "source": "builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e",
+                    "target": "node-7"
+                  },
+                  {
+                    "id": "edge-builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0-node-7",
+                    "source": "builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0",
+                    "target": "node-7"
+                  },
+                  {
+                    "id": "edge-node-2-node-7",
+                    "source": "node-2",
+                    "target": "node-7"
+                  },
+                  {
+                    "id": "edge-node-7-node-8",
+                    "source": "node-7",
+                    "target": "node-8"
+                  },
+                  {
+                    "id": "edge-node-9-condition:0-node-10",
+                    "source": "node-9",
+                    "target": "node-10",
+                    "sourceHandle": "condition:0"
+                  },
+                  {
+                    "id": "edge-node-8-node-9",
+                    "source": "node-8",
+                    "target": "node-9"
+                  },
+                  {
+                    "id": "edge-node-8-node-11",
+                    "source": "node-8",
+                    "target": "node-11"
+                  },
+                  {
+                    "id": "edge-node-10-node-11",
+                    "source": "node-10",
+                    "target": "node-11"
+                  },
+                  {
+                    "id": "edge-node-9-else-node-11",
+                    "source": "node-9",
+                    "target": "node-11",
+                    "sourceHandle": "else"
+                  },
+                  {
+                    "id": "edge-node-11-node-12",
+                    "source": "node-11",
+                    "target": "node-12"
+                  },
+                  {
+                    "id": "edge-node-12-builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1",
+                    "source": "node-12",
+                    "target": "builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1"
+                  },
+                  {
+                    "id": "edge-node-10-builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1",
+                    "source": "node-10",
+                    "target": "builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1"
+                  },
+                  {
+                    "id": "edge-node-9-else-builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1",
+                    "source": "node-9",
+                    "target": "builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1",
+                    "sourceHandle": "else"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-1": [
+                  "List_Policy"
+                ],
+                "builtinFunction-0ddc0f1e-0018-4d2d-9f93-250392c4306f": [
+                  "Threshold_Var"
+                ],
+                "builtinFunction-0a870f04-2095-43f5-a906-2b0a4d4bea79": [
+                  "MinConfidence_Var"
+                ],
+                "node-5": [
+                  "List_Account"
+                ],
+                "builtinFunction-8d915c62-7ea7-4be3-97a7-33f07734ecf2": [
+                  "Failed_Checks"
+                ],
+                "builtinFunction-3321ff19-cac3-49ad-bae3-28480b36717e": [
+                  "Failed_Values"
+                ],
+                "builtinFunction-2a97ad41-f415-47af-a7ae-bd61a93888e0": [
+                  "Failed_Labels"
+                ],
+                "node-8": [
+                  "Create_Request"
+                ],
+                "node-9": [
+                  "Link_Account"
+                ],
+                "node-10": [
+                  "Set_Client_Account"
+                ],
+                "node-11": [
+                  "Audit_Received"
+                ],
+                "node-12": [
+                  "Audit_Decision"
+                ],
+                "builtinFunction-498be75e-36ea-4603-8b78-ea6c6faad4e1": [
+                  "Respond"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_Policy": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "environmentvariabledefinitions",
+              "$select": "schemaname,defaultvalue",
+              "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+              "$filter": "startswith(schemaname,'msse_')"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "List_Policy"
+          }
+        },
+        "Threshold_Var": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('List_Policy')?['value']",
+            "where": "@equals(item()?['schemaname'], 'msse_RetentionThreshold')"
+          },
+          "runAfter": {
+            "List_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Threshold_Var"
+          }
+        },
+        "MinConfidence_Var": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('List_Policy')?['value']",
+            "where": "@equals(item()?['schemaname'], 'msse_MinConfidence')"
+          },
+          "runAfter": {
+            "List_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "MinConfidence_Var"
+          }
+        },
+        "Policy": {
+          "type": "Compose",
+          "inputs": {
+            "threshold": "@coalesce(first(first(body('Threshold_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Threshold_Var'))?['defaultvalue'], '50000')",
+            "minConfidence": "@coalesce(first(first(body('MinConfidence_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('MinConfidence_Var'))?['defaultvalue'], '0.8')"
+          },
+          "runAfter": {
+            "Threshold_Var": [
+              "Succeeded"
+            ],
+            "MinConfidence_Var": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Policy"
+          }
+        },
+        "List_Account": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "msse_clientaccounts",
+              "$filter": "@concat('msse_accountnumber eq ''', replace(trim(coalesce(triggerBody()?['accountNumber'], '')), '''', ''''''), '''')",
+              "$top": 1
+            }
+          },
+          "runAfter": {
+            "Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "List_Account"
+          }
+        },
+        "Maps": {
+          "type": "Compose",
+          "inputs": {
+            "accountType": {
+              "TFSA": 677310000,
+              "RRSP": 677310001,
+              "Spousal RRSP": 677310002,
+              "RRIF": 677310003,
+              "LIRA": 677310004,
+              "LIF": 677310005,
+              "RESP": 677310006,
+              "Non-registered": 677310007
+            },
+            "channel": {
+              "Email": 677310000,
+              "Chat": 677310001
+            },
+            "formType": {
+              "CA56": 677310000,
+              "CA63": 677310001,
+              "Unknown": 677310002
+            },
+            "method": {
+              "All in cash": 677310000,
+              "All in kind": 677310001,
+              "Mixed": 677310002,
+              "Partial": 677310003,
+              "Not specified": 677310004
+            },
+            "currency": {
+              "CAD": 677310000,
+              "USD": 677310001,
+              "All": 677310002,
+              "Not specified": 677310003
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "Maps"
+          }
+        },
+        "Check_Results": {
+          "type": "Compose",
+          "inputs": "@createArray(if(empty(body('List_Account')?['value']), 1, 0),if(and(not(empty(body('List_Account')?['value'])), or(not(contains(toLower(coalesce(triggerBody()?['clientName'], '')), toLower(coalesce(first(body('List_Account')?['value'])?['msse_lastname'], '')))), not(contains(toLower(coalesce(triggerBody()?['clientName'], '')), toLower(coalesce(first(body('List_Account')?['value'])?['msse_firstname'], '')))), and(not(empty(coalesce(triggerBody()?['sinLast3'], ''))), not(equals(coalesce(triggerBody()?['sinLast3'], ''), coalesce(first(body('List_Account')?['value'])?['msse_sinlast3'], '')))))), 1, 0),if(equals(triggerBody()?['signaturePresent'], true), 0, 1),if(empty(coalesce(triggerBody()?['signatureDate'], '')), 1, 0),if(and(not(empty(body('List_Account')?['value'])), if(equals(first(body('List_Account')?['value'])?['msse_accounttype'], 677310007), not(equals(triggerBody()?['formType'], 'CA56')), not(equals(triggerBody()?['formType'], 'CA63')))), 1, 0),if(and(not(empty(body('List_Account')?['value'])), equals(first(body('List_Account')?['value'])?['msse_openorders'], true)), 1, 0),if(and(not(empty(body('List_Account')?['value'])), equals(first(body('List_Account')?['value'])?['msse_accounttype'], 677310003), not(equals(first(body('List_Account')?['value'])?['msse_rrifminimumpaid'], true))), 1, 0),if(or(equals(coalesce(triggerBody()?['transferMethod'], 'Not specified'), 'Not specified'), equals(coalesce(triggerBody()?['currency'], 'Not specified'), 'Not specified')), 1, 0),if(less(float(coalesce(triggerBody()?['lowestConfidence'], 0)), float(outputs('Policy')?['minConfidence'])), 1, 0))",
+          "runAfter": {
+            "List_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Check_Results"
+          }
+        },
+        "Reason_Labels": {
+          "type": "Compose",
+          "inputs": [
+            "Account not found",
+            "Client name or SIN does not match the account",
+            "Missing signature",
+            "Missing signature date",
+            "Wrong form for the account type on file",
+            "Open orders on the account",
+            "RRIF minimum payment not yet made",
+            "Transfer method or currency not specified",
+            "Low-confidence extraction"
+          ],
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "Reason_Labels"
+          }
+        },
+        "Failed_Checks": {
+          "type": "Query",
+          "inputs": {
+            "from": "@range(0, 9)",
+            "where": "@equals(outputs('Check_Results')[item()], 1)"
+          },
+          "runAfter": {
+            "Check_Results": [
+              "Succeeded"
+            ],
+            "Reason_Labels": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Failed_Checks"
+          }
+        },
+        "Failed_Values": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Failed_Checks')",
+            "select": "@add(677310000, item())"
+          },
+          "runAfter": {
+            "Failed_Checks": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Failed_Values"
+          }
+        },
+        "Failed_Labels": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Failed_Checks')",
+            "select": "@outputs('Reason_Labels')[item()]"
+          },
+          "runAfter": {
+            "Failed_Checks": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Failed_Labels"
+          }
+        },
+        "Decision": {
+          "type": "Compose",
+          "inputs": {
+            "inGoodOrder": "@equals(length(body('Failed_Checks')), 0)",
+            "retentionRequired": "@and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(outputs('Policy')?['threshold'])))",
+            "route": "@if(not(equals(length(body('Failed_Checks')), 0)), 'Exception outreach', if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(outputs('Policy')?['threshold']))), 'Retention', 'Straight-through'))",
+            "routeValue": "@if(not(equals(length(body('Failed_Checks')), 0)), 677310002, if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(outputs('Policy')?['threshold']))), 677310001, 677310000))",
+            "status": "@if(not(equals(length(body('Failed_Checks')), 0)), 'Awaiting outreach approval', if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(outputs('Policy')?['threshold']))), 'Under retention review', 'Approved for processing'))",
+            "statusValue": "@if(not(equals(length(body('Failed_Checks')), 0)), 677310002, if(and(equals(length(body('Failed_Checks')), 0), greaterOrEquals(float(coalesce(triggerBody()?['amount'], 0)), float(outputs('Policy')?['threshold']))), 677310001, 677310004))",
+            "reasons": "@join(body('Failed_Labels'), '; ')",
+            "reasonValues": "@join(body('Failed_Values'), ',')"
+          },
+          "runAfter": {
+            "Failed_Values": [
+              "Succeeded"
+            ],
+            "Failed_Labels": [
+              "Succeeded"
+            ],
+            "Maps": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Decision"
+          }
+        },
+        "Create_Request": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_transferrequests",
+              "item/msse_name": "@concat('Transfer-out - ', coalesce(triggerBody()?['clientName'], 'Unknown client'))",
+              "item/msse_channel": "@outputs('Maps')?['channel']?[coalesce(triggerBody()?['channel'], 'Chat')]",
+              "item/msse_submitteremail": "@triggerBody()?['submitterEmail']",
+              "item/msse_receivedon": "@utcNow()",
+              "item/msse_targetdate": "@formatDateTime(addDays(utcNow(), 14), 'yyyy-MM-dd')",
+              "item/msse_status": "@outputs('Decision')?['statusValue']",
+              "item/msse_route": "@outputs('Decision')?['routeValue']",
+              "item/msse_clientnameonform": "@triggerBody()?['clientName']",
+              "item/msse_sinlast3onform": "@triggerBody()?['sinLast3']",
+              "item/msse_accountnumberonform": "@triggerBody()?['accountNumber']",
+              "item/msse_formtype": "@outputs('Maps')?['formType']?[coalesce(triggerBody()?['formType'], 'Unknown')]",
+              "item/msse_accounttypeonform": "@outputs('Maps')?['accountType']?[coalesce(triggerBody()?['accountType'], 'Non-registered')]",
+              "item/msse_receivinginstitution": "@triggerBody()?['receivingInstitution']",
+              "item/msse_receivingaccountnumber": "@triggerBody()?['receivingAccountNumber']",
+              "item/msse_transfermethod": "@outputs('Maps')?['method']?[coalesce(triggerBody()?['transferMethod'], 'Not specified')]",
+              "item/msse_currency": "@outputs('Maps')?['currency']?[coalesce(triggerBody()?['currency'], 'Not specified')]",
+              "item/msse_transferamount": "@float(coalesce(triggerBody()?['amount'], 0))",
+              "item/msse_signaturepresent": "@equals(triggerBody()?['signaturePresent'], true)",
+              "item/msse_signaturedate": "@if(empty(coalesce(triggerBody()?['signatureDate'], '')), null, triggerBody()?['signatureDate'])",
+              "item/msse_lowestconfidence": "@float(coalesce(triggerBody()?['lowestConfidence'], 0))",
+              "item/msse_extractionjson": "@triggerBody()?['extractionJson']",
+              "item/msse_goodorderstatus": "@if(equals(length(body('Failed_Checks')), 0), 677310001, 677310002)",
+              "item/msse_nigoreasons": "@if(empty(outputs('Decision')?['reasonValues']), null, outputs('Decision')?['reasonValues'])",
+              "item/msse_goodordernotes": "@if(equals(length(body('Failed_Checks')), 0), 'All good-order checks passed.', concat('Failed checks: ', outputs('Decision')?['reasons'], '.'))",
+              "item/msse_retentionrequired": "@outputs('Decision')?['retentionRequired']",
+              "item/msse_amounttransferred": "@if(equals(outputs('Decision')?['route'], 'Straight-through'), float(coalesce(triggerBody()?['amount'], 0)), null)"
+            }
+          },
+          "runAfter": {
+            "Decision": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Create_Request"
+          }
+        },
+        "Link_Account": {
+          "type": "If",
+          "expression": "@not(empty(body('List_Account')?['value']))",
+          "runAfter": {
+            "Create_Request": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Set_Client_Account": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferrequests",
+                  "recordId": "@body('Create_Request')?['msse_transferrequestid']",
+                  "item/msse_ClientAccountRef@odata.bind": "@concat('/msse_clientaccounts(', first(body('List_Account')?['value'])?['msse_clientaccountid'], ')')"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Set_Client_Account"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "metadata": {
+            "nodeId": "Link_Account"
+          }
+        },
+        "Audit_Received": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_transferauditlogs",
+              "item/msse_name": "Request received",
+              "item/msse_actortype": 677310000,
+              "item/msse_actor": "Transfer-Out Agent",
+              "item/msse_decision": "@concat('Form read and submitted via ', coalesce(triggerBody()?['channel'], 'Chat'))",
+              "item/msse_details": "@coalesce(triggerBody()?['extractionJson'], '')",
+              "item/msse_eventon": "@utcNow()",
+              "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', body('Create_Request')?['msse_transferrequestid'], ')')"
+            }
+          },
+          "runAfter": {
+            "Create_Request": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Audit_Received"
+          }
+        },
+        "Audit_Decision": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_transferauditlogs",
+              "item/msse_name": "Good-order check and routing",
+              "item/msse_actortype": 677310002,
+              "item/msse_actor": "Transfers - Process transfer request",
+              "item/msse_decision": "@concat(if(outputs('Decision')?['inGoodOrder'], 'In good order', 'Not in good order'), ' -> ', outputs('Decision')?['route'])",
+              "item/msse_details": "@concat('Failed checks: ', if(empty(outputs('Decision')?['reasons']), 'none', outputs('Decision')?['reasons']), '. Amount: ', string(float(coalesce(triggerBody()?['amount'], 0))), '. Retention threshold: ', string(outputs('Policy')?['threshold']), '. Minimum confidence: ', string(outputs('Policy')?['minConfidence']), '. Account type on file: ', coalesce(first(body('List_Account')?['value'])?['msse_accounttype@OData.Community.Display.V1.FormattedValue'], 'n/a'), '.')",
+              "item/msse_eventon": "@utcNow()",
+              "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', body('Create_Request')?['msse_transferrequestid'], ')')"
+            }
+          },
+          "runAfter": {
+            "Audit_Received": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Audit_Decision"
+          }
+        },
+        "Respond": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "requestId": {
+                  "type": "string"
+                },
+                "requestNumber": {
+                  "type": "string"
+                },
+                "recordUrl": {
+                  "type": "string"
+                },
+                "failedChecks": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "clientNameOnFile": {
+                  "type": "string"
+                },
+                "accountTypeOnFile": {
+                  "type": "string"
+                },
+                "clientSince": {
+                  "type": "string"
+                },
+                "advisorName": {
+                  "type": "string"
+                },
+                "advisorEmail": {
+                  "type": "string"
+                },
+                "clientEmail": {
+                  "type": "string"
+                },
+                "inGoodOrder": {
+                  "type": "boolean"
+                },
+                "retentionRequired": {
+                  "type": "boolean"
+                },
+                "accountFound": {
+                  "type": "boolean"
+                },
+                "retentionThreshold": {
+                  "type": "number"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "marketValue": {
+                  "type": "number"
+                }
+              }
+            },
+            "body": {
+              "requestId": "@body('Create_Request')?['msse_transferrequestid']",
+              "requestNumber": "@body('Create_Request')?['msse_requestnumber']",
+              "recordUrl": "@concat(first(split(coalesce(body('Create_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', body('Create_Request')?['msse_transferrequestid'])",
+              "inGoodOrder": "@outputs('Decision')?['inGoodOrder']",
+              "failedChecks": "@outputs('Decision')?['reasons']",
+              "route": "@outputs('Decision')?['route']",
+              "status": "@outputs('Decision')?['status']",
+              "retentionRequired": "@outputs('Decision')?['retentionRequired']",
+              "retentionThreshold": "@float(outputs('Policy')?['threshold'])",
+              "amount": "@float(coalesce(triggerBody()?['amount'], 0))",
+              "accountFound": "@not(empty(body('List_Account')?['value']))",
+              "clientNameOnFile": "@coalesce(first(body('List_Account')?['value'])?['msse_name'], '')",
+              "accountTypeOnFile": "@coalesce(first(body('List_Account')?['value'])?['msse_accounttype@OData.Community.Display.V1.FormattedValue'], '')",
+              "marketValue": "@float(coalesce(first(body('List_Account')?['value'])?['msse_marketvalue'], 0))",
+              "clientSince": "@coalesce(first(body('List_Account')?['value'])?['msse_clientsince'], '')",
+              "advisorName": "@coalesce(first(body('List_Account')?['value'])?['msse_advisorname'], '')",
+              "advisorEmail": "@coalesce(first(body('List_Account')?['value'])?['msse_advisoremail'], '')",
+              "clientEmail": "@coalesce(first(body('List_Account')?['value'])?['msse_clientemail'], '')"
+            }
+          },
+          "runAfter": {
+            "Audit_Decision": [
+              "Succeeded"
+            ],
+            "Link_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Respond"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

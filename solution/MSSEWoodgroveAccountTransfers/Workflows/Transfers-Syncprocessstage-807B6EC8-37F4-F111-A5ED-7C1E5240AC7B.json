@@ -1,0 +1,540 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_transfer_status_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "msse_transferrequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "msse_status"
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Sync process stage",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "When_a_transfer_status_changes",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "shared_commondataserviceforapps",
+                          "operationName": "SubscribeWebhookTrigger",
+                          "operationType": "OpenApiConnectionWebhook",
+                          "inputs": {
+                            "subscriptionRequest/message": 4,
+                            "subscriptionRequest/entityname": "msse_transferrequest",
+                            "subscriptionRequest/scope": 4,
+                            "subscriptionRequest/filteringattributes": "msse_status"
+                          },
+                          "displayName": "When_a_transfer_status_changes",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "Initialize Stage_Ids",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-1",
+                            "variableName": "Stage_Ids",
+                            "mode": "initialize",
+                            "type": "array",
+                            "value": "[\"f8da9699-16cf-5f59-b6b0-8eb6b1a572d3\",\"ef350d88-df7a-598e-99d8-41cfb3473953\",\"ddf84b7c-e7b8-5d36-8c6e-3da3fea3139f\",\"bc56f035-cc91-5c88-9105-14fa7525fa5f\",\"d4fb3276-4810-5fff-8137-881cf5646b2a\"]"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Initialize Stage",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-2",
+                            "variableName": "Stage",
+                            "mode": "initialize",
+                            "type": "object",
+                            "value": "{\"index\":\"@if(equals(triggerOutputs()?['body/msse_status'], 677310000), 0, if(or(equals(triggerOutputs()?['body/msse_status'], 677310001), equals(triggerOutputs()?['body/msse_status'], 677310002), equals(triggerOutputs()?['body/msse_status'], 677310003)), 2, if(equals(triggerOutputs()?['body/msse_status'], 677310004), 3, if(or(equals(triggerOutputs()?['body/msse_status'], 677310005), equals(triggerOutputs()?['body/msse_status'], 677310006)), 4, 1))))\"}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Initialize Target",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-3",
+                            "variableName": "Target",
+                            "mode": "initialize",
+                            "type": "object",
+                            "value": "{\"stageId\":\"@variables('Stage_Ids')?[variables('Stage')?['index']]\",\"path\":\"@join(take(variables('Stage_Ids'), add(variables('Stage')?['index'], 1)), ',')\"}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "List Instances",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "ListRecords",
+                        "parameters": {
+                          "entityName": "msse_transferoutprocesses",
+                          "$filter": "@concat('_bpf_msse_transferrequestid_value eq ', triggerOutputs()?['body/msse_transferrequestid'])",
+                          "$select": "businessprocessflowinstanceid",
+                          "$top": 1
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "List_Instances"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-3": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-5",
+                    "name": "Has Instance",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "0",
+                            "name": "Condition 1",
+                            "expression": "{\"empty\":[\"@body('List_Instances')?['value']\"]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:0",
+                          "label": "Condition 1"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-4": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-6",
+                    "name": "Create Instance",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferoutprocesses",
+                          "item/bpf_name": "Transfer-Out Process",
+                          "item/bpf_msse_transferrequestid@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')",
+                          "item/activestageid@odata.bind": "@concat('/processstages(', variables('Target')?['stageId'], ')')",
+                          "item/traversedpath": "@variables('Target')?['path']"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Create_Instance"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-7",
+                    "name": "Update Instance",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 400
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferoutprocesses",
+                          "recordId": "@first(body('List_Instances')?['value'])?['businessprocessflowinstanceid']",
+                          "item/activestageid@odata.bind": "@concat('/processstages(', variables('Target')?['stageId'], ')')",
+                          "item/traversedpath": "@variables('Target')?['path']"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Update_Instance"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-node-1-node-2",
+                    "source": "node-1",
+                    "target": "node-2"
+                  },
+                  {
+                    "id": "edge-node-2-node-3",
+                    "source": "node-2",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-3-node-4",
+                    "source": "node-3",
+                    "target": "node-4"
+                  },
+                  {
+                    "id": "edge-node-5-condition:0-node-6",
+                    "source": "node-5",
+                    "target": "node-6",
+                    "sourceHandle": "condition:0"
+                  },
+                  {
+                    "id": "edge-node-5-else-node-7",
+                    "source": "node-5",
+                    "target": "node-7",
+                    "sourceHandle": "else"
+                  },
+                  {
+                    "id": "edge-node-4-node-5",
+                    "source": "node-4",
+                    "target": "node-5"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-4": [
+                  "List_Instances"
+                ],
+                "node-5": [
+                  "Has_Instance"
+                ],
+                "node-6": [
+                  "Create_Instance"
+                ],
+                "node-7": [
+                  "Update_Instance"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Stage_Ids": {
+          "type": "Compose",
+          "inputs": [
+            "f8da9699-16cf-5f59-b6b0-8eb6b1a572d3",
+            "ef350d88-df7a-598e-99d8-41cfb3473953",
+            "ddf84b7c-e7b8-5d36-8c6e-3da3fea3139f",
+            "bc56f035-cc91-5c88-9105-14fa7525fa5f",
+            "d4fb3276-4810-5fff-8137-881cf5646b2a"
+          ],
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "Stage_Ids"
+          }
+        },
+        "Stage": {
+          "type": "Compose",
+          "inputs": {
+            "index": "@if(equals(triggerOutputs()?['body/msse_status'], 677310000), 0, if(or(equals(triggerOutputs()?['body/msse_status'], 677310001), equals(triggerOutputs()?['body/msse_status'], 677310002), equals(triggerOutputs()?['body/msse_status'], 677310003)), 2, if(equals(triggerOutputs()?['body/msse_status'], 677310004), 3, if(or(equals(triggerOutputs()?['body/msse_status'], 677310005), equals(triggerOutputs()?['body/msse_status'], 677310006)), 4, 1))))"
+          },
+          "runAfter": {
+            "Stage_Ids": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Stage"
+          }
+        },
+        "Target": {
+          "type": "Compose",
+          "inputs": {
+            "stageId": "@outputs('Stage_Ids')[outputs('Stage')?['index']]",
+            "path": "@join(take(outputs('Stage_Ids'), add(outputs('Stage')?['index'], 1)), ',')"
+          },
+          "runAfter": {
+            "Stage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Target"
+          }
+        },
+        "List_Instances": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "msse_transferoutprocesses",
+              "$filter": "@concat('_bpf_msse_transferrequestid_value eq ', triggerOutputs()?['body/msse_transferrequestid'])",
+              "$select": "businessprocessflowinstanceid",
+              "$top": 1
+            }
+          },
+          "runAfter": {
+            "Target": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "List_Instances"
+          }
+        },
+        "Has_Instance": {
+          "type": "If",
+          "expression": "@empty(body('List_Instances')?['value'])",
+          "runAfter": {
+            "List_Instances": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Create_Instance": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferoutprocesses",
+                  "item/bpf_name": "Transfer-Out Process",
+                  "item/bpf_msse_transferrequestid@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')",
+                  "item/activestageid@odata.bind": "@concat('/processstages(', outputs('Target')?['stageId'], ')')",
+                  "item/traversedpath": "@outputs('Target')?['path']"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Create_Instance"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Update_Instance": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateRecord"
+                  },
+                  "parameters": {
+                    "entityName": "msse_transferoutprocesses",
+                    "recordId": "@first(body('List_Instances')?['value'])?['businessprocessflowinstanceid']",
+                    "item/activestageid@odata.bind": "@concat('/processstages(', outputs('Target')?['stageId'], ')')",
+                    "item/traversedpath": "@outputs('Target')?['path']"
+                  }
+                },
+                "runAfter": {},
+                "metadata": {
+                  "nodeId": "Update_Instance"
+                }
+              }
+            }
+          },
+          "metadata": {
+            "nodeId": "Has_Instance"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,703 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_onedriveforbusiness": {
+        "api": {
+          "name": "shared_onedriveforbusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.onedrive.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_transfer_is_approved_for_processing": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "msse_transferrequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "msse_status",
+              "subscriptionRequest/filterexpression": "msse_status eq 677310004"
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Complete transfer",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "When_a_transfer_is_approved_for_processing",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "shared_commondataserviceforapps",
+                          "operationName": "SubscribeWebhookTrigger",
+                          "operationType": "OpenApiConnectionWebhook",
+                          "inputs": {
+                            "subscriptionRequest/message": 4,
+                            "subscriptionRequest/entityname": "msse_transferrequest",
+                            "subscriptionRequest/scope": 4,
+                            "subscriptionRequest/filteringattributes": "msse_status",
+                            "subscriptionRequest/filterexpression": "msse_status eq 677310004"
+                          },
+                          "displayName": "When_a_transfer_is_approved_for_processing",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "Get Request",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "GetItem",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                          "$expand": "msse_ClientAccountRef($select=msse_name,msse_clientemail)"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Get_Request"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Initialize Confirmation_Html",
+                    "type": "variable",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "assignments": [
+                          {
+                            "id": "var-2",
+                            "variableName": "Confirmation_Html",
+                            "mode": "initialize",
+                            "type": "string",
+                            "value": "@concat('<html><head><meta charset=\"utf-8\"><title>Transfer confirmation</title></head><body style=\"font-family:Segoe UI,Arial,sans-serif;color:#242424;margin:40px\"><div style=\"border-bottom:3px solid #0f6cbd;padding-bottom:12px;margin-bottom:24px\"><div style=\"font-size:24px;font-weight:600;color:#0f6cbd\">Woodgrove Bank</div><div style=\"font-size:13px;color:#616161\">Wealth Operations - Account Transfers</div></div><h2 style=\"font-weight:600\">Transfer-out confirmation</h2><p>This confirms that the transfer request below has been completed and released to the receiving institution.</p><table style=\"border-collapse:collapse;font-size:14px;width:100%\">', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Request number</td><td style=\"padding:6px 12px\">', body('Get_Request')?['msse_requestnumber'], '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Client</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_name'], body('Get_Request')?['msse_clientnameonform']), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Woodgrove account</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_accountnumberonform'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Account type</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_accounttypeonform@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Receiving institution</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_receivinginstitution'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Receiving account</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_receivingaccountnumber'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Transfer method</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_transfermethod@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount requested</td><td style=\"padding:6px 12px\">', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N2')), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount retained at Woodgrove</td><td style=\"padding:6px 12px\">', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amountretained'], 0)), 'N2')), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount transferred</td><td style=\"padding:6px 12px\">', concat('<b>', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), '</b>'), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Route</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_route@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Received on</td><td style=\"padding:6px 12px\">', formatDateTime(coalesce(body('Get_Request')?['msse_receivedon'], utcNow()), 'yyyy-MM-dd'), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Completed on</td><td style=\"padding:6px 12px\">', concat(formatDateTime(utcNow(), 'yyyy-MM-dd HH:mm'), ' UTC'), '</td></tr>', '</table><p style=\"margin-top:32px;font-size:12px;color:#616161\">Generated automatically by the Woodgrove Transfer-Out Agent workflow. Fictional demo document - Woodgrove Bank is a fictitious company.</p></body></html>')"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Create Html File",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_onedriveforbusiness",
+                        "operationName": "CreateFile",
+                        "parameters": {
+                          "folderPath": "/WoodgroveTransfers",
+                          "name": "@concat(body('Get_Request')?['msse_requestnumber'], '-', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '.html')",
+                          "body": "@variables('Confirmation_Html')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_onedriveforbusiness",
+                        "displayName": "Create_Html_File"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "Convert To Pdf",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_onedriveforbusiness",
+                        "operationName": "ConvertFile",
+                        "parameters": {
+                          "id": "@body('Create_Html_File')?['Id']",
+                          "type": "PDF"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_onedriveforbusiness",
+                        "displayName": "Convert_To_Pdf"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-3": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-5",
+                    "name": "Store Pdf",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateEntityFileImageFieldContent",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                          "fileImageFieldName": "msse_completiondocument",
+                          "item": "@body('Convert_To_Pdf')",
+                          "x-ms-file-name": "@concat(body('Get_Request')?['msse_requestnumber'], '-confirmation.pdf')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Store_Pdf"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-4": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-6",
+                    "name": "Email Submitter",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_office365",
+                        "operationName": "SendEmailV2",
+                        "parameters": {
+                          "emailMessage/To": "@body('Get_Request')?['msse_submitteremail']",
+                          "emailMessage/Subject": "@concat('Transfer completed - ', body('Get_Request')?['msse_requestnumber'], ' - ', coalesce(body('Get_Request')?['msse_clientnameonform'], ''))",
+                          "emailMessage/Body": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px\"><p>The transfer-out request <b>', body('Get_Request')?['msse_requestnumber'], '</b> for ', coalesce(body('Get_Request')?['msse_clientnameonform'], ''), ' is complete. ', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), ' has been released to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving institution'), '.</p><p>The confirmation is attached.</p><p>Woodgrove Bank - Wealth Operations</p></div>')",
+                          "emailMessage/Attachments": [
+                            {
+                              "Name": "@concat(body('Get_Request')?['msse_requestnumber'], '-confirmation.pdf')",
+                              "ContentBytes": "@body('Convert_To_Pdf')?['$content']"
+                            }
+                          ]
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_office365",
+                        "displayName": "Email_Submitter"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-5": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-7",
+                    "name": "Mark Completed",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                          "item/msse_status": 677310005,
+                          "item/msse_completedon": "@utcNow()",
+                          "item/msse_amounttransferred": "@float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0))"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Mark_Completed"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-6": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-8",
+                    "name": "Audit Completed",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 3300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Transfer completed",
+                          "item/msse_actortype": 677310002,
+                          "item/msse_actor": "Transfers - Complete transfer",
+                          "item/msse_decision": "@concat(concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), ' released; confirmation PDF stored and emailed to ', coalesce(body('Get_Request')?['msse_submitteremail'], ''))",
+                          "item/msse_details": "@body('Create_Html_File')?['Path']",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Completed"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-7": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-node-1-node-2",
+                    "source": "node-1",
+                    "target": "node-2"
+                  },
+                  {
+                    "id": "edge-node-2-node-3",
+                    "source": "node-2",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-3-node-4",
+                    "source": "node-3",
+                    "target": "node-4"
+                  },
+                  {
+                    "id": "edge-node-4-node-5",
+                    "source": "node-4",
+                    "target": "node-5"
+                  },
+                  {
+                    "id": "edge-node-5-node-6",
+                    "source": "node-5",
+                    "target": "node-6"
+                  },
+                  {
+                    "id": "edge-node-6-node-7",
+                    "source": "node-6",
+                    "target": "node-7"
+                  },
+                  {
+                    "id": "edge-node-7-node-8",
+                    "source": "node-7",
+                    "target": "node-8"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  },
+                  "shared_office365": {
+                    "api": {
+                      "name": "shared_office365"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  },
+                  "shared_onedriveforbusiness": {
+                    "api": {
+                      "name": "shared_onedriveforbusiness"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.onedrive.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-1": [
+                  "Get_Request"
+                ],
+                "node-3": [
+                  "Create_Html_File"
+                ],
+                "node-4": [
+                  "Convert_To_Pdf"
+                ],
+                "node-5": [
+                  "Store_Pdf"
+                ],
+                "node-6": [
+                  "Email_Submitter"
+                ],
+                "node-7": [
+                  "Mark_Completed"
+                ],
+                "node-8": [
+                  "Audit_Completed"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Request": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "msse_transferrequests",
+              "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+              "$expand": "msse_ClientAccountRef($select=msse_name,msse_clientemail)"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "Get_Request"
+          }
+        },
+        "Confirmation_Html": {
+          "type": "Compose",
+          "inputs": "@concat('<html><head><meta charset=\"utf-8\"><title>Transfer confirmation</title></head><body style=\"font-family:Segoe UI,Arial,sans-serif;color:#242424;margin:40px\"><div style=\"border-bottom:3px solid #0f6cbd;padding-bottom:12px;margin-bottom:24px\"><div style=\"font-size:24px;font-weight:600;color:#0f6cbd\">Woodgrove Bank</div><div style=\"font-size:13px;color:#616161\">Wealth Operations - Account Transfers</div></div><h2 style=\"font-weight:600\">Transfer-out confirmation</h2><p>This confirms that the transfer request below has been completed and released to the receiving institution.</p><table style=\"border-collapse:collapse;font-size:14px;width:100%\">', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Request number</td><td style=\"padding:6px 12px\">', body('Get_Request')?['msse_requestnumber'], '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Client</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_name'], body('Get_Request')?['msse_clientnameonform']), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Woodgrove account</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_accountnumberonform'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Account type</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_accounttypeonform@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Receiving institution</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_receivinginstitution'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Receiving account</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_receivingaccountnumber'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Transfer method</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_transfermethod@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount requested</td><td style=\"padding:6px 12px\">', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N2')), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount retained at Woodgrove</td><td style=\"padding:6px 12px\">', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amountretained'], 0)), 'N2')), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Amount transferred</td><td style=\"padding:6px 12px\">', concat('<b>', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), '</b>'), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Route</td><td style=\"padding:6px 12px\">', coalesce(body('Get_Request')?['msse_route@OData.Community.Display.V1.FormattedValue'], ''), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Received on</td><td style=\"padding:6px 12px\">', formatDateTime(coalesce(body('Get_Request')?['msse_receivedon'], utcNow()), 'yyyy-MM-dd'), '</td></tr>', '<tr><td style=\"padding:6px 12px;color:#616161;width:40%\">Completed on</td><td style=\"padding:6px 12px\">', concat(formatDateTime(utcNow(), 'yyyy-MM-dd HH:mm'), ' UTC'), '</td></tr>', '</table><p style=\"margin-top:32px;font-size:12px;color:#616161\">Generated automatically by the Woodgrove Transfer-Out Agent workflow. Fictional demo document - Woodgrove Bank is a fictitious company.</p></body></html>')",
+          "runAfter": {
+            "Get_Request": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Confirmation_Html"
+          }
+        },
+        "Create_Html_File": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+              "connectionName": "shared_onedriveforbusiness",
+              "operationId": "CreateFile"
+            },
+            "parameters": {
+              "folderPath": "/WoodgroveTransfers",
+              "name": "@concat(body('Get_Request')?['msse_requestnumber'], '-', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '.html')",
+              "body": "@outputs('Confirmation_Html')"
+            }
+          },
+          "runAfter": {
+            "Confirmation_Html": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Create_Html_File"
+          }
+        },
+        "Convert_To_Pdf": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+              "connectionName": "shared_onedriveforbusiness",
+              "operationId": "ConvertFile"
+            },
+            "parameters": {
+              "id": "@body('Create_Html_File')?['Id']",
+              "type": "PDF"
+            }
+          },
+          "runAfter": {
+            "Create_Html_File": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Convert_To_Pdf"
+          }
+        },
+        "Store_Pdf": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateEntityFileImageFieldContent"
+            },
+            "parameters": {
+              "entityName": "msse_transferrequests",
+              "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+              "fileImageFieldName": "msse_completiondocument",
+              "item": "@body('Convert_To_Pdf')",
+              "x-ms-file-name": "@concat(body('Get_Request')?['msse_requestnumber'], '-confirmation.pdf')"
+            }
+          },
+          "runAfter": {
+            "Convert_To_Pdf": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Store_Pdf"
+          }
+        },
+        "Email_Submitter": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "SendEmailV2"
+            },
+            "parameters": {
+              "emailMessage/To": "@body('Get_Request')?['msse_submitteremail']",
+              "emailMessage/Subject": "@concat('Transfer completed - ', body('Get_Request')?['msse_requestnumber'], ' - ', coalesce(body('Get_Request')?['msse_clientnameonform'], ''))",
+              "emailMessage/Body": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px\"><p>The transfer-out request <b>', body('Get_Request')?['msse_requestnumber'], '</b> for ', coalesce(body('Get_Request')?['msse_clientnameonform'], ''), ' is complete. ', concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), ' has been released to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving institution'), '.</p><p>The confirmation is attached.</p><p>Woodgrove Bank - Wealth Operations</p></div>')",
+              "emailMessage/Attachments": [
+                {
+                  "Name": "@concat(body('Get_Request')?['msse_requestnumber'], '-confirmation.pdf')",
+                  "ContentBytes": "@body('Convert_To_Pdf')?['$content']"
+                }
+              ]
+            }
+          },
+          "runAfter": {
+            "Store_Pdf": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Email_Submitter"
+          }
+        },
+        "Mark_Completed": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_transferrequests",
+              "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+              "item/msse_status": 677310005,
+              "item/msse_completedon": "@utcNow()",
+              "item/msse_amounttransferred": "@float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0))"
+            }
+          },
+          "runAfter": {
+            "Email_Submitter": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Mark_Completed"
+          }
+        },
+        "Audit_Completed": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_transferauditlogs",
+              "item/msse_name": "Transfer completed",
+              "item/msse_actortype": 677310002,
+              "item/msse_actor": "Transfers - Complete transfer",
+              "item/msse_decision": "@concat(concat('$', formatNumber(float(coalesce(body('Get_Request')?['msse_amounttransferred'], body('Get_Request')?['msse_transferamount'], 0)), 'N2')), ' released; confirmation PDF stored and emailed to ', coalesce(body('Get_Request')?['msse_submitteremail'], ''))",
+              "item/msse_details": "@body('Create_Html_File')?['Path']",
+              "item/msse_eventon": "@utcNow()",
+              "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+            }
+          },
+          "runAfter": {
+            "Mark_Completed": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Audit_Completed"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

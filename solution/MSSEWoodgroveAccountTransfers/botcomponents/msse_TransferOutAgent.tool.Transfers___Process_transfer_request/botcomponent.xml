@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.tool.Transfers___Process_transfer_request">
+  <componenttype>9</componenttype>
+  <description>Records a transfer authorization form as a Transfer Request, runs Woodgrove's deterministic good-order checks and the retention threshold, writes the audit log, and returns requestId, requestNumber, recordUrl, inGoodOrder, failedChecks, route (Straight-through / Retention / Exception outreach), status and account facts. Call exactly once per form, after reading it.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Transfers - Process transfer request</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

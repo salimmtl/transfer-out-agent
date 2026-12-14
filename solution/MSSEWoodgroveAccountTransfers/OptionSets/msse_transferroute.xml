@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_transferroute" localizedName="Transfer Route" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Transfer Route" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Straight-through" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Retention" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Exception outreach" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

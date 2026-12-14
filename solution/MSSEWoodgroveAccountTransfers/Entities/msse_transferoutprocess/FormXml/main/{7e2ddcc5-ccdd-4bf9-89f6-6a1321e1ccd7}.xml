@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7e2ddcc5-ccdd-4bf9-89f6-6a1321e1ccd7}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{f8da9699-16cf-5f59-b6b0-8eb6b1a572d3}" name="StageStep7" locklevel="0" expanded="true" visible="false" labelid="{45e3cadd-fdd1-43d5-8811-0e8d06c439d9}">
+          <labels>
+            <label description="Received" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{3d18137e-142f-abd4-9629-97ee7a4d4dcb}" name="StageStep7_section1" labelid="{58679ed3-9b86-4b01-9b29-e1ea57515dac}">
+                  <labels>
+                    <label description="Received" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8feab7e4-9ec1-5c9f-bf03-a89ae115679e}" showlabel="true" visible="true" labelid="{266c3321-a629-4953-ae79-4009e0f8ae3c}">
+                        <labels>
+                          <label description="Channel" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_channel" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="msse_channel" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08cf15ef-4d63-5ab3-a15d-1cf55176dd0c}" showlabel="true" visible="true" labelid="{9f1b7bc5-906f-4b67-88dd-7392b70a77e9}">
+                        <labels>
+                          <label description="Submitter email" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_submitteremail" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="msse_submitteremail" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{ef350d88-df7a-598e-99d8-41cfb3473953}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{b99ef4f3-2629-4553-979f-f4ff5420f4ca}">
+          <labels>
+            <label description="Good Order Check" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{c30aff67-5a9e-4dca-a855-7eac192d33f8}" name="StageStep13_section1" labelid="{49820b58-42e7-4a40-adc4-db2aabc28344}">
+                  <labels>
+                    <label description="Good Order Check" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1b4e26f0-3291-512b-a6f6-fdac08603c4a}" showlabel="true" visible="true" labelid="{c7cbaa3c-b42f-4ff4-a82e-9c4d01738a8b}">
+                        <labels>
+                          <label description="Good order status" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_goodorderstatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="msse_goodorderstatus" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14ede25c-74a4-52c9-a532-ef691f46ab43}" showlabel="true" visible="true" labelid="{4ff88bdf-a1c9-4c87-81dc-d27ad19592ed}">
+                        <labels>
+                          <label description="Client account matched" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_clientaccountref" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="msse_clientaccountref" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{ddf84b7c-e7b8-5d36-8c6e-3da3fea3139f}" name="StageStep19" locklevel="0" expanded="true" visible="false" labelid="{32bb6b5a-c8e5-4e7d-ba96-7862ba11b8da}">
+          <labels>
+            <label description="Human Review" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{616d26ab-0409-f4d2-de00-ad596986a762}" name="StageStep19_section1" labelid="{56458b15-cc96-4cdb-9300-0069a70f419c}">
+                  <labels>
+                    <label description="Human Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ea6f0ac9-9f37-5914-819e-983cd77b9328}" showlabel="true" visible="true" labelid="{8bec95cb-2264-43c3-aca8-e5342b0db78c}">
+                        <labels>
+                          <label description="Retention outcome (advisor)" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_retentionoutcome" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="msse_retentionoutcome" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0d622040-9600-5af7-8c1d-a07824e68f0a}" showlabel="true" visible="true" labelid="{15bff6e1-049f-429a-abea-3c14ffadbc39}">
+                        <labels>
+                          <label description="Outreach approval (ops analyst)" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_outreachstatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="msse_outreachstatus" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{bc56f035-cc91-5c88-9105-14fa7525fa5f}" name="StageStep23" locklevel="0" expanded="true" visible="false" labelid="{cea53653-f6e5-4908-bc9b-533740cec3ad}">
+          <labels>
+            <label description="Processing" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{1927e9c0-18c0-4e8b-b7f1-d751f60a402d}" name="StageStep23_section1" labelid="{978aff8e-d4c9-49f2-8e99-31639ad641f6}">
+                  <labels>
+                    <label description="Processing" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2cdc01a3-f69e-51c9-918b-9e98c31206e6}" showlabel="true" visible="true" labelid="{fe630c98-014e-4d41-bb21-9e7cc2081fd3}">
+                        <labels>
+                          <label description="Amount transferred" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_amounttransferred" classid="{c3efe0c3-0ec6-42be-8349-cbd9079dfd8e}" datafieldname="msse_amounttransferred" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{d4fb3276-4810-5fff-8137-881cf5646b2a}" name="StageStep27" locklevel="0" expanded="true" visible="false" labelid="{aed50a99-fa25-42c1-b7dc-103d81d16d53}">
+          <labels>
+            <label description="Closed" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{e762eca4-5cfd-ca66-2e2c-0716400e8ce4}" name="StageStep27_section1" labelid="{5fbb00fb-c1cd-495b-84fc-dc4a3dbc173e}">
+                  <labels>
+                    <label description="Closed" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{937e307f-afe6-5237-8e71-f072d314ccc6}" showlabel="true" visible="true" labelid="{ca858a24-fb77-4c57-841b-16000aa4ada2}">
+                        <labels>
+                          <label description="Completed on" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_msse_transferrequest_msse_transferoutprocess:msse_completedon" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="msse_completedon" relationship="bpf_msse_transferrequest_msse_transferoutprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

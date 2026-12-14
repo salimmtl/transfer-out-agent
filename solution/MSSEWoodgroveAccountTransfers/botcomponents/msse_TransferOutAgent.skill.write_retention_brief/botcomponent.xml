@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.skill.write_retention_brief">
+  <componenttype>9</componenttype>
+  <description>Writes the retention brief for the advisor when a transfer is at or above the retention threshold.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>write-retention-brief</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_goodorderstatus" localizedName="Good Order Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Good Order Status" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Pending" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="In good order" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not in good order" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

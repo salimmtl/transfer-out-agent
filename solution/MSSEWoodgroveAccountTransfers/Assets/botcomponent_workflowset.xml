@@ -1,0 +1,8 @@
+<botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="msse_TransferOutAgent.tool.Transfers___Process_transfer_request" workflowid.workflowid="ee1402d8-31f4-f111-a5ed-7c1e5240ac7b">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="msse_TransferOutAgent.tool.Transfers___Save_agent_draft" workflowid.workflowid="0afdabe2-31f4-f111-a5ed-7c1e5240ac7b">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+</botcomponent_workflowset>

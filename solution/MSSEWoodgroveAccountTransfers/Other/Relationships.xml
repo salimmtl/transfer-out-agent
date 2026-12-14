@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="bpf_msse_transferrequest_msse_transferoutprocess" />
+  <EntityRelationship Name="business_unit_msse_clientaccount" />
+  <EntityRelationship Name="business_unit_msse_transferauditlog" />
+  <EntityRelationship Name="business_unit_msse_transferrequest" />
+  <EntityRelationship Name="FileAttachment_msse_TransferRequest_msse_CompletionDocument" />
+  <EntityRelationship Name="FileAttachment_msse_TransferRequest_msse_FormDocument" />
+  <EntityRelationship Name="lk_msse_clientaccount_createdby" />
+  <EntityRelationship Name="lk_msse_clientaccount_modifiedby" />
+  <EntityRelationship Name="lk_msse_transferauditlog_createdby" />
+  <EntityRelationship Name="lk_msse_transferauditlog_modifiedby" />
+  <EntityRelationship Name="lk_msse_transferoutprocess_activestageid" />
+  <EntityRelationship Name="lk_msse_transferoutprocess_createdby" />
+  <EntityRelationship Name="lk_msse_transferoutprocess_modifiedby" />
+  <EntityRelationship Name="lk_msse_transferoutprocess_processid" />
+  <EntityRelationship Name="lk_msse_transferrequest_createdby" />
+  <EntityRelationship Name="lk_msse_transferrequest_modifiedby" />
+  <EntityRelationship Name="msse_ClientAccount_TransferRequest" />
+  <EntityRelationship Name="msse_TransferRequest_AuditLog" />
+  <EntityRelationship Name="organization_msse_transferoutprocess" />
+  <EntityRelationship Name="owner_msse_clientaccount" />
+  <EntityRelationship Name="owner_msse_transferauditlog" />
+  <EntityRelationship Name="owner_msse_transferrequest" />
+  <EntityRelationship Name="team_msse_clientaccount" />
+  <EntityRelationship Name="team_msse_transferauditlog" />
+  <EntityRelationship Name="team_msse_transferrequest" />
+  <EntityRelationship Name="user_msse_clientaccount" />
+  <EntityRelationship Name="user_msse_transferauditlog" />
+  <EntityRelationship Name="user_msse_transferrequest" />
+</EntityRelationships>

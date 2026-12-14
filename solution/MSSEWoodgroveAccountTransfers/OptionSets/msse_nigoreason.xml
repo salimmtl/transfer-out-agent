@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_nigoreason" localizedName="NIGO Reason" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="NIGO Reason" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Account not found" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Name mismatch" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Missing signature" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Missing signature date" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Wrong form for account type" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Open orders" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310006" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="RRIF minimum not paid" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310007" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Transfer method or currency not specified" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310008" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Low-confidence extraction" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

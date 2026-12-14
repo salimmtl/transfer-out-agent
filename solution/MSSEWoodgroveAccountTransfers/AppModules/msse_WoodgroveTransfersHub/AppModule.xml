@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>msse_WoodgroveTransfersHub</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="entity" />
+    <AppModuleComponent type="1" schemaName="entity" />
+    <AppModuleComponent type="1" schemaName="entity" />
+    <AppModuleComponent type="26" id="{1be202a3-180b-4091-9a8b-0a2c542aa8cb}" />
+    <AppModuleComponent type="26" id="{57ccfdc7-083c-564d-9734-4a6adb198976}" />
+    <AppModuleComponent type="26" id="{0055ee7a-a381-43e3-aaaf-6faa4e6c26e2}" />
+    <AppModuleComponent type="26" id="{b5da25fd-723e-50cb-b433-70ec2c9fb65f}" />
+    <AppModuleComponent type="26" id="{9c1ca97e-b5b8-48dc-b233-c706d315a5c4}" />
+    <AppModuleComponent type="26" id="{15893454-8c6c-42b3-8f11-c782f3c754c4}" />
+    <AppModuleComponent type="26" id="{89485430-58d3-46e3-aa3e-d465d4cb37d4}" />
+    <AppModuleComponent type="26" id="{61f250f0-d6eb-50c1-aaf6-d490e53bd16f}" />
+    <AppModuleComponent type="26" id="{7cee1f3b-7c71-4968-9920-d5e5f50bf8e0}" />
+    <AppModuleComponent type="26" id="{5aa142ce-78f4-5fe9-93db-e7a01cdb75a7}" />
+    <AppModuleComponent type="29" id="{bfc23470-37f4-f111-a5ed-7c1e52064fd6}" />
+    <AppModuleComponent type="59" id="{9fc52acf-cb0f-5145-a3fc-25a238570076}" />
+    <AppModuleComponent type="59" id="{ce0dc76f-080a-54e2-b90e-32d4af6e4951}" />
+    <AppModuleComponent type="59" id="{f1a227e0-e635-56d5-9a8b-37a39736751f}" />
+    <AppModuleComponent type="59" id="{ffe63ef0-28b6-5fbc-98b6-5c427d45a664}" />
+    <AppModuleComponent type="60" id="{72abe86d-df4d-5d89-8c25-32ef15ea92c3}" />
+    <AppModuleComponent type="60" id="{7e2ddcc5-ccdd-4bf9-89f6-6a1321e1ccd7}" />
+    <AppModuleComponent type="60" id="{76ef9555-2bd1-4090-8276-73f23d76118c}" />
+    <AppModuleComponent type="60" id="{f61d6232-0163-4586-88b0-a71c4e0f4adc}" />
+    <AppModuleComponent type="60" id="{3666d8f8-3f19-47bb-b738-cee01f7ba240}" />
+    <AppModuleComponent type="62" schemaName="msse_WoodgroveTransfersHub" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Woodgrove Transfers Hub" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Woodgrove Bank transfer-out requests: good order, retention and exception outreach." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

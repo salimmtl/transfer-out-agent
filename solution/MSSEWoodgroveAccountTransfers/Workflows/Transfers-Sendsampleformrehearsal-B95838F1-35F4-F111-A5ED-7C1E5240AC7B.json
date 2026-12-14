@@ -1,0 +1,426 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "description": "PDF file name"
+                },
+                "fileContentBase64": {
+                  "type": "string",
+                  "description": "PDF content, base64"
+                },
+                "receivingFirm": {
+                  "type": "string",
+                  "description": "Firm sending the form, e.g. Contoso Investments"
+                },
+                "clientName": {
+                  "type": "string",
+                  "description": "Client name for the subject line"
+                }
+              },
+              "required": [
+                "fileName",
+                "fileContentBase64",
+                "receivingFirm",
+                "clientName"
+              ]
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Send sample form (rehearsal)",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "Manual Trigger",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "manual",
+                        "manual": {
+                          "inputsSchema": {
+                            "type": "object",
+                            "properties": {
+                              "fileName": {
+                                "type": "string",
+                                "description": "PDF file name",
+                                "x-ms-dynamically-added": true,
+                                "title": "File Name",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "fileContentBase64": {
+                                "type": "string",
+                                "description": "PDF content, base64",
+                                "x-ms-dynamically-added": true,
+                                "title": "File Content Base64",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "receivingFirm": {
+                                "type": "string",
+                                "description": "Firm sending the form, e.g. Contoso Investments",
+                                "x-ms-dynamically-added": true,
+                                "title": "Receiving Firm",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "clientName": {
+                                "type": "string",
+                                "description": "Client name for the subject line",
+                                "x-ms-dynamically-added": true,
+                                "title": "Client Name",
+                                "x-ms-content-hint": "TEXT"
+                              }
+                            },
+                            "required": [
+                              "fileName",
+                              "fileContentBase64",
+                              "receivingFirm",
+                              "clientName"
+                            ]
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "fileName": {
+                                "type": "string",
+                                "description": "PDF file name",
+                                "x-ms-dynamically-added": true,
+                                "title": "File Name",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "fileContentBase64": {
+                                "type": "string",
+                                "description": "PDF content, base64",
+                                "x-ms-dynamically-added": true,
+                                "title": "File Content Base64",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "receivingFirm": {
+                                "type": "string",
+                                "description": "Firm sending the form, e.g. Contoso Investments",
+                                "x-ms-dynamically-added": true,
+                                "title": "Receiving Firm",
+                                "x-ms-content-hint": "TEXT"
+                              },
+                              "clientName": {
+                                "type": "string",
+                                "description": "Client name for the subject line",
+                                "x-ms-dynamically-added": true,
+                                "title": "Client Name",
+                                "x-ms-content-hint": "TEXT"
+                              }
+                            },
+                            "required": [
+                              "fileName",
+                              "fileContentBase64",
+                              "receivingFirm",
+                              "clientName"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "List Policy",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "ListRecords",
+                        "parameters": {
+                          "entityName": "environmentvariabledefinitions",
+                          "$select": "schemaname,defaultvalue",
+                          "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+                          "$filter": "startswith(schemaname,'msse_')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "List_Policy"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "name": "Mailbox Var",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "query",
+                        "operationName": "query",
+                        "parameters": {
+                          "from": "@body('List_Policy')?['value']",
+                          "where": "{\"equals\":[\"@item()?['schemaname']\",\"msse_IntakeMailbox\"]}"
+                        },
+                        "displayName": "Mailbox_Var",
+                        "description": "Filter an array based on a condition.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Send Form",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_office365",
+                        "operationName": "SendEmailV2",
+                        "parameters": {
+                          "emailMessage/To": "@coalesce(first(first(body('Mailbox_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Mailbox_Var'))?['defaultvalue'], '')",
+                          "emailMessage/Subject": "@concat('Transfer Authorization - ', triggerBody()?['clientName'], ' (', triggerBody()?['receivingFirm'], ')')",
+                          "emailMessage/Body": "@concat('<p>Please find attached the signed transfer authorization for our mutual client ', triggerBody()?['clientName'], '.</p><p>', triggerBody()?['receivingFirm'], ' - Transfers desk</p>')",
+                          "emailMessage/Attachments": [
+                            {
+                              "Name": "@triggerBody()?['fileName']",
+                              "ContentBytes": "@triggerBody()?['fileContentBase64']"
+                            }
+                          ]
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_office365",
+                        "displayName": "Send_Form"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-node-1-builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "source": "node-1",
+                    "target": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a"
+                  },
+                  {
+                    "id": "edge-builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a-node-2",
+                    "source": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "target": "node-2"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  },
+                  "shared_office365": {
+                    "api": {
+                      "name": "shared_office365"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-1": [
+                  "List_Policy"
+                ],
+                "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a": [
+                  "Mailbox_Var"
+                ],
+                "node-2": [
+                  "Send_Form"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_Policy": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "environmentvariabledefinitions",
+              "$select": "schemaname,defaultvalue",
+              "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+              "$filter": "startswith(schemaname,'msse_')"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "List_Policy"
+          }
+        },
+        "Mailbox_Var": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('List_Policy')?['value']",
+            "where": "@equals(item()?['schemaname'], 'msse_IntakeMailbox')"
+          },
+          "runAfter": {
+            "List_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Mailbox_Var"
+          }
+        },
+        "Send_Form": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "SendEmailV2"
+            },
+            "parameters": {
+              "emailMessage/To": "@coalesce(first(first(body('Mailbox_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Mailbox_Var'))?['defaultvalue'], '')",
+              "emailMessage/Subject": "@concat('Transfer Authorization - ', triggerBody()?['clientName'], ' (', triggerBody()?['receivingFirm'], ')')",
+              "emailMessage/Body": "@concat('<p>Please find attached the signed transfer authorization for our mutual client ', triggerBody()?['clientName'], '.</p><p>', triggerBody()?['receivingFirm'], ' - Transfers desk</p>')",
+              "emailMessage/Attachments": [
+                {
+                  "Name": "@triggerBody()?['fileName']",
+                  "ContentBytes": "@triggerBody()?['fileContentBase64']"
+                }
+              ]
+            }
+          },
+          "runAfter": {
+            "Mailbox_Var": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Send_Form"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.skill.process_transfer_form">
+  <componenttype>9</componenttype>
+  <description>Procedure to read a transfer authorization form, run the good-order workflow and act on the route.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>process-transfer-form</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

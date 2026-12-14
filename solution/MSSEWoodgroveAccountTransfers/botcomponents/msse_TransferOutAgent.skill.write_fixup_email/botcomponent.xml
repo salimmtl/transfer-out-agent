@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.skill.write_fixup_email">
+  <componenttype>9</componenttype>
+  <description>Drafts the fix-up email when a transfer request is not in good order.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>write-fixup-email</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

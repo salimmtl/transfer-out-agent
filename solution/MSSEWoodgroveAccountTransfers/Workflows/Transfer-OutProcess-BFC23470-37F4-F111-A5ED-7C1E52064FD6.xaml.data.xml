@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{bfc23470-37f4-f111-a5ed-7c1e52064fd6}" Name="Transfer-Out Process" Description="Received -&gt; Good Order Check -&gt; Human Review -&gt; Processing -&gt; Closed. Stage is advanced automatically by 'Transfers - Sync process stage'." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/Transfer-OutProcess-BFC23470-37F4-F111-A5ED-7C1E52064FD6.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <RunAs>1</RunAs>
+  <UniqueName>msse_transferoutprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>msse_TransferRequest</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Transfer-Out Process" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Received -&gt; Good Order Check -&gt; Human Review -&gt; Processing -&gt; Closed. Stage is advanced automatically by 'Transfers - Sync process stage'." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{f8da9699-16cf-5f59-b6b0-8eb6b1a572d3}">
+      <label languagecode="1033" description="Received" />
+    </steplabels>
+    <steplabels id="{8feab7e4-9ec1-5c9f-bf03-a89ae115679e}">
+      <label languagecode="1033" description="Channel" />
+    </steplabels>
+    <steplabels id="{08cf15ef-4d63-5ab3-a15d-1cf55176dd0c}">
+      <label languagecode="1033" description="Submitter email" />
+    </steplabels>
+    <steplabels id="{ef350d88-df7a-598e-99d8-41cfb3473953}">
+      <label languagecode="1033" description="Good Order Check" />
+    </steplabels>
+    <steplabels id="{1b4e26f0-3291-512b-a6f6-fdac08603c4a}">
+      <label languagecode="1033" description="Good order status" />
+    </steplabels>
+    <steplabels id="{14ede25c-74a4-52c9-a532-ef691f46ab43}">
+      <label languagecode="1033" description="Client account matched" />
+    </steplabels>
+    <steplabels id="{ddf84b7c-e7b8-5d36-8c6e-3da3fea3139f}">
+      <label languagecode="1033" description="Human Review" />
+    </steplabels>
+    <steplabels id="{ea6f0ac9-9f37-5914-819e-983cd77b9328}">
+      <label languagecode="1033" description="Retention outcome (advisor)" />
+    </steplabels>
+    <steplabels id="{0d622040-9600-5af7-8c1d-a07824e68f0a}">
+      <label languagecode="1033" description="Outreach approval (ops analyst)" />
+    </steplabels>
+    <steplabels id="{bc56f035-cc91-5c88-9105-14fa7525fa5f}">
+      <label languagecode="1033" description="Processing" />
+    </steplabels>
+    <steplabels id="{2cdc01a3-f69e-51c9-918b-9e98c31206e6}">
+      <label languagecode="1033" description="Amount transferred" />
+    </steplabels>
+    <steplabels id="{d4fb3276-4810-5fff-8137-881cf5646b2a}">
+      <label languagecode="1033" description="Closed" />
+    </steplabels>
+    <steplabels id="{937e307f-afe6-5237-8e71-f072d314ccc6}">
+      <label languagecode="1033" description="Completed on" />
+    </steplabels>
+  </labels>
+</Workflow>

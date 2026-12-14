@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{15c3bc16-10f4-f111-a5ed-7c1e52067fec}" name="MSSE Transfers Admin" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendmsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvAppendmsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvAppendmsse_transferoutprocess" level="Global" />
+    <RolePrivilege name="prvAppendmsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvAppendTomsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvAppendTomsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvAppendTomsse_transferoutprocess" level="Global" />
+    <RolePrivilege name="prvAppendTomsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvAssignmsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvAssignmsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvAssignmsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvCreatemsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvCreatemsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvCreatemsse_transferoutprocess" level="Global" />
+    <RolePrivilege name="prvCreatemsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeletemsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvDeletemsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvDeletemsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvReadmsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvReadmsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvReadmsse_transferoutprocess" level="Global" />
+    <RolePrivilege name="prvReadmsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvSharemsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvSharemsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvSharemsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvWritemsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvWritemsse_TransferAuditLog" level="Global" />
+    <RolePrivilege name="prvWritemsse_transferoutprocess" level="Global" />
+    <RolePrivilege name="prvWritemsse_TransferRequest" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

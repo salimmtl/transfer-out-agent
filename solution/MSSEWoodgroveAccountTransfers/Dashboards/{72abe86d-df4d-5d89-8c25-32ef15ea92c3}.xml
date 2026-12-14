@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LocalizedNames>
+    <LocalizedName description="Transfers Overview" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Transfer-out requests by route, status and good order, plus amounts retained by reason." languagecode="1033" />
+  </Descriptions>
+  <FormId>{72abe86d-df4d-5d89-8c25-32ef15ea92c3}</FormId>
+  <IsCustomizable>1</IsCustomizable>
+  <IsDefault>0</IsDefault>
+  <FormXml>
+    <forms type="dashboard">
+      <form>
+        <tabs>
+          <tab name="Overview" id="{FA0230AF-E845-4179-AD85-097FC5D78675}" verticallayout="true" showlabel="false">
+            <labels>
+              <label description="Overview" languagecode="1033" />
+            </labels>
+            <columns>
+              <column width="100%">
+                <sections>
+                  <section name="Overview" showlabel="false" showbar="false" columns="111" id="{28613B4A-2BAC-423F-B623-5369F31C65BE}">
+                    <labels>
+                      <label description="Overview" languagecode="1033" />
+                    </labels>
+                    <rows>
+                      <row>
+                        <cell id="{1950EE15-E00C-4E53-8B8B-103D8213B05C}" showlabel="false" rowspan="12" colspan="1" auto="false">
+                          <labels>
+                            <label description="Transfers by Route" languagecode="1033" />
+                          </labels>
+                          <control id="msse_transferrequest_2e9eea6f" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                            <parameters>
+                              <ViewId>{7CEE1F3B-7C71-4968-9920-D5E5F50BF8E0}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>msse_transferrequest</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <VisualizationId>{CE0DC76F-080A-54E2-B90E-32D4AF6E4951}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>10</RecordsPerPage>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{2663A5D0-C801-45E8-8C59-38FAF5271BF5}" showlabel="false" rowspan="12" colspan="1" auto="false">
+                          <labels>
+                            <label description="Transfers by Status" languagecode="1033" />
+                          </labels>
+                          <control id="msse_transferrequest_ba0a0141" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                            <parameters>
+                              <ViewId>{7CEE1F3B-7C71-4968-9920-D5E5F50BF8E0}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>msse_transferrequest</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <VisualizationId>{9FC52ACF-CB0F-5145-A3FC-25A238570076}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>10</RecordsPerPage>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{BB8B8DE6-73D4-4BB1-9D6B-3BB5C8AE5725}" showlabel="false" rowspan="12" colspan="1" auto="false">
+                          <labels>
+                            <label description="Transfers by Good Order Status" languagecode="1033" />
+                          </labels>
+                          <control id="msse_transferrequest_58ef67ba" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                            <parameters>
+                              <ViewId>{7CEE1F3B-7C71-4968-9920-D5E5F50BF8E0}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>msse_transferrequest</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <VisualizationId>{F1A227E0-E635-56D5-9A8B-37A39736751F}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>10</RecordsPerPage>
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row>
+                        <cell id="{216CA0AA-528E-4E8E-8A69-FBDF043039B0}" showlabel="false" rowspan="12" colspan="1" auto="false">
+                          <labels>
+                            <label description="Amount Retained by Retention Reason" languagecode="1033" />
+                          </labels>
+                          <control id="msse_transferrequest_8b9aefc3" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                            <parameters>
+                              <ViewId>{61F250F0-D6EB-50C1-AAF6-D490E53BD16F}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>msse_transferrequest</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <VisualizationId>{FFE63EF0-28B6-5FBC-98B6-5C427D45A664}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>10</RecordsPerPage>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{6A3CDADC-D7F3-4F36-A413-32B54FFF8D28}" showlabel="false" rowspan="12" colspan="2" auto="false">
+                          <labels>
+                            <label description="Active transfers" languagecode="1033" />
+                          </labels>
+                          <control id="msse_transferrequest_3ff53213" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}">
+                            <parameters>
+                              <ViewId>{7CEE1F3B-7C71-4968-9920-D5E5F50BF8E0}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>msse_transferrequest</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId />
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>10</RecordsPerPage>
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                    </rows>
+                  </section>
+                </sections>
+              </column>
+            </columns>
+          </tab>
+        </tabs>
+      </form>
+    </forms>
+  </FormXml>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsTabletEnabled>0</IsTabletEnabled>
+</Dashboard>

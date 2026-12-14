@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{76ef9555-2bd1-4090-8276-73f23d76118c}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="General" id="{0C28D69A-24B7-4837-A58E-45A0152C7198}" expanded="true" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="Event" id="{AD4E16E9-B86F-40B6-B6CE-4A31CC43FAC0}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="Event" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{539D76E4-BAE4-42F4-8459-D3EABBEC83DD}" showlabel="true">
+                        <labels>
+                          <label description="Action" languagecode="1033" />
+                        </labels>
+                        <control id="msse_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_name" disabled="false" />
+                      </cell>
+                      <cell id="{CAC41F8A-BE17-49B8-B8C7-2ECE3C01BB12}" showlabel="true">
+                        <labels>
+                          <label description="Transfer Request" languagecode="1033" />
+                        </labels>
+                        <control id="msse_transferrequestref" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="msse_transferrequestref" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{AE44E355-BA8B-408A-8CEB-2E80F63181B3}" showlabel="true">
+                        <labels>
+                          <label description="Actor Type" languagecode="1033" />
+                        </labels>
+                        <control id="msse_actortype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="msse_actortype" disabled="false" />
+                      </cell>
+                      <cell id="{6C928076-EB18-4746-B5F4-1785061E3406}" showlabel="true">
+                        <labels>
+                          <label description="Actor" languagecode="1033" />
+                        </labels>
+                        <control id="msse_actor" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_actor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C2E1AA55-0A84-4F10-859D-55FD83F0FE1B}" showlabel="true">
+                        <labels>
+                          <label description="Decision" languagecode="1033" />
+                        </labels>
+                        <control id="msse_decision" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_decision" disabled="false" />
+                      </cell>
+                      <cell id="{A76BC5FB-A10B-4A23-92CF-C5FFFFC3912D}" showlabel="true">
+                        <labels>
+                          <label description="Event On" languagecode="1033" />
+                        </labels>
+                        <control id="msse_eventon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="msse_eventon" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Details" id="{1371DD18-9890-47B8-86E8-087E2D3B4889}" showlabel="false" showbar="false" columns="1">
+                  <labels>
+                    <label description="Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4AFB31DB-5B81-439A-A0B1-63B23D6E66FA}" showlabel="true">
+                        <labels>
+                          <label description="Details" languagecode="1033" />
+                        </labels>
+                        <control id="msse_details" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="msse_details" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{54F9F55B-A8E7-4B26-BD50-F6EA4218300E}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows />
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Transfer Audit Log" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

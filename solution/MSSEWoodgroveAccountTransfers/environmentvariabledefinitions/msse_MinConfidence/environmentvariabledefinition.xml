@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="msse_MinConfidence">
+  <defaultvalue>0.8</defaultvalue>
+  <description default="Fields below this confidence make the request not in good order.">
+    <label description="Fields below this confidence make the request not in good order." languagecode="1033" />
+  </description>
+  <displayname default="Minimum Extraction Confidence">
+    <label description="Minimum Extraction Confidence" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

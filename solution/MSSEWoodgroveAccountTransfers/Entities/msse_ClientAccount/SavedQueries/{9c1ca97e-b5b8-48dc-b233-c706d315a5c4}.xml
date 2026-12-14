@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9c1ca97e-b5b8-48dc-b233-c706d315a5c4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="msse_name" select="1" icon="1" preview="1">
+        <row name="result" id="msse_clientaccountid">
+          <cell name="msse_name" width="200" />
+          <cell name="msse_accountnumber" width="120" />
+          <cell name="msse_accounttype" width="120" />
+          <cell name="msse_marketvalue" width="120" />
+          <cell name="msse_advisorname" width="160" />
+          <cell name="msse_clientemail" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="msse_clientaccount">
+          <attribute name="msse_name" />
+          <attribute name="msse_accountnumber" />
+          <attribute name="msse_accounttype" />
+          <attribute name="msse_marketvalue" />
+          <attribute name="msse_advisorname" />
+          <attribute name="msse_clientemail" />
+          <attribute name="msse_clientaccountid" />
+          <order attribute="msse_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Client Accounts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

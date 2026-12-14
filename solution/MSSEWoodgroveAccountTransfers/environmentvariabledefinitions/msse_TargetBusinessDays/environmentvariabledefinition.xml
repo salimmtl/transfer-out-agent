@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="msse_TargetBusinessDays">
+  <defaultvalue>10</defaultvalue>
+  <description default="Time target in business days from receipt.">
+    <label description="Time target in business days from receipt." languagecode="1033" />
+  </description>
+  <displayname default="Target Business Days">
+    <label description="Target Business Days" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

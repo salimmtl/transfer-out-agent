@@ -1,0 +1,5 @@
+kind: McpTool
+authMode: Invoker
+connectionReference: msse_wgtransfers.cr.dataverse.agent
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: InvokeMCP

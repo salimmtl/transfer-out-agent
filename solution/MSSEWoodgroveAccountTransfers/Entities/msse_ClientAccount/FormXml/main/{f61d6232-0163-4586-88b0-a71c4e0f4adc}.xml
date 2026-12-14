@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f61d6232-0163-4586-88b0-a71c4e0f4adc}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="General" id="{738D8142-38F2-478B-B6F8-0D18526FC3A3}" expanded="true" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="Client" id="{1FB842D9-22D0-42D0-BD5E-B0300B13BBC1}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="Client" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1810D5B3-25BD-4FE7-892E-28FB572DCAAA}" showlabel="true">
+                        <labels>
+                          <label description="Client Name" languagecode="1033" />
+                        </labels>
+                        <control id="msse_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_name" disabled="false" />
+                      </cell>
+                      <cell id="{B9D1EDB5-62D0-4448-9B96-A51B30BF6A06}" showlabel="true">
+                        <labels>
+                          <label description="First Name" languagecode="1033" />
+                        </labels>
+                        <control id="msse_firstname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_firstname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{25F3FC6C-0729-4DB4-814C-13391D0BD60E}" showlabel="true">
+                        <labels>
+                          <label description="Last Name" languagecode="1033" />
+                        </labels>
+                        <control id="msse_lastname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_lastname" disabled="false" />
+                      </cell>
+                      <cell id="{5A9B5DC6-C147-4C78-B77E-3AA1944A1063}" showlabel="true">
+                        <labels>
+                          <label description="SIN (last 3)" languagecode="1033" />
+                        </labels>
+                        <control id="msse_sinlast3" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_sinlast3" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E1468232-D74A-4FCB-ADAA-30B6E4AB1FBC}" showlabel="true">
+                        <labels>
+                          <label description="Client Email" languagecode="1033" />
+                        </labels>
+                        <control id="msse_clientemail" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="msse_clientemail" disabled="false" />
+                      </cell>
+                      <cell id="{F1463D4D-3EE9-44B1-AD79-55B7B7C4D075}" showlabel="true">
+                        <labels>
+                          <label description="Client Since" languagecode="1033" />
+                        </labels>
+                        <control id="msse_clientsince" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="msse_clientsince" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Account" id="{0D5A0763-7C13-4BE5-87D5-90C52996FB9B}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="Account" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0B28CFCC-051C-4557-80E7-F71D057CA9EB}" showlabel="true">
+                        <labels>
+                          <label description="Account Number" languagecode="1033" />
+                        </labels>
+                        <control id="msse_accountnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_accountnumber" disabled="false" />
+                      </cell>
+                      <cell id="{674EA867-D3DF-4F72-B979-30DD7B602AA0}" showlabel="true">
+                        <labels>
+                          <label description="Account Type" languagecode="1033" />
+                        </labels>
+                        <control id="msse_accounttype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="msse_accounttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{918E6C6C-8605-4A25-BD0F-2B9F4687BB02}" showlabel="true">
+                        <labels>
+                          <label description="Market Value" languagecode="1033" />
+                        </labels>
+                        <control id="msse_marketvalue" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="msse_marketvalue" disabled="false" />
+                      </cell>
+                      <cell id="{9DD0FEF5-5D7A-4C8B-A4ED-341F3F5A9E48}" showlabel="true">
+                        <labels>
+                          <label description="Open Orders" languagecode="1033" />
+                        </labels>
+                        <control id="msse_openorders" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="msse_openorders" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{35F887BB-1147-415D-A50E-4316F5006974}" showlabel="true">
+                        <labels>
+                          <label description="RRIF Minimum Paid" languagecode="1033" />
+                        </labels>
+                        <control id="msse_rrifminimumpaid" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="msse_rrifminimumpaid" disabled="false" />
+                      </cell>
+                      <cell id="{33A958BB-146C-4AF6-A2EB-F905965B045D}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Advisor" id="{97D721C8-D32F-4152-91F3-A85CE6102301}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="Advisor" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C126B8D7-D2E3-46D0-A1EC-E52F9489D8CF}" showlabel="true">
+                        <labels>
+                          <label description="Advisor Name" languagecode="1033" />
+                        </labels>
+                        <control id="msse_advisorname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_advisorname" disabled="false" />
+                      </cell>
+                      <cell id="{8DE789E9-1C0F-4BFE-A8EA-5B9705303097}" showlabel="true">
+                        <labels>
+                          <label description="Advisor Email" languagecode="1033" />
+                        </labels>
+                        <control id="msse_advisoremail" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="msse_advisoremail" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Transfer Requests" id="{95AEAFD1-E729-44AA-B304-9F18D6EE4BDE}" showlabel="true" showbar="false" columns="1">
+                  <labels>
+                    <label description="Transfer Requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{298374FD-2EAB-44DB-A194-1F4700CF8885}" showlabel="true" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Transfer Requests" languagecode="1033" />
+                        </labels>
+                        <control id="TransferRequests" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{0055EE7A-A381-43E3-AAAF-6FAA4E6C26E2}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>msse_ClientAccount_TransferRequest</RelationshipName>
+                            <TargetEntityType>msse_transferrequest</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{8B15A369-82A3-4837-9E73-2D6358ACAA81}" celllabelposition="Top" columns="1111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{AC8A9A3E-F218-48AE-934B-793D42F90935}" showlabel="true">
+              <labels>
+                <label description="Account Number" languagecode="1033" />
+              </labels>
+              <control id="header_msse_accountnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_accountnumber" disabled="false" />
+            </cell>
+            <cell id="{0D873FFC-746C-4FF7-AA62-DC8B4E693863}" showlabel="true">
+              <labels>
+                <label description="Account Type" languagecode="1033" />
+              </labels>
+              <control id="header_msse_accounttype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="msse_accounttype" disabled="false" />
+            </cell>
+            <cell id="{D49BAD15-E209-4EE1-A24F-357CCEC2181A}" showlabel="true">
+              <labels>
+                <label description="Market Value" languagecode="1033" />
+              </labels>
+              <control id="header_msse_marketvalue" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="msse_marketvalue" disabled="false" />
+            </cell>
+            <cell id="{B3D37471-E9B7-4EF7-B4F6-B81B55F27404}" showlabel="true">
+              <labels>
+                <label description="Advisor Name" languagecode="1033" />
+              </labels>
+              <control id="header_msse_advisorname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="msse_advisorname" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{61F16E35-97F8-4F00-AB4B-7323F3931275}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows />
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Client Account" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

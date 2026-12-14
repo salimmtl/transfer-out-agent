@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_retentionreason" localizedName="Retention Reason" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Retention Reason" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Fees" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Performance" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Advisor relationship" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Consolidating elsewhere" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Rate or offer" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Service issue" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310006" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Life event" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310007" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

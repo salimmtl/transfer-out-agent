@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26113.148" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.148" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00148">
+  <SolutionManifest>
+    <UniqueName>MSSEWoodgroveAccountTransfers</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="MSSE Woodgrove Account Transfers" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Woodgrove Bank transfer-out agent with retention: demo built on Copilot Studio (Microsoft Copilot harness), workflows, Dataverse and a model-driven app." languagecode="1033" />
+    </Descriptions>
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>MicrosoftSolutionEngineerSA</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Microsoft Solution Engineer SA" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="Publisher for Microsoft Solution Engineer demo solutions." languagecode="1033" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>msse</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>67731</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="msse_clientaccount" behavior="0" />
+      <RootComponent type="1" schemaName="msse_transferauditlog" behavior="0" />
+      <RootComponent type="1" schemaName="msse_transferoutprocess" behavior="0" />
+      <RootComponent type="1" schemaName="msse_transferrequest" behavior="0" />
+      <RootComponent type="20" id="{15c3bc16-10f4-f111-a5ed-7c1e52067fec}" behavior="0" />
+      <RootComponent type="20" id="{a4b92b10-10f4-f111-a5ed-7c1e52067fec}" behavior="0" />
+      <RootComponent type="20" id="{d4981515-10f4-f111-a5eb-7c1e52408682}" behavior="0" />
+      <RootComponent type="29" id="{0afdabe2-31f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="29" id="{0bd371ee-31f4-f111-a5ed-7c1e52067fec}" behavior="0" />
+      <RootComponent type="29" id="{730b5474-35f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="29" id="{807b6ec8-37f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="29" id="{9b472ae9-31f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="29" id="{b95838f1-35f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="29" id="{bfc23470-37f4-f111-a5ed-7c1e52064fd6}" behavior="0" />
+      <RootComponent type="29" id="{ee1402d8-31f4-f111-a5ed-7c1e5240ac7b}" behavior="0" />
+      <RootComponent type="60" id="{72abe86d-df4d-5d89-8c25-32ef15ea92c3}" behavior="0" />
+      <RootComponent type="62" schemaName="msse_WoodgroveTransfersHub" behavior="0" />
+      <RootComponent type="80" schemaName="msse_WoodgroveTransfersHub" behavior="0" />
+      <RootComponent type="9" schemaName="msse_auditactortype" behavior="0" />
+      <RootComponent type="9" schemaName="msse_goodorderstatus" behavior="0" />
+      <RootComponent type="9" schemaName="msse_nigoreason" behavior="0" />
+      <RootComponent type="9" schemaName="msse_outreachrecipient" behavior="0" />
+      <RootComponent type="9" schemaName="msse_outreachstatus" behavior="0" />
+      <RootComponent type="9" schemaName="msse_retentionoutcome" behavior="0" />
+      <RootComponent type="9" schemaName="msse_retentionreason" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transferaccounttype" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transferchannel" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transfercurrency" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transferformtype" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transfermethod" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transferroute" behavior="0" />
+      <RootComponent type="9" schemaName="msse_transferstatus" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="environmentvariabledefinition" displayName="Environment Variable Definition" solution="EnvironmentVariables (1.0.2406.4)">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="29" displayName="Transfers - Save agent draft" id="{0afdabe2-31f4-f111-a5ed-7c1e5240ac7b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="environmentvariabledefinition" displayName="Environment Variable Definition" solution="EnvironmentVariables (1.0.2406.4)">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="29" displayName="Transfers - Send sample form (rehearsal)" id="{b95838f1-35f4-f111-a5ed-7c1e5240ac7b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="environmentvariabledefinition" displayName="Environment Variable Definition" solution="EnvironmentVariables (1.0.2406.4)">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="29" displayName="Transfers - Process transfer request" id="{ee1402d8-31f4-f111-a5ed-7c1e5240ac7b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Woodgrove Transfers Hub" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=msse_WoodgroveTransfersHub,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="msse_WoodgroveTransfersHub" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.tool.Dataverse_read_transfer_status">
+  <componenttype>9</componenttype>
+  <description>Read-only lookups of Transfer Requests, Client Accounts and Transfer Audit Logs to answer status questions.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Dataverse (read transfer status)</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

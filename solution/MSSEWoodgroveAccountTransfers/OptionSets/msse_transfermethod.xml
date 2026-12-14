@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_transfermethod" localizedName="Transfer Method" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Transfer Method" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="All in cash" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="All in kind" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Mixed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Partial" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not specified" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

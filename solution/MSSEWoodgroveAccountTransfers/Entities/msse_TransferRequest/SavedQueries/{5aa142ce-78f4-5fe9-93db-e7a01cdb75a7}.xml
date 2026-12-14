@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{5aa142ce-78f4-5fe9-93db-e7a01cdb75a7}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="msse_name" select="1" icon="1" preview="1">
+        <row name="result" id="msse_transferrequestid">
+          <cell name="msse_requestnumber" width="100" />
+          <cell name="msse_clientnameonform" width="180" />
+          <cell name="msse_transferamount" width="120" />
+          <cell name="msse_outreachrecipient" width="130" />
+          <cell name="msse_outreachto" width="200" />
+          <cell name="msse_outreachsubject" width="240" />
+          <cell name="msse_outreachstatus" width="140" />
+          <cell name="msse_receivedon" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="msse_transferrequest">
+          <attribute name="msse_requestnumber" />
+          <attribute name="msse_clientnameonform" />
+          <attribute name="msse_transferamount" />
+          <attribute name="msse_outreachrecipient" />
+          <attribute name="msse_outreachto" />
+          <attribute name="msse_outreachsubject" />
+          <attribute name="msse_outreachstatus" />
+          <attribute name="msse_receivedon" />
+          <attribute name="msse_transferrequestid" />
+          <order attribute="msse_receivedon" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="msse_outreachstatus" operator="eq" value="677310000" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Outreach pending approval" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

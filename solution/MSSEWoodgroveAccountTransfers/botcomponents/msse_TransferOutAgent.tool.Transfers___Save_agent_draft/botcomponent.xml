@@ -1,0 +1,11 @@
+<botcomponent schemaname="msse_TransferOutAgent.tool.Transfers___Save_agent_draft">
+  <componenttype>9</componenttype>
+  <description>Saves the retention brief (draftType RetentionBrief) or the fix-up email draft (draftType Outreach) on the Transfer Request, notifies the advisor or ops analyst in Teams and writes the audit log. Does not send any email to the client.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Transfers - Save agent draft</name>
+  <parentbotid>
+    <schemaname>msse_TransferOutAgent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

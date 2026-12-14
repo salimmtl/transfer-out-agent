@@ -1,0 +1,135 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "msse_IntakeMailbox",
+      "Value": "",
+      "Name": {
+        "Default": "Intake Mailbox",
+        "ByLcid": {
+          "1033": "Intake Mailbox"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Mailbox that receives transfer authorization forms and sends outreach.",
+        "ByLcid": {
+          "1033": "Mailbox that receives transfer authorization forms and sends outreach."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "msse_MinConfidence",
+      "Value": "",
+      "DefaultValue": "0.8",
+      "Name": {
+        "Default": "Minimum Extraction Confidence",
+        "ByLcid": {
+          "1033": "Minimum Extraction Confidence"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Fields below this confidence make the request not in good order.",
+        "ByLcid": {
+          "1033": "Fields below this confidence make the request not in good order."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "msse_OpsAnalystEmail",
+      "Value": "",
+      "Name": {
+        "Default": "Ops Analyst Email",
+        "ByLcid": {
+          "1033": "Ops Analyst Email"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Who approves exception outreach drafts.",
+        "ByLcid": {
+          "1033": "Who approves exception outreach drafts."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "msse_RetentionThreshold",
+      "Value": "",
+      "DefaultValue": "50000",
+      "Name": {
+        "Default": "Retention Threshold",
+        "ByLcid": {
+          "1033": "Retention Threshold"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Transfers at or above this amount (CAD) go to retention review.",
+        "ByLcid": {
+          "1033": "Transfers at or above this amount (CAD) go to retention review."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "msse_TargetBusinessDays",
+      "Value": "",
+      "DefaultValue": "10",
+      "Name": {
+        "Default": "Target Business Days",
+        "ByLcid": {
+          "1033": "Target Business Days"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Time target in business days from receipt.",
+        "ByLcid": {
+          "1033": "Time target in business days from receipt."
+        }
+      },
+      "IsRequired": false
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "msse_wgtransfers.cr.agentnode.ai",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_agentnode"
+    },
+    {
+      "LogicalName": "msse_wgtransfers.cr.dataverse.agent",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "msse_wgtransfers.cr.dataverse.workflows",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "msse_wgtransfers.cr.onedrive.workflows",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+    },
+    {
+      "LogicalName": "msse_wgtransfers.cr.outlook.workflows",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    },
+    {
+      "LogicalName": "msse_wgtransfers.cr.teams.workflows",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+    }
+  ],
+  "CopilotAgents": [
+    {
+      "AadGroupId": "00000000-0000-0000-0000-000000000000",
+      "Name": "msse_TransferOutAgent"
+    }
+  ]
+}

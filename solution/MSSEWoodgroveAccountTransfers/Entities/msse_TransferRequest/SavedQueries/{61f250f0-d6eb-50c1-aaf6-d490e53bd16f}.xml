@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{61f250f0-d6eb-50c1-aaf6-d490e53bd16f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="msse_name" select="1" icon="1" preview="1">
+        <row name="result" id="msse_transferrequestid">
+          <cell name="msse_requestnumber" width="100" />
+          <cell name="msse_clientnameonform" width="180" />
+          <cell name="msse_transferamount" width="120" />
+          <cell name="msse_status" width="180" />
+          <cell name="msse_retentionoutcome" width="120" />
+          <cell name="msse_amountretained" width="120" />
+          <cell name="msse_retentionreason" width="160" />
+          <cell name="msse_receivedon" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="msse_transferrequest">
+          <attribute name="msse_requestnumber" />
+          <attribute name="msse_clientnameonform" />
+          <attribute name="msse_transferamount" />
+          <attribute name="msse_status" />
+          <attribute name="msse_retentionoutcome" />
+          <attribute name="msse_amountretained" />
+          <attribute name="msse_retentionreason" />
+          <attribute name="msse_receivedon" />
+          <attribute name="msse_transferrequestid" />
+          <order attribute="msse_receivedon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="msse_retentionrequired" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Retention reviews" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

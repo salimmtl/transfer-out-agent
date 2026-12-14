@@ -1,0 +1,1 @@
+{"userMessage":"Retention card: require 0 \u003C amount retained \u003C transfer amount when outcome is Partly kept (inline error, no save); amount not required for Kept/Lost; card read-only unless status is Under retention review.","agentMessage":"Added Partly kept amount validation and status-gated read-only mode to RetentionCard."}

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="msse_transferaccounttype" localizedName="Transfer Account Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Transfer Account Type" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="677310000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="TFSA" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="RRSP" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Spousal RRSP" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="RRIF" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="LIRA" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="LIF" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310006" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="RESP" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="677310007" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Non-registered" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

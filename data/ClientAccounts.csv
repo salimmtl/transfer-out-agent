@@ -1,0 +1,17 @@
+Client Name,First Name,Last Name,SIN (last 3),Account Number,Account Type,Market Value,Open Orders,RRIF Minimum Paid,Client Since,Advisor Name,Advisor Email,Client Email
+Daniel Okafor,Daniel,Okafor,418,WG-4471203,Non-registered,128450.00,No,No,2015-03-12,Demo Advisor,advisor@yourtenant.example,daniel.okafor@example.com
+Priya Raman,Priya,Raman,772,WG-5582917,RRSP,612300.00,No,No,2009-06-01,Demo Advisor,advisor@yourtenant.example,priya.raman@example.com
+William Beringer,William,Beringer,946,WG-1234567,TFSA,88900.00,No,No,2018-09-20,Demo Advisor,advisor@yourtenant.example,william.beringer@example.com
+Mitchell Jordan,Mitchell,Jordan,136,WG-2468753,Non-registered,241000.00,Yes,No,2012-11-05,Demo Advisor,advisor@yourtenant.example,mitchell.jordan@example.com
+Ellis Turner,Ellis,Turner,238,WG-7890123,TFSA,104500.00,No,No,2020-01-15,Demo Advisor,advisor@yourtenant.example,ellis.turner@example.com
+Sofia Marchetti,Sofia,Marchetti,551,WG-3305518,RRIF,455200.00,No,No,2004-04-22,Demo Advisor,advisor@yourtenant.example,sofia.marchetti@example.com
+Hannah Lefebvre,Hannah,Lefebvre,093,WG-6617240,RRSP,73400.00,No,No,2021-08-30,Demo Advisor,advisor@yourtenant.example,hannah.lefebvre@example.com
+Marcus Chen,Marcus,Chen,327,WG-9020413,Non-registered,1320000.00,No,No,2007-02-14,Demo Advisor,advisor@yourtenant.example,marcus.chen@example.com
+Aisha Mohammed,Aisha,Mohammed,684,WG-1188450,RESP,61200.00,No,No,2016-10-03,Demo Advisor,advisor@yourtenant.example,aisha.mohammed@example.com
+Gabriel Roy,Gabriel,Roy,205,WG-5039877,LIRA,198700.00,No,No,2011-05-19,Demo Advisor,advisor@yourtenant.example,gabriel.roy@example.com
+Kenji Nakamura,Kenji,Nakamura,561,WG-7310452,Non-registered,96400.00,No,No,2017-04-11,Demo Advisor,advisor@yourtenant.example,kenji.nakamura@example.com
+Isabelle Dubois,Isabelle,Dubois,903,WG-8124660,RRIF,538900.00,No,Yes,2006-09-28,Demo Advisor,advisor@yourtenant.example,isabelle.dubois@example.com
+Arjun Patel,Arjun,Patel,208,WG-2967015,RRSP,142300.00,No,No,2019-02-07,Demo Advisor,advisor@yourtenant.example,arjun.patel@example.com
+Emma Fraser,Emma,Fraser,754,WG-5408129,Non-registered,67800.00,No,No,2020-06-16,Demo Advisor,advisor@yourtenant.example,emma.fraser@example.com
+Tunde Oyelaran,Tunde,Oyelaran,046,WG-6731884,TFSA,118250.00,No,No,2013-11-25,Demo Advisor,advisor@yourtenant.example,tunde.oyelaran@example.com
+Sara Lindqvist,Sara,Lindqvist,382,WG-3392507,RRSP,204600.00,No,No,2010-03-30,Demo Advisor,advisor@yourtenant.example,sara.lindqvist@example.com

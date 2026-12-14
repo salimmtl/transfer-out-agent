@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="msse_RetentionThreshold">
+  <defaultvalue>50000</defaultvalue>
+  <description default="Transfers at or above this amount (CAD) go to retention review.">
+    <label description="Transfers at or above this amount (CAD) go to retention review." languagecode="1033" />
+  </description>
+  <displayname default="Retention Threshold">
+    <label description="Retention Threshold" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

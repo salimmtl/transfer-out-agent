@@ -1,0 +1,616 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_transfer_decision_is_recorded": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "msse_transferrequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "msse_retentionoutcome,msse_outreachstatus"
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Apply decision",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "When_a_transfer_decision_is_recorded",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "shared_commondataserviceforapps",
+                          "operationName": "SubscribeWebhookTrigger",
+                          "operationType": "OpenApiConnectionWebhook",
+                          "inputs": {
+                            "subscriptionRequest/message": 3,
+                            "subscriptionRequest/entityname": "msse_transferrequest",
+                            "subscriptionRequest/scope": 4,
+                            "subscriptionRequest/filteringattributes": "msse_retentionoutcome,msse_outreachstatus"
+                          },
+                          "displayName": "When_a_transfer_decision_is_recorded",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "Outreach Approved",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "0",
+                            "name": "Condition 1",
+                            "expression": "{\"equals\":[\"@triggerOutputs()?['body/msse_outreachstatus']\",677310001]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:0",
+                          "label": "Condition 1"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Send Outreach",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_office365",
+                        "operationName": "SendEmailV2",
+                        "parameters": {
+                          "emailMessage/To": "@triggerOutputs()?['body/msse_outreachto']",
+                          "emailMessage/Subject": "@triggerOutputs()?['body/msse_outreachsubject']",
+                          "emailMessage/Body": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px\">', replace(coalesce(triggerOutputs()?['body/msse_outreachdraft'], ''), decodeUriComponent('%0A'), '<br>'), '</div>')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_office365",
+                        "displayName": "Send_Outreach"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Mark Sent",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                          "item/msse_outreachstatus": 677310002,
+                          "item/msse_status": 677310003,
+                          "item/msse_outreachsenton": "@utcNow()"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Mark_Sent"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "Audit Sent",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Outreach approved and sent",
+                          "item/msse_actortype": 677310001,
+                          "item/msse_actor": "@coalesce(triggerOutputs()?['body/msse_approvedby'], 'Ops analyst')",
+                          "item/msse_decision": "@concat('Approved and sent to ', coalesce(triggerOutputs()?['body/msse_outreachto'], ''))",
+                          "item/msse_details": "@coalesce(triggerOutputs()?['body/msse_outreachsubject'], '')",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Sent"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-3": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-5",
+                    "name": "Retention Recorded",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "0",
+                            "name": "Condition 1",
+                            "expression": "{\"and\":[{\"not\":[{\"empty\":[\"@string(coalesce(triggerOutputs()?['body/msse_retentionoutcome'], ''))\"]}]},{\"equals\":[\"@triggerOutputs()?['body/msse_status']\",677310001]}]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:0",
+                          "label": "Condition 1"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-4": [
+                            "Succeeded"
+                          ],
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-6",
+                    "name": "Apply Outcome",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                          "item/msse_status": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 677310006, 677310004)",
+                          "item/msse_amountretained": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310002), 0, min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)))))",
+                          "item/msse_amounttransferred": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 0, if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310002), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), sub(float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0))))))",
+                          "item/msse_completedon": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), utcNow(), null)"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Apply_Outcome"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-7",
+                    "name": "Audit Outcome",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Retention outcome recorded",
+                          "item/msse_actortype": 677310001,
+                          "item/msse_actor": "Advisor",
+                          "item/msse_decision": "@concat(if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 'Kept', if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310001), 'Partly kept', 'Lost')), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310001), concat(' ($', formatNumber(min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0))), 'N0'), ' retained)'), ''), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), ' -> closed, assets retained', ' -> approved for processing'))",
+                          "item/msse_details": "@coalesce(triggerOutputs()?['body/msse_advisornotes'], '')",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Outcome"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-6": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-node-1-condition:0-node-2",
+                    "source": "node-1",
+                    "target": "node-2",
+                    "sourceHandle": "condition:0"
+                  },
+                  {
+                    "id": "edge-node-2-node-3",
+                    "source": "node-2",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-3-node-4",
+                    "source": "node-3",
+                    "target": "node-4"
+                  },
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-node-5-condition:0-node-6",
+                    "source": "node-5",
+                    "target": "node-6",
+                    "sourceHandle": "condition:0"
+                  },
+                  {
+                    "id": "edge-node-6-node-7",
+                    "source": "node-6",
+                    "target": "node-7"
+                  },
+                  {
+                    "id": "edge-node-4-node-5",
+                    "source": "node-4",
+                    "target": "node-5"
+                  },
+                  {
+                    "id": "edge-node-1-else-node-5",
+                    "source": "node-1",
+                    "target": "node-5",
+                    "sourceHandle": "else"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  },
+                  "shared_office365": {
+                    "api": {
+                      "name": "shared_office365"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.outlook.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-1": [
+                  "Outreach_Approved"
+                ],
+                "node-2": [
+                  "Send_Outreach"
+                ],
+                "node-3": [
+                  "Mark_Sent"
+                ],
+                "node-4": [
+                  "Audit_Sent"
+                ],
+                "node-5": [
+                  "Retention_Recorded"
+                ],
+                "node-6": [
+                  "Apply_Outcome"
+                ],
+                "node-7": [
+                  "Audit_Outcome"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Outreach_Approved": {
+          "type": "If",
+          "expression": "@equals(triggerOutputs()?['body/msse_outreachstatus'], 677310001)",
+          "actions": {
+            "Send_Outreach": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "@triggerOutputs()?['body/msse_outreachto']",
+                  "emailMessage/Subject": "@triggerOutputs()?['body/msse_outreachsubject']",
+                  "emailMessage/Body": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px\">', replace(coalesce(triggerOutputs()?['body/msse_outreachdraft'], ''), decodeUriComponent('%0A'), '<br>'), '</div>')"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Send_Outreach"
+              }
+            },
+            "Mark_Sent": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferrequests",
+                  "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                  "item/msse_outreachstatus": 677310002,
+                  "item/msse_status": 677310003,
+                  "item/msse_outreachsenton": "@utcNow()"
+                }
+              },
+              "runAfter": {
+                "Send_Outreach": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "nodeId": "Mark_Sent"
+              }
+            },
+            "Audit_Sent": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferauditlogs",
+                  "item/msse_name": "Outreach approved and sent",
+                  "item/msse_actortype": 677310001,
+                  "item/msse_actor": "@coalesce(triggerOutputs()?['body/msse_approvedby'], 'Ops analyst')",
+                  "item/msse_decision": "@concat('Approved and sent to ', coalesce(triggerOutputs()?['body/msse_outreachto'], ''))",
+                  "item/msse_details": "@coalesce(triggerOutputs()?['body/msse_outreachsubject'], '')",
+                  "item/msse_eventon": "@utcNow()",
+                  "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+                }
+              },
+              "runAfter": {
+                "Mark_Sent": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "nodeId": "Audit_Sent"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "metadata": {
+            "nodeId": "Outreach_Approved"
+          }
+        },
+        "Retention_Recorded": {
+          "type": "If",
+          "expression": "@and(not(empty(string(coalesce(triggerOutputs()?['body/msse_retentionoutcome'], '')))), equals(triggerOutputs()?['body/msse_status'], 677310001))",
+          "runAfter": {
+            "Outreach_Approved": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Apply_Outcome": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferrequests",
+                  "recordId": "@triggerOutputs()?['body/msse_transferrequestid']",
+                  "item/msse_status": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 677310006, 677310004)",
+                  "item/msse_amountretained": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310002), 0, min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)))))",
+                  "item/msse_amounttransferred": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 0, if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310002), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), sub(float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0)), min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0))))))",
+                  "item/msse_completedon": "@if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), utcNow(), null)"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Apply_Outcome"
+              }
+            },
+            "Audit_Outcome": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferauditlogs",
+                  "item/msse_name": "Retention outcome recorded",
+                  "item/msse_actortype": 677310001,
+                  "item/msse_actor": "Advisor",
+                  "item/msse_decision": "@concat(if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), 'Kept', if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310001), 'Partly kept', 'Lost')), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310001), concat(' ($', formatNumber(min(max(float(coalesce(triggerOutputs()?['body/msse_amountretained'], 0)), 0), float(coalesce(triggerOutputs()?['body/msse_transferamount'], 0))), 'N0'), ' retained)'), ''), if(equals(triggerOutputs()?['body/msse_retentionoutcome'], 677310000), ' -> closed, assets retained', ' -> approved for processing'))",
+                  "item/msse_details": "@coalesce(triggerOutputs()?['body/msse_advisornotes'], '')",
+                  "item/msse_eventon": "@utcNow()",
+                  "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerOutputs()?['body/msse_transferrequestid'], ')')"
+                }
+              },
+              "runAfter": {
+                "Apply_Outcome": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "nodeId": "Audit_Outcome"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "metadata": {
+            "nodeId": "Retention_Recorded"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

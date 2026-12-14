@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="msse_IntakeMailbox">
+  <description default="Mailbox that receives transfer authorization forms and sends outreach.">
+    <label description="Mailbox that receives transfer authorization forms and sends outreach." languagecode="1033" />
+  </description>
+  <displayname default="Intake Mailbox">
+    <label description="Intake Mailbox" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

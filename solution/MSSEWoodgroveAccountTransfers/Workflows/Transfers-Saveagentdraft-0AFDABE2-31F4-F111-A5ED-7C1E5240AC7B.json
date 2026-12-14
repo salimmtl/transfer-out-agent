@@ -1,0 +1,1007 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_teams": {
+        "api": {
+          "name": "shared_teams"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "msse_wgtransfers.cr.teams.workflows"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "requestId": {
+                  "type": "string",
+                  "description": "requestId returned by 'Transfers - Process transfer request'"
+                },
+                "draftType": {
+                  "type": "string",
+                  "description": "RetentionBrief or Outreach"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The retention brief (markdown) or the fix-up email body (plain text)"
+                },
+                "outreachRecipient": {
+                  "type": "string",
+                  "description": "Outreach only: Client or Receiving firm"
+                },
+                "outreachTo": {
+                  "type": "string",
+                  "description": "Outreach only: recipient email address"
+                },
+                "outreachSubject": {
+                  "type": "string",
+                  "description": "Outreach only: email subject"
+                }
+              },
+              "required": [
+                "requestId",
+                "draftType",
+                "content"
+              ]
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Transfers - Save agent draft",
+                "nodes": [
+                  {
+                    "id": "start",
+                    "name": "When an agent calls the flow",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "Skills",
+                          "operationName": "SkillsButton",
+                          "kind": "Skills",
+                          "inputs": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "requestId": {
+                                  "type": "string",
+                                  "description": "requestId returned by 'Transfers - Process transfer request'",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Request Id",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "draftType": {
+                                  "type": "string",
+                                  "description": "RetentionBrief or Outreach",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Draft Type",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "content": {
+                                  "type": "string",
+                                  "description": "The retention brief (markdown) or the fix-up email body (plain text)",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Content",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "outreachRecipient": {
+                                  "type": "string",
+                                  "description": "Outreach only: Client or Receiving firm",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Outreach Recipient",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "outreachTo": {
+                                  "type": "string",
+                                  "description": "Outreach only: recipient email address",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Outreach To",
+                                  "x-ms-content-hint": "TEXT"
+                                },
+                                "outreachSubject": {
+                                  "type": "string",
+                                  "description": "Outreach only: email subject",
+                                  "x-ms-dynamically-added": true,
+                                  "title": "Outreach Subject",
+                                  "x-ms-content-hint": "TEXT"
+                                }
+                              },
+                              "required": [
+                                "requestId",
+                                "draftType",
+                                "content"
+                              ]
+                            }
+                          },
+                          "displayName": "When an agent calls the flow"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "node-1",
+                    "name": "List Policy",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "ListRecords",
+                        "parameters": {
+                          "entityName": "environmentvariabledefinitions",
+                          "$select": "schemaname,defaultvalue",
+                          "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+                          "$filter": "startswith(schemaname,'msse_')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "List_Policy"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-2",
+                    "name": "Get Request",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "GetItem",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerBody()?['requestId']",
+                          "$expand": "msse_ClientAccountRef($select=msse_advisoremail,msse_advisorname,msse_name)"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Get_Request"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "name": "Ops Var",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 1300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "query",
+                        "operationName": "query",
+                        "parameters": {
+                          "from": "@body('List_Policy')?['value']",
+                          "where": "{\"equals\":[\"@item()?['schemaname']\",\"msse_OpsAnalystEmail\"]}"
+                        },
+                        "displayName": "Ops_Var",
+                        "description": "Filter an array based on a condition.",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-1": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Is Retention Brief",
+                    "type": "ifElse",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "conditions": [
+                          {
+                            "id": "0",
+                            "name": "Condition 1",
+                            "expression": "{\"equals\":[\"@triggerBody()?['draftType']\",\"RetentionBrief\"]}"
+                          }
+                        ]
+                      },
+                      "outcomes": [
+                        {
+                          "id": "condition:0",
+                          "label": "Condition 1"
+                        },
+                        {
+                          "id": "else",
+                          "label": "Else"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-2": [
+                            "Succeeded"
+                          ],
+                          "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "Save Brief",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerBody()?['requestId']",
+                          "item/msse_retentionbrief": "@triggerBody()?['content']"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Save_Brief"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-5",
+                    "name": "Notify Advisor",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_teams",
+                        "operationName": "PostMessageToConversation",
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Chat with Flow bot",
+                          "body/recipient": "@coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisoremail'], coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], ''))",
+                          "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' wants to move $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_teams",
+                        "displayName": "Notify_Advisor"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-4": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-6",
+                    "name": "Audit Brief",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2900,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Retention brief prepared",
+                          "item/msse_actortype": 677310000,
+                          "item/msse_actor": "Transfer-Out Agent",
+                          "item/msse_decision": "@concat('Brief sent to advisor ', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisorname'], ''))",
+                          "item/msse_details": "@triggerBody()?['content']",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerBody()?['requestId'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Brief"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-5": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-7",
+                    "name": "Save Outreach",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 400
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferrequests",
+                          "recordId": "@triggerBody()?['requestId']",
+                          "item/msse_outreachdraft": "@triggerBody()?['content']",
+                          "item/msse_outreachsubject": "@triggerBody()?['outreachSubject']",
+                          "item/msse_outreachto": "@triggerBody()?['outreachTo']",
+                          "item/msse_outreachrecipient": "@if(equals(triggerBody()?['outreachRecipient'], 'Receiving firm'), 677310001, 677310000)",
+                          "item/msse_outreachstatus": 677310000,
+                          "item/msse_status": 677310002
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Save_Outreach"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-8",
+                    "name": "Notify Ops",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2500,
+                      "y": 400
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_teams",
+                        "operationName": "PostMessageToConversation",
+                        "parameters": {
+                          "poster": "Flow bot",
+                          "location": "Chat with Flow bot",
+                          "body/recipient": "@coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], '')",
+                          "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The transfer request from ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_teams",
+                        "displayName": "Notify_Ops"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-7": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-9",
+                    "name": "Audit Outreach",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2900,
+                      "y": 400
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "CreateRecord",
+                        "parameters": {
+                          "entityName": "msse_transferauditlogs",
+                          "item/msse_name": "Outreach draft prepared",
+                          "item/msse_actortype": 677310000,
+                          "item/msse_actor": "Transfer-Out Agent",
+                          "item/msse_decision": "@concat('Fix-up email drafted to ', coalesce(triggerBody()?['outreachRecipient'], 'Client'), ' (', coalesce(triggerBody()?['outreachTo'], ''), '); waiting for ops analyst approval')",
+                          "item/msse_details": "@triggerBody()?['content']",
+                          "item/msse_eventon": "@utcNow()",
+                          "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerBody()?['requestId'], ')')"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Audit_Outreach"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-8": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "name": "Respond",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 3300,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "response",
+                        "operationName": "response",
+                        "parameters": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "boolean": {
+                                "type": "boolean",
+                                "x-ms-dynamically-added": true,
+                                "title": "Saved",
+                                "x-ms-content-hint": "BOOLEAN"
+                              },
+                              "text": {
+                                "type": "string",
+                                "x-ms-dynamically-added": true,
+                                "title": "Record Url",
+                                "x-ms-content-hint": "TEXT"
+                              }
+                            },
+                            "required": [
+                              "boolean",
+                              "text"
+                            ]
+                          },
+                          "body": {
+                            "boolean": true,
+                            "text": "@concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId'])"
+                          },
+                          "statusCode": 200
+                        },
+                        "displayName": "Respond",
+                        "category": "request",
+                        "categoryDisplayName": "Request",
+                        "kind": "Skills"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-6": [
+                            "Succeeded"
+                          ],
+                          "node-9": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-node-1",
+                    "source": "start",
+                    "target": "node-1"
+                  },
+                  {
+                    "id": "edge-start-node-2",
+                    "source": "start",
+                    "target": "node-2"
+                  },
+                  {
+                    "id": "edge-node-1-builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "source": "node-1",
+                    "target": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa"
+                  },
+                  {
+                    "id": "edge-node-3-condition:0-node-4",
+                    "source": "node-3",
+                    "target": "node-4",
+                    "sourceHandle": "condition:0"
+                  },
+                  {
+                    "id": "edge-node-4-node-5",
+                    "source": "node-4",
+                    "target": "node-5"
+                  },
+                  {
+                    "id": "edge-node-5-node-6",
+                    "source": "node-5",
+                    "target": "node-6"
+                  },
+                  {
+                    "id": "edge-node-3-else-node-7",
+                    "source": "node-3",
+                    "target": "node-7",
+                    "sourceHandle": "else"
+                  },
+                  {
+                    "id": "edge-node-7-node-8",
+                    "source": "node-7",
+                    "target": "node-8"
+                  },
+                  {
+                    "id": "edge-node-8-node-9",
+                    "source": "node-8",
+                    "target": "node-9"
+                  },
+                  {
+                    "id": "edge-node-2-node-3",
+                    "source": "node-2",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa-node-3",
+                    "source": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-6-builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "source": "node-6",
+                    "target": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45"
+                  },
+                  {
+                    "id": "edge-node-9-builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "source": "node-9",
+                    "target": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.dataverse.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  },
+                  "shared_teams": {
+                    "api": {
+                      "name": "shared_teams"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "msse_wgtransfers.cr.teams.workflows"
+                    },
+                    "runtimeSource": "embedded"
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "node-1": [
+                  "List_Policy"
+                ],
+                "node-2": [
+                  "Get_Request"
+                ],
+                "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa": [
+                  "Ops_Var"
+                ],
+                "node-3": [
+                  "Is_Retention_Brief"
+                ],
+                "node-4": [
+                  "Save_Brief"
+                ],
+                "node-5": [
+                  "Notify_Advisor"
+                ],
+                "node-6": [
+                  "Audit_Brief"
+                ],
+                "node-7": [
+                  "Save_Outreach"
+                ],
+                "node-8": [
+                  "Notify_Ops"
+                ],
+                "node-9": [
+                  "Audit_Outreach"
+                ],
+                "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45": [
+                  "Respond"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_Policy": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "environmentvariabledefinitions",
+              "$select": "schemaname,defaultvalue",
+              "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)",
+              "$filter": "startswith(schemaname,'msse_')"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "List_Policy"
+          }
+        },
+        "Ops_Var": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('List_Policy')?['value']",
+            "where": "@equals(item()?['schemaname'], 'msse_OpsAnalystEmail')"
+          },
+          "runAfter": {
+            "List_Policy": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Ops_Var"
+          }
+        },
+        "Get_Request": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "msse_transferrequests",
+              "recordId": "@triggerBody()?['requestId']",
+              "$expand": "msse_ClientAccountRef($select=msse_advisoremail,msse_advisorname,msse_name)"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "nodeId": "Get_Request"
+          }
+        },
+        "Is_Retention_Brief": {
+          "type": "If",
+          "expression": "@equals(triggerBody()?['draftType'], 'RetentionBrief')",
+          "runAfter": {
+            "Get_Request": [
+              "Succeeded"
+            ],
+            "Ops_Var": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Save_Brief": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferrequests",
+                  "recordId": "@triggerBody()?['requestId']",
+                  "item/msse_retentionbrief": "@triggerBody()?['content']"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "nodeId": "Save_Brief"
+              }
+            },
+            "Notify_Advisor": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                  "connectionName": "shared_teams",
+                  "operationId": "PostMessageToConversation"
+                },
+                "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Chat with Flow bot",
+                  "body/recipient": "@coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisoremail'], coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], ''))",
+                  "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' wants to move $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
+                }
+              },
+              "runAfter": {
+                "Save_Brief": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "nodeId": "Notify_Advisor"
+              }
+            },
+            "Audit_Brief": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "msse_transferauditlogs",
+                  "item/msse_name": "Retention brief prepared",
+                  "item/msse_actortype": 677310000,
+                  "item/msse_actor": "Transfer-Out Agent",
+                  "item/msse_decision": "@concat('Brief sent to advisor ', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisorname'], ''))",
+                  "item/msse_details": "@triggerBody()?['content']",
+                  "item/msse_eventon": "@utcNow()",
+                  "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerBody()?['requestId'], ')')"
+                }
+              },
+              "runAfter": {
+                "Notify_Advisor": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "nodeId": "Audit_Brief"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Save_Outreach": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateRecord"
+                  },
+                  "parameters": {
+                    "entityName": "msse_transferrequests",
+                    "recordId": "@triggerBody()?['requestId']",
+                    "item/msse_outreachdraft": "@triggerBody()?['content']",
+                    "item/msse_outreachsubject": "@triggerBody()?['outreachSubject']",
+                    "item/msse_outreachto": "@triggerBody()?['outreachTo']",
+                    "item/msse_outreachrecipient": "@if(equals(triggerBody()?['outreachRecipient'], 'Receiving firm'), 677310001, 677310000)",
+                    "item/msse_outreachstatus": 677310000,
+                    "item/msse_status": 677310002
+                  }
+                },
+                "runAfter": {},
+                "metadata": {
+                  "nodeId": "Save_Outreach"
+                }
+              },
+              "Notify_Ops": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                    "connectionName": "shared_teams",
+                    "operationId": "PostMessageToConversation"
+                  },
+                  "parameters": {
+                    "poster": "Flow bot",
+                    "location": "Chat with Flow bot",
+                    "body/recipient": "@coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], '')",
+                    "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The transfer request from ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
+                  }
+                },
+                "runAfter": {
+                  "Save_Outreach": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "nodeId": "Notify_Ops"
+                }
+              },
+              "Audit_Outreach": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord"
+                  },
+                  "parameters": {
+                    "entityName": "msse_transferauditlogs",
+                    "item/msse_name": "Outreach draft prepared",
+                    "item/msse_actortype": 677310000,
+                    "item/msse_actor": "Transfer-Out Agent",
+                    "item/msse_decision": "@concat('Fix-up email drafted to ', coalesce(triggerBody()?['outreachRecipient'], 'Client'), ' (', coalesce(triggerBody()?['outreachTo'], ''), '); waiting for ops analyst approval')",
+                    "item/msse_details": "@triggerBody()?['content']",
+                    "item/msse_eventon": "@utcNow()",
+                    "item/msse_TransferRequestRef@odata.bind": "@concat('/msse_transferrequests(', triggerBody()?['requestId'], ')')"
+                  }
+                },
+                "runAfter": {
+                  "Notify_Ops": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "nodeId": "Audit_Outreach"
+                }
+              }
+            }
+          },
+          "metadata": {
+            "nodeId": "Is_Retention_Brief"
+          }
+        },
+        "Respond": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "saved": {
+                  "type": "boolean"
+                },
+                "recordUrl": {
+                  "type": "string"
+                }
+              }
+            },
+            "body": {
+              "saved": true,
+              "recordUrl": "@concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId'])"
+            }
+          },
+          "runAfter": {
+            "Is_Retention_Brief": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Respond"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "CopilotStudioMcp",
+          "modifiedSources": "CopilotStudioMcp"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
