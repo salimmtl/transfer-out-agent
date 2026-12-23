@@ -1,2 +1,92 @@
 kind: WorkflowTool
 workflowId: ee1402d8-31f4-f111-a5ed-7c1e5240ac7b
+toolInputs:
+  - name: channel
+    description: Email or Chat
+
+  - name: submitterEmail
+    description: Email of the person who submitted the form; receives the completion confirmation
+
+  - name: clientName
+    description: Client name exactly as written on the form
+
+  - name: sinLast3
+    description: Last 3 digits of the SIN on the form, or empty
+
+  - name: accountNumber
+    description: Account number at the relinquishing institution (Woodgrove Bank), e.g. WG-4471203
+
+  - name: formType
+    description: CA56 (non-registered form), CA63 (registered form) or Unknown
+
+  - name: accountType
+    description: "Registered type ticked on the form: TFSA, RRSP, Spousal RRSP, RRIF, LIRA, LIF, RESP, or Non-registered for a CA56 form"
+
+  - name: receivingInstitution
+    description: Firm receiving the assets
+
+  - name: receivingAccountNumber
+    description: Client account number at the receiving firm
+
+  - name: transferMethod
+    description: All in cash, All in kind, Mixed, Partial or Not specified
+
+  - name: currency
+    description: CAD, USD, All or Not specified
+
+  - name: amount
+    description: Total amount to transfer in CAD
+
+  - name: signaturePresent
+    description: True if the account holder signature box is signed
+
+  - name: signatureDate
+    description: Signature date as YYYY-MM-DD, or empty if the date box is blank
+
+  - name: lowestConfidence
+    description: Lowest confidence (0-1) across the extracted key fields
+
+  - name: extractionJson
+    description: The full extraction result as JSON text
+
+toolOutputs:
+  - name: requestId
+
+  - name: requestNumber
+
+  - name: recordUrl
+
+  - name: failedChecks
+
+  - name: route
+
+  - name: status
+
+  - name: clientNameOnFile
+
+  - name: accountTypeOnFile
+
+  - name: clientSince
+
+  - name: advisorName
+
+  - name: advisorEmail
+
+  - name: clientEmail
+
+  - name: inGoodOrder
+
+  - name: retentionRequired
+
+  - name: accountFound
+
+  - name: retentionThreshold
+
+  - name: amount
+
+  - name: marketValue
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker

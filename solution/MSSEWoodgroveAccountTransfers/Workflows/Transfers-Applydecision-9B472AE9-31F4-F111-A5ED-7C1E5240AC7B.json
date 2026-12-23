@@ -103,7 +103,7 @@
                           {
                             "id": "0",
                             "name": "Condition 1",
-                            "expression": "{\"equals\":[\"@triggerOutputs()?['body/msse_outreachstatus']\",677310001]}"
+                            "expression": "{\"and\":[{\"equals\":[\"@triggerOutputs()?['body/msse_outreachstatus']\",677310001]},{\"equals\":[\"@triggerOutputs()?['body/msse_status']\",677310002]}]}"
                           }
                         ]
                       },
@@ -266,14 +266,7 @@
                         }
                       ],
                       "settings": {
-                        "runAfter": {
-                          "node-4": [
-                            "Succeeded"
-                          ],
-                          "node-1": [
-                            "Succeeded"
-                          ]
-                        }
+                        "runAfter": {}
                       }
                     }
                   },
@@ -390,6 +383,11 @@
                     "target": "node-7"
                   },
                   {
+                    "id": "edge-start-node-5",
+                    "source": "start",
+                    "target": "node-5"
+                  },
+                  {
                     "id": "edge-node-4-node-5",
                     "source": "node-4",
                     "target": "node-5"
@@ -452,7 +450,7 @@
       "actions": {
         "Outreach_Approved": {
           "type": "If",
-          "expression": "@equals(triggerOutputs()?['body/msse_outreachstatus'], 677310001)",
+          "expression": "@and(equals(triggerOutputs()?['body/msse_outreachstatus'], 677310001), equals(triggerOutputs()?['body/msse_status'], 677310002))",
           "actions": {
             "Send_Outreach": {
               "type": "OpenApiConnection",
@@ -537,11 +535,7 @@
         "Retention_Recorded": {
           "type": "If",
           "expression": "@and(not(empty(string(coalesce(triggerOutputs()?['body/msse_retentionoutcome'], '')))), equals(triggerOutputs()?['body/msse_status'], 677310001))",
-          "runAfter": {
-            "Outreach_Approved": [
-              "Succeeded"
-            ]
-          },
+          "runAfter": {},
           "actions": {
             "Apply_Outcome": {
               "type": "OpenApiConnection",

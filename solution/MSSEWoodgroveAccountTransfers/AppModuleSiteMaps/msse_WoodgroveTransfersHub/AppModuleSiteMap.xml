@@ -8,7 +8,7 @@
   <SiteMap IntroducedVersion="7.0.0.0">
     <Area Id="msse_area_transfers" ShowGroups="true">
       <Titles>
-        <Title LCID="1033" Title="Transfers" />
+        <Title LCID="1033" Title="Investment account transfers" />
       </Titles>
       <Group Id="msse_grp_work" IsProfile="false">
         <Titles>
@@ -45,9 +45,19 @@
           </Titles>
         </SubArea>
       </Group>
+      <Group Id="msse_grp_demo" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Demo" />
+        </Titles>
+        <SubArea Id="msse_sa_democenter" VectorIcon="/_imgs/TableIconsFluentV9/document_one_page_sparkle.svg" Icon="/_imgs/imagestrips/transparent_spacer.gif" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" GenPageId="2b443444-2dac-415e-a66c-d144cb7b7355">
+          <Titles>
+            <Title LCID="1033" Title="Demo Center" />
+          </Titles>
+        </SubArea>
+      </Group>
     </Area>
   </SiteMap>
   <LocalizedNames>
-    <LocalizedName description="Woodgrove Transfers Hub" languagecode="1033" />
+    <LocalizedName description="Investment Account Transfer Hub" languagecode="1033" />
   </LocalizedNames>
 </AppModuleSiteMap>

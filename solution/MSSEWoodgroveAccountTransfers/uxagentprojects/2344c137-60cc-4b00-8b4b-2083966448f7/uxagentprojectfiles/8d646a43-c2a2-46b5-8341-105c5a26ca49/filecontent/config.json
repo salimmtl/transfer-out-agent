@@ -1,1 +1,1 @@
-{"dataSources":["msse_transferrequest","msse_clientaccount","msse_transferauditlog","msse_transferoutprocess"],"model":"claude-opus-4.5"}
+{"dataSources":["msse_transferrequest","msse_clientaccount","msse_transferauditlog","msse_transferoutprocess","environmentvariabledefinition","environmentvariablevalue"],"model":"claude-opus-5.6"}

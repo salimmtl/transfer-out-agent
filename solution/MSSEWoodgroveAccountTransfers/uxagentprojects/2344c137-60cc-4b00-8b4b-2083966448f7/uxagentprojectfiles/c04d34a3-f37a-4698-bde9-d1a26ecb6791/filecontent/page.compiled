@@ -178,6 +178,69 @@ var msse_transferoutprocess_statuscode;
     msse_transferoutprocess_statuscode[msse_transferoutprocess_statuscode["Finished"] = 2] = "Finished";
     msse_transferoutprocess_statuscode[msse_transferoutprocess_statuscode["Aborted"] = 3] = "Aborted";
 })(msse_transferoutprocess_statuscode || (msse_transferoutprocess_statuscode = {}));
+var environmentvariabledefinition_statecode;
+(function (environmentvariabledefinition_statecode) {
+    environmentvariabledefinition_statecode[environmentvariabledefinition_statecode["Active"] = 0] = "Active";
+    environmentvariabledefinition_statecode[environmentvariabledefinition_statecode["Inactive"] = 1] = "Inactive";
+})(environmentvariabledefinition_statecode || (environmentvariabledefinition_statecode = {}));
+var environmentvariabledefinition_statuscode;
+(function (environmentvariabledefinition_statuscode) {
+    environmentvariabledefinition_statuscode[environmentvariabledefinition_statuscode["Active"] = 1] = "Active";
+    environmentvariabledefinition_statuscode[environmentvariabledefinition_statuscode["Inactive"] = 2] = "Inactive";
+})(environmentvariabledefinition_statuscode || (environmentvariabledefinition_statuscode = {}));
+var environmentvariabledefinition_componentstate;
+(function (environmentvariabledefinition_componentstate) {
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Published"] = 0] = "Published";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Unpublished"] = 1] = "Unpublished";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Deleted"] = 2] = "Deleted";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(environmentvariabledefinition_componentstate || (environmentvariabledefinition_componentstate = {}));
+var environmentvariabledefinition_ismanaged;
+(function (environmentvariabledefinition_ismanaged) {
+    environmentvariabledefinition_ismanaged[environmentvariabledefinition_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    environmentvariabledefinition_ismanaged[environmentvariabledefinition_ismanaged["Managed"] = 1] = "Managed";
+})(environmentvariabledefinition_ismanaged || (environmentvariabledefinition_ismanaged = {}));
+var environmentvariabledefinition_isrequired;
+(function (environmentvariabledefinition_isrequired) {
+    environmentvariabledefinition_isrequired[environmentvariabledefinition_isrequired["No"] = 0] = "No";
+    environmentvariabledefinition_isrequired[environmentvariabledefinition_isrequired["Yes"] = 1] = "Yes";
+})(environmentvariabledefinition_isrequired || (environmentvariabledefinition_isrequired = {}));
+var environmentvariabledefinition_secretstore;
+(function (environmentvariabledefinition_secretstore) {
+    environmentvariabledefinition_secretstore[environmentvariabledefinition_secretstore["Azure Key Vault"] = 0] = "Azure Key Vault";
+    environmentvariabledefinition_secretstore[environmentvariabledefinition_secretstore["Microsoft Dataverse"] = 1] = "Microsoft Dataverse";
+})(environmentvariabledefinition_secretstore || (environmentvariabledefinition_secretstore = {}));
+var environmentvariabledefinition_type;
+(function (environmentvariabledefinition_type) {
+    environmentvariabledefinition_type[environmentvariabledefinition_type["String"] = 100000000] = "String";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Number"] = 100000001] = "Number";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Boolean"] = 100000002] = "Boolean";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["JSON"] = 100000003] = "JSON";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Data Source"] = 100000004] = "Data Source";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Secret"] = 100000005] = "Secret";
+})(environmentvariabledefinition_type || (environmentvariabledefinition_type = {}));
+var environmentvariablevalue_statecode;
+(function (environmentvariablevalue_statecode) {
+    environmentvariablevalue_statecode[environmentvariablevalue_statecode["Active"] = 0] = "Active";
+    environmentvariablevalue_statecode[environmentvariablevalue_statecode["Inactive"] = 1] = "Inactive";
+})(environmentvariablevalue_statecode || (environmentvariablevalue_statecode = {}));
+var environmentvariablevalue_statuscode;
+(function (environmentvariablevalue_statuscode) {
+    environmentvariablevalue_statuscode[environmentvariablevalue_statuscode["Active"] = 1] = "Active";
+    environmentvariablevalue_statuscode[environmentvariablevalue_statuscode["Inactive"] = 2] = "Inactive";
+})(environmentvariablevalue_statuscode || (environmentvariablevalue_statuscode = {}));
+var environmentvariablevalue_componentstate;
+(function (environmentvariablevalue_componentstate) {
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Published"] = 0] = "Published";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Unpublished"] = 1] = "Unpublished";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Deleted"] = 2] = "Deleted";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(environmentvariablevalue_componentstate || (environmentvariablevalue_componentstate = {}));
+var environmentvariablevalue_ismanaged;
+(function (environmentvariablevalue_ismanaged) {
+    environmentvariablevalue_ismanaged[environmentvariablevalue_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    environmentvariablevalue_ismanaged[environmentvariablevalue_ismanaged["Managed"] = 1] = "Managed";
+})(environmentvariablevalue_ismanaged || (environmentvariablevalue_ismanaged = {}));
 
 // --- END GENERATED RUNTIME TYPES ---
 
@@ -230,7 +293,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge, Button, Field, Input, makeStyles, mergeClasses, MessageBar, MessageBarBody, Select, Spinner, Text, Textarea, tokens, } from "@fluentui/react-components";
-import { ArrowClockwiseRegular, BotRegular, CheckmarkCircleRegular, CheckmarkRegular, DocumentArrowDownRegular, DocumentRegular, FlowRegular, HistoryRegular, MailRegular, OpenRegular, PersonRegular, SaveRegular, SearchRegular, SendRegular, WarningRegular, } from "@fluentui/react-icons";
+import { ArrowClockwiseRegular, ArrowRightRegular, BotRegular, CheckmarkCircleRegular, CheckmarkRegular, ClockRegular, DocumentArrowDownRegular, DocumentRegular, DocumentSearchRegular, FlowRegular, HistoryRegular, MailRegular, OpenRegular, PersonRegular, SaveRegular, SearchRegular, SendRegular, WarningRegular, } from "@fluentui/react-icons";
 // ---------------------------------------------------------------- domain constants
 var ACCENT = "#0f6cbd";
 var ROUTE = { straightThrough: 677310000, retention: 677310001, exceptionOutreach: 677310002 };
@@ -317,6 +380,18 @@ var RETENTION_REASON_OPTIONS = [
 ];
 var ACTOR_LABELS = { 677310000: "Agent", 677310001: "Person", 677310002: "Workflow" };
 var CHANNEL_LABELS = { 677310000: "Email", 677310001: "Chat" };
+var FORM_TYPE_LABELS = {
+    677310000: "CA56 Non-registered",
+    677310001: "CA63 Registered",
+    677310002: "Unknown",
+};
+var FORM_TYPE = { nonRegistered: 677310000, registered: 677310001 };
+var NON_REGISTERED_ACCOUNT = 677310007;
+var RELINQUISHING_INSTITUTION = "Woodgrove Bank";
+var DEFAULT_MIN_CONFIDENCE = 0.8;
+// Priority rules (shown to the user as a tooltip on the sort control).
+var HIGH_VALUE = 250000;
+var DUE_SOON_DAYS = 2;
 // Transfer-Out Process (BPF) stages, in order (workflows/bpf-stages.json).
 var PROCESS_STAGES = ["Received", "Good Order Check", "Human Review", "Processing", "Closed"];
 var STAGE_BY_ID = {
@@ -380,9 +455,24 @@ var TR_SELECT = [
     "msse_completedon",
     "msse_completiondocument_name",
     "msse_formdocument_name",
+    "msse_targetdate",
+    "msse_formtype",
+    "msse_sinlast3onform",
+    "msse_lowestconfidence",
+    "msse_extractionjson",
     "_msse_clientaccountref_value",
 ];
-var CA_SELECT = ["msse_clientaccountid", "msse_name", "msse_accountnumber", "msse_accounttype", "msse_advisorname"];
+var CA_SELECT = [
+    "msse_clientaccountid",
+    "msse_name",
+    "msse_firstname",
+    "msse_lastname",
+    "msse_sinlast3",
+    "msse_accountnumber",
+    "msse_accounttype",
+    "msse_marketvalue",
+    "msse_advisorname",
+];
 var AL_SELECT = [
     "msse_transferauditlogid",
     "msse_name",
@@ -395,11 +485,47 @@ var AL_SELECT = [
 ];
 var BPF_SELECT = ["businessprocessflowinstanceid", "_activestageid_value", "_bpf_msse_transferrequestid_value", "statecode"];
 var winAny = window;
-var CACHE_KEY = "__ppTransferWorkbench_dataCache_v2";
-var INFLIGHT_KEY = "__ppTransferWorkbench_dataInflight_v2";
+var CACHE_KEY = "__ppTransferWorkbench_dataCache_v3";
+var INFLIGHT_KEY = "__ppTransferWorkbench_dataInflight_v3";
+// The workflow and this page must judge confidence against the same setting.
+function loadMinConfidence(dataApi) {
+    var _a, _b, _c;
+    return __awaiter(this, void 0, void 0, function () {
+        var defs, def, values, e_1;
+        return __generator(this, function (_d) {
+            switch (_d.label) {
+                case 0:
+                    _d.trys.push([0, 3, , 4]);
+                    return [4 /*yield*/, dataApi.queryTable("environmentvariabledefinition", {
+                            select: ["environmentvariabledefinitionid", "defaultvalue"],
+                            filter: "schemaname eq 'msse_MinConfidence'",
+                            pageSize: 1,
+                        })];
+                case 1:
+                    defs = _d.sent();
+                    def = defs.rows[0];
+                    if (!def)
+                        return [2 /*return*/, DEFAULT_MIN_CONFIDENCE];
+                    return [4 /*yield*/, dataApi.queryTable("environmentvariablevalue", {
+                            select: ["value"],
+                            filter: "_environmentvariabledefinitionid_value eq ".concat(normId(def.environmentvariabledefinitionid)),
+                            pageSize: 1,
+                        })];
+                case 2:
+                    values = _d.sent();
+                    return [2 /*return*/, (_c = (_b = num((_a = values.rows[0]) === null || _a === void 0 ? void 0 : _a.value)) !== null && _b !== void 0 ? _b : num(def.defaultvalue)) !== null && _c !== void 0 ? _c : DEFAULT_MIN_CONFIDENCE];
+                case 3:
+                    e_1 = _d.sent();
+                    console.warn("Transfer Workbench: minimum confidence setting not readable, using the default", e_1);
+                    return [2 /*return*/, DEFAULT_MIN_CONFIDENCE];
+                case 4: return [2 /*return*/];
+            }
+        });
+    });
+}
 function loadAll(dataApi) {
     return __awaiter(this, void 0, void 0, function () {
-        var _a, tr, ca, al, bpf, accounts, stages;
+        var _a, tr, ca, al, bpf, minConfidence, accounts, stages;
         return __generator(this, function (_b) {
             switch (_b.label) {
                 case 0: return [4 /*yield*/, Promise.all([
@@ -413,9 +539,10 @@ function loadAll(dataApi) {
                             console.warn("Transfer Workbench: BPF instances not readable, using status", e);
                             return { rows: [] };
                         }),
+                        loadMinConfidence(dataApi),
                     ])];
                 case 1:
-                    _a = _b.sent(), tr = _a[0], ca = _a[1], al = _a[2], bpf = _a[3];
+                    _a = _b.sent(), tr = _a[0], ca = _a[1], al = _a[2], bpf = _a[3], minConfidence = _a[4];
                     accounts = {};
                     ca.rows.forEach(function (a) {
                         accounts[normId(a.msse_clientaccountid)] = a;
@@ -430,7 +557,7 @@ function loadAll(dataApi) {
                         if (name && PROCESS_STAGES.includes(name))
                             stages[reqId] = name;
                     });
-                    return [2 /*return*/, { requests: tr.rows, accounts: accounts, logs: al.rows, stages: stages }];
+                    return [2 /*return*/, { requests: tr.rows, accounts: accounts, logs: al.rows, stages: stages, minConfidence: minConfidence }];
             }
         });
     });
@@ -657,6 +784,219 @@ function openRecord(requestId) {
     var _a, _b, _c;
     (_c = (_b = (_a = winAny.Xrm) === null || _a === void 0 ? void 0 : _a.Navigation) === null || _b === void 0 ? void 0 : _b.navigateTo) === null || _c === void 0 ? void 0 : _c.call(_b, { pageType: "entityrecord", entityName: "msse_transferrequest", entityId: requestId }, { target: 1 });
 }
+// ---------------------------------------------------------------- priority and next action
+function dateOnly(v) {
+    var m = typeof v === "string" ? v.match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : undefined;
+}
+// Business days from today to the target date (negative when past). Weekends are skipped, public holidays aren't.
+function businessDaysLeft(target, today) {
+    if (today === void 0) { today = new Date(); }
+    var end = dateOnly(target);
+    if (!end)
+        return undefined;
+    var cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var step = end >= cursor ? 1 : -1;
+    var days = 0;
+    while (cursor.toDateString() !== end.toDateString()) {
+        cursor.setDate(cursor.getDate() + step);
+        var weekday = cursor.getDay();
+        if (weekday !== 0 && weekday !== 6)
+            days += step;
+    }
+    // A target on the weekend that has just passed is still past.
+    return days === 0 && step === -1 ? -1 : days;
+}
+function dueText(days) {
+    if (days === undefined)
+        return "No target date";
+    if (days === 0)
+        return "Due today";
+    var n = Math.abs(days);
+    var unit = "business day".concat(n === 1 ? "" : "s");
+    return days < 0 ? "".concat(n, " ").concat(unit, " past target") : "".concat(n, " ").concat(unit, " left");
+}
+function hasOutcome(r) {
+    return num(r.msse_retentionoutcome) !== undefined;
+}
+function nextAction(r, account) {
+    switch (num(r.msse_status)) {
+        case STATUS.underRetention:
+            // Normally lasts seconds. If it stays, the "Apply decision" workflow failed.
+            if (hasOutcome(r))
+                return { text: "Outcome recorded, waiting for the workflow to apply it", owner: "Workflow", needsPerson: false };
+            return {
+                text: "Call the client and record the outcome",
+                owner: (account === null || account === void 0 ? void 0 : account.msse_advisorname) ? "Advisor: ".concat(account.msse_advisorname) : "Advisor",
+                needsPerson: true,
+            };
+        case STATUS.awaitingOutreach:
+            if (num(r.msse_outreachstatus) === OUTREACH_STATUS.approved)
+                return { text: "Email approved, waiting for the workflow to send it", owner: "Workflow", needsPerson: false };
+            return { text: "Review and approve the fix-up email", owner: "Ops analyst", needsPerson: true };
+        case STATUS.outreachSent:
+            return {
+                text: "Waiting for a corrected form",
+                owner: choiceLabel(r, "msse_outreachrecipient", OUTREACH_RECIPIENT_LABELS) || "Client",
+                needsPerson: false,
+            };
+        case STATUS.approved:
+            return { text: "Transfer is being completed", owner: "Workflow", needsPerson: false };
+        case STATUS.completed:
+            return { text: "Transfer completed", owner: "", needsPerson: false };
+        case STATUS.closedRetained:
+            return { text: "Assets stayed at Woodgrove Bank", owner: "", needsPerson: false };
+        default:
+            return { text: "Good-order check is running", owner: "Workflow", needsPerson: false };
+    }
+}
+// 0 = high, 1 = medium, 2 = low, 3 = closed
+function priorityOf(r) {
+    var _a;
+    if (isClosed(r))
+        return 3;
+    var days = businessDaysLeft(r.msse_targetdate);
+    var status = num(r.msse_status);
+    if (days !== undefined && days <= DUE_SOON_DAYS)
+        return 0;
+    if (status === STATUS.underRetention && !hasOutcome(r) && ((_a = num(r.msse_transferamount)) !== null && _a !== void 0 ? _a : 0) >= HIGH_VALUE)
+        return 0;
+    return nextAction(r).needsPerson ? 1 : 2;
+}
+var PRIORITY_LABELS = ["High", "Medium", "Low", ""];
+function compareBy(sort) {
+    var received = function (r) { var _a, _b; return (_b = (_a = toDate(r.msse_receivedon)) === null || _a === void 0 ? void 0 : _a.getTime()) !== null && _b !== void 0 ? _b : 0; };
+    var amount = function (r) { var _a; return (_a = num(r.msse_transferamount)) !== null && _a !== void 0 ? _a : 0; };
+    if (sort === "newest")
+        return function (a, b) { return received(b) - received(a); };
+    if (sort === "amount")
+        return function (a, b) { return amount(b) - amount(a); };
+    return function (a, b) {
+        var _a, _b;
+        var byPriority = priorityOf(a) - priorityOf(b);
+        if (byPriority)
+            return byPriority;
+        if (isClosed(a))
+            return received(b) - received(a);
+        // Within a priority: what a person here can act on, then the nearest target date, then the larger amount.
+        var byPerson = Number(nextAction(b).needsPerson) - Number(nextAction(a).needsPerson);
+        if (byPerson)
+            return byPerson;
+        var byDays = ((_a = businessDaysLeft(a.msse_targetdate)) !== null && _a !== void 0 ? _a : 999) - ((_b = businessDaysLeft(b.msse_targetdate)) !== null && _b !== void 0 ? _b : 999);
+        return byDays || amount(b) - amount(a);
+    };
+}
+function fieldConfidence(r) {
+    var _a;
+    try {
+        var scores_1 = (_a = JSON.parse(r.msse_extractionjson || "{}")) === null || _a === void 0 ? void 0 : _a.fieldConfidence;
+        var out_1 = {};
+        Object.keys(scores_1 !== null && scores_1 !== void 0 ? scores_1 : {}).forEach(function (k) {
+            var n = num(scores_1[k]);
+            if (n !== undefined)
+                out_1[k] = Math.min(Math.max(n, 0), 1);
+        });
+        return out_1;
+    }
+    catch (_b) {
+        return {};
+    }
+}
+function buildEvidence(r, account) {
+    var conf = fieldConfidence(r);
+    var nameOnForm = String(r.msse_clientnameonform || "");
+    var sinOnForm = String(r.msse_sinlast3onform || "");
+    var formType = num(r.msse_formtype);
+    var typeOnForm = num(r.msse_accounttypeonform);
+    var typeOnFile = account ? num(account.msse_accounttype) : undefined;
+    var amount = num(r.msse_transferamount);
+    var marketValue = account ? num(account.msse_marketvalue) : undefined;
+    var method = choiceLabel(r, "msse_transfermethod", METHOD_LABELS);
+    var currency = choiceLabel(r, "msse_currency", CURRENCY_LABELS);
+    var signed = isTrue(r.msse_signaturepresent);
+    var compare = function (value, onFile, same) {
+        return !value ? "missing" : !onFile ? "read" : same ? "match" : "mismatch";
+    };
+    var has = function (value) { return (value && value !== "Not specified" ? "read" : "missing"); };
+    // Same test as the workflow: the form must contain both the first and the last name on file.
+    var nameMatches = !!account &&
+        [account.msse_firstname, account.msse_lastname].every(function (n) { return nameOnForm.toLowerCase().includes(String(n || "").toLowerCase()); });
+    var expectedForm = typeOnFile === undefined ? undefined : typeOnFile === NON_REGISTERED_ACCOUNT ? FORM_TYPE.nonRegistered : FORM_TYPE.registered;
+    return [
+        {
+            label: "Client name",
+            onForm: nameOnForm,
+            onFile: (account === null || account === void 0 ? void 0 : account.msse_name) || "",
+            confidence: conf.clientName,
+            check: compare(nameOnForm, !!account, nameMatches),
+        },
+        {
+            label: "SIN (last 3)",
+            onForm: sinOnForm ? "***-***-".concat(sinOnForm) : "",
+            onFile: (account === null || account === void 0 ? void 0 : account.msse_sinlast3) ? "***-***-".concat(account.msse_sinlast3) : "",
+            confidence: conf.sinLast3,
+            check: compare(sinOnForm, !!account, sinOnForm === String((account === null || account === void 0 ? void 0 : account.msse_sinlast3) || "")),
+        },
+        {
+            label: "Account at Woodgrove Bank",
+            onForm: r.msse_accountnumberonform || "",
+            onFile: (account === null || account === void 0 ? void 0 : account.msse_accountnumber) || "Not found",
+            confidence: conf.accountNumber,
+            check: !r.msse_accountnumberonform ? "missing" : account ? "match" : "mismatch",
+        },
+        {
+            label: "Account type",
+            onForm: choiceLabel(r, "msse_accounttypeonform", ACCOUNT_TYPE_LABELS),
+            onFile: account ? choiceLabel(account, "msse_accounttype", ACCOUNT_TYPE_LABELS) : "",
+            confidence: conf.accountType,
+            check: compare(typeOnForm !== undefined, typeOnFile !== undefined, typeOnForm === typeOnFile),
+        },
+        {
+            label: "Transfer form",
+            onForm: choiceLabel(r, "msse_formtype", FORM_TYPE_LABELS),
+            onFile: expectedForm === undefined ? "" : "".concat(FORM_TYPE_LABELS[expectedForm], " needed"),
+            check: compare(formType !== undefined, expectedForm !== undefined, formType === expectedForm),
+        },
+        {
+            label: "Receiving institution",
+            onForm: r.msse_receivinginstitution || "",
+            onFile: "",
+            confidence: conf.receivingInstitution,
+            check: has(r.msse_receivinginstitution || ""),
+        },
+        {
+            label: "Account at receiving institution",
+            onForm: r.msse_receivingaccountnumber || "",
+            onFile: "",
+            confidence: conf.receivingAccountNumber,
+            check: has(r.msse_receivingaccountnumber || ""),
+        },
+        { label: "Transfer method", onForm: method, onFile: "", confidence: conf.transferMethod, check: has(method) },
+        { label: "Currency", onForm: currency, onFile: "", confidence: conf.currency, check: has(currency) },
+        {
+            label: "Amount",
+            onForm: amount === undefined ? "" : money(amount),
+            onFile: marketValue === undefined ? "" : "".concat(money(marketValue), " market value"),
+            confidence: conf.amount,
+            check: !amount ? "missing" : marketValue === undefined ? "read" : amount <= marketValue ? "match" : "mismatch",
+            note: amount && marketValue !== undefined && amount > marketValue ? "More than the account is worth" : undefined,
+        },
+        {
+            label: "Signature",
+            onForm: signed ? "Signed" : "",
+            onFile: "",
+            confidence: conf.signaturePresent,
+            check: signed ? "read" : "missing",
+        },
+        {
+            label: "Signature date",
+            onForm: r.msse_signaturedate ? fmtDateOnly(String(r.msse_signaturedate).slice(0, 10)) : "",
+            onFile: "",
+            confidence: conf.signatureDate,
+            check: r.msse_signaturedate ? "read" : "missing",
+        },
+    ];
+}
 function renderInline(text, keyBase) {
     return text.split(/(\*\*[^*]+\*\*)/g).map(function (part, i) {
         return part.startsWith("**") && part.endsWith("**") ? (React.createElement("strong", { key: "".concat(keyBase, "-").concat(i) }, part.slice(2, -2))) : (React.createElement(React.Fragment, { key: "".concat(keyBase, "-").concat(i) }, part));
@@ -793,7 +1133,16 @@ var useStyles = makeStyles({
     itemAmount: { fontVariantNumeric: "tabular-nums", fontWeight: 600, whiteSpace: "nowrap" },
     itemMeta: { color: tokens.colorNeutralForeground3, fontSize: "12px", whiteSpace: "nowrap" },
     badges: { display: "flex", gap: "6px", flexWrap: "wrap", minWidth: 0 },
-    detail: { flex: 1, minWidth: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: "12px" },
+    detail: {
+        flex: 1,
+        minWidth: 0,
+        overflowY: "auto",
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+        // Cards must keep their natural height inside the scrolling column.
+        "& > *": { flexShrink: 0 },
+    },
     card: {
         backgroundColor: tokens.colorNeutralBackground1,
         borderRadius: "8px",
@@ -828,6 +1177,21 @@ var useStyles = makeStyles({
     briefH: { fontWeight: 600, fontSize: "14px", margin: "8px 0 4px" },
     briefP: { margin: "4px 0" },
     briefUl: { margin: "4px 0", paddingLeft: "20px" },
+    briefTable: {
+        borderCollapse: "collapse",
+        margin: "6px 0 8px",
+        fontSize: "13px",
+        width: "100%",
+        maxWidth: "560px",
+        "& th, & td": {
+            textAlign: "left",
+            padding: "4px 10px",
+            borderBottom: "1px solid ".concat(tokens.colorNeutralStroke2),
+            verticalAlign: "top",
+        },
+        "& th": { fontWeight: 600, color: tokens.colorNeutralForeground2 },
+        "& td:first-child": { color: tokens.colorNeutralForeground2, width: "40%" },
+    },
     formGrid: {
         display: "grid",
         gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
@@ -934,6 +1298,74 @@ var useStyles = makeStyles({
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
     },
+    institutions: {
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+        flexWrap: "wrap",
+        backgroundColor: tokens.colorNeutralBackground2,
+        borderRadius: "6px",
+        padding: "10px 16px",
+    },
+    institution: { display: "flex", flexDirection: "column", minWidth: 0 },
+    institutionName: { fontSize: "16px", fontWeight: 600 },
+    institutionArrow: { fontSize: "20px", color: ACCENT, display: "flex" },
+    institutionAmount: { marginLeft: "auto", fontSize: "20px", fontWeight: 600, fontVariantNumeric: "tabular-nums" },
+    nextAction: { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", fontSize: "14px" },
+    itemNext: {
+        fontSize: "12px",
+        color: tokens.colorNeutralForeground2,
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+    },
+    itemBadges: { display: "flex", gap: "6px", flexShrink: 0, "& > *": { whiteSpace: "nowrap", flexShrink: 0 } },
+    overdue: { color: tokens.colorPaletteRedForeground1, fontWeight: 600 },
+    sortRow: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" },
+    evidence: { display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch" },
+    evidenceDoc: {
+        flex: "1 1 380px",
+        minWidth: 0,
+        minHeight: "560px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        overflow: "hidden",
+        borderRadius: "6px",
+        border: "1px solid ".concat(tokens.colorNeutralStroke2),
+        backgroundColor: tokens.colorNeutralBackground3,
+    },
+    evidenceDocEmpty: { minHeight: "200px", flex: "1 1 240px" },
+    evidenceFrame: { flex: 1, width: "100%", minHeight: "560px", border: "none", display: "block" },
+    evidencePages: { justifyContent: "flex-start", overflowY: "auto", height: "640px", gap: "8px", "& > *": { flexShrink: 0 } },
+    evidenceImage: { width: "100%", height: "auto", display: "block" },
+    evidenceData: { flex: "1.2 1 460px", minWidth: 0, overflowX: "auto" },
+    evidenceTable: {
+        borderCollapse: "collapse",
+        width: "100%",
+        fontSize: "13px",
+        "& th, & td": {
+            textAlign: "left",
+            padding: "7px 8px",
+            borderBottom: "1px solid ".concat(tokens.colorNeutralStroke3),
+            verticalAlign: "top",
+        },
+        "& thead th": { color: tokens.colorNeutralForeground3, fontWeight: 600, fontSize: "12px" },
+        "& tbody th": { fontWeight: 400, color: tokens.colorNeutralForeground2 },
+    },
+    evidenceValue: { fontWeight: 600, overflowWrap: "anywhere" },
+    evidenceFlagged: { backgroundColor: tokens.colorPaletteRedBackground1 },
+    confidence: { display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
+    confidenceTrack: {
+        width: "40px",
+        height: "6px",
+        borderRadius: "3px",
+        backgroundColor: tokens.colorNeutralBackground5,
+        overflow: "hidden",
+        flexShrink: 0,
+    },
+    confidenceFill: { display: "block", height: "100%" },
     link: {
         color: ACCENT,
         background: "none",
@@ -959,20 +1391,62 @@ function BriefView(props) {
     var styles = useStyles();
     var blocks = [];
     var bullets = [];
-    var flush = function (key) {
+    var ordered = false;
+    var rows = [];
+    var cells = function (line) {
+        return line
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map(function (c) { return c.trim(); });
+    };
+    var flushList = function (key) {
         if (bullets.length) {
-            blocks.push(React.createElement("ul", { key: key, className: styles.briefUl }, bullets.map(function (b, i) { return (React.createElement("li", { key: i }, renderInline(b, "".concat(key, "-").concat(i)))); })));
+            var items = bullets.map(function (b, i) { return React.createElement("li", { key: i }, renderInline(b, "".concat(key, "-").concat(i))); });
+            blocks.push(ordered ? (React.createElement("ol", { key: key, className: styles.briefUl }, items)) : (React.createElement("ul", { key: key, className: styles.briefUl }, items)));
             bullets = [];
         }
     };
+    var flushTable = function (key) {
+        if (!rows.length)
+            return;
+        var header = rows[0];
+        // Empty header cells (e.g. "| | |") mean a key/value table without a visible header row.
+        var hasHeader = header.some(function (c) { return c.length > 0; });
+        var body = rows.slice(1);
+        blocks.push(React.createElement("table", { key: key, className: styles.briefTable },
+            hasHeader ? (React.createElement("thead", null,
+                React.createElement("tr", null, header.map(function (c, i) { return (React.createElement("th", { key: i, scope: "col" }, renderInline(c, "".concat(key, "-h-").concat(i)))); })))) : null,
+            React.createElement("tbody", null, body.map(function (r, ri) { return (React.createElement("tr", { key: ri }, r.map(function (c, ci) { return (React.createElement("td", { key: ci }, renderInline(c, "".concat(key, "-").concat(ri, "-").concat(ci)))); }))); }))));
+        rows = [];
+    };
+    var flush = function (key) {
+        flushList("l-".concat(key));
+        flushTable("t-".concat(key));
+    };
     props.text.split(/\r?\n/).forEach(function (raw, i) {
         var line = raw.trim();
-        if (/^[-*•]\s+/.test(line)) {
-            bullets.push(line.replace(/^[-*•]\s+/, ""));
+        if (line.startsWith("|")) {
+            flushList("l-".concat(i));
+            // Skip the markdown separator row (|---|:---:|).
+            if (!/^\|?[\s:|-]+\|?$/.test(line) || !line.includes("-"))
+                rows.push(cells(line));
             return;
         }
-        flush("ul-".concat(i));
+        flushTable("t-".concat(i));
+        var bullet = /^[-*•]\s+/.test(line);
+        var numbered = /^\d+[.)]\s+/.test(line);
+        if (bullet || numbered) {
+            if (bullets.length && ordered !== numbered)
+                flushList("l-".concat(i));
+            ordered = numbered;
+            bullets.push(line.replace(/^([-*•]|\d+[.)])\s+/, ""));
+            return;
+        }
+        flushList("l-".concat(i));
         if (!line)
+            return;
+        if (/^-{3,}$/.test(line))
             return;
         if (/^#{1,6}\s+/.test(line)) {
             blocks.push(React.createElement("div", { key: i, className: styles.briefH, role: "heading", "aria-level": 4 }, renderInline(line.replace(/^#{1,6}\s+/, ""), "h-".concat(i))));
@@ -996,7 +1470,7 @@ function ProcessStepper(props) {
     var r = props.row;
     var activeIdx = Math.max(0, PROCESS_STAGES.indexOf(props.stage));
     var finished = props.stage === "Closed" && isClosed(r);
-    return (React.createElement("ol", { className: styles.stepper, "aria-label": "Transfer-Out Process" }, PROCESS_STAGES.map(function (name, i) {
+    return (React.createElement("ol", { className: styles.stepper, "aria-label": "Investment account transfer process" }, PROCESS_STAGES.map(function (name, i) {
         var done = i < activeIdx || (finished && i === activeIdx);
         var active = i === activeIdx;
         var state = done && !active ? "completed" : active ? "active" : "upcoming";
@@ -1007,32 +1481,55 @@ function ProcessStepper(props) {
             React.createElement("span", { className: styles.stepCaption, title: stageCaption(name, r) }, stageCaption(name, r))));
     })));
 }
+function DueLabel(props) {
+    var styles = useStyles();
+    var days = businessDaysLeft(props.row.msse_targetdate);
+    var overdue = days !== undefined && days < 0;
+    return (React.createElement("span", { className: mergeClasses(styles.itemMeta, overdue ? styles.overdue : undefined) }, dueText(days)));
+}
 function QueueItem(props) {
     var styles = useStyles();
     var r = props.row;
     var route = num(r.msse_route);
-    var status = num(r.msse_status);
-    return (React.createElement("button", { type: "button", className: mergeClasses(styles.item, props.selected ? styles.itemSelected : undefined), onClick: function () { return props.onSelect(r.msse_transferrequestid); }, "aria-pressed": props.selected, "aria-label": "".concat(r.msse_requestnumber || "Request", " ").concat(r.msse_clientnameonform || "") },
-        React.createElement("div", { className: styles.itemRow },
-            React.createElement("span", { className: styles.itemNumber }, r.msse_requestnumber || "—"),
-            React.createElement("span", { className: styles.itemAmount }, money(r.msse_transferamount))),
-        React.createElement("div", { className: styles.itemRow },
+    var closed = isClosed(r);
+    var next = nextAction(r, props.account);
+    var priority = priorityOf(r);
+    return (React.createElement("button", { type: "button", className: mergeClasses(styles.item, props.selected ? styles.itemSelected : undefined), onClick: function () { return props.onSelect(r.msse_transferrequestid); }, "aria-pressed": props.selected },
+        React.createElement("span", { className: styles.itemRow },
             React.createElement("span", { className: styles.itemName, title: r.msse_clientnameonform || r.msse_name }, r.msse_clientnameonform || r.msse_name || "Unnamed client"),
-            React.createElement("span", { className: styles.itemMeta }, fmtDate(r.msse_receivedon))),
-        React.createElement("div", { className: styles.badges },
-            route !== undefined ? (React.createElement(Badge, { appearance: "tint", color: routeColor(route), size: "small" }, choiceLabel(r, "msse_route", ROUTE_LABELS))) : null,
-            status !== undefined ? (React.createElement(Badge, { appearance: "outline", color: statusColor(status), size: "small" }, choiceLabel(r, "msse_status", STATUS_LABELS))) : null,
-            React.createElement(Badge, { appearance: "filled", color: "informative", size: "small", "aria-label": "Process stage ".concat(props.stage) },
-                "Process: ",
-                props.stage))));
+            React.createElement("span", { className: styles.itemAmount }, money(r.msse_transferamount))),
+        React.createElement("span", { className: styles.itemRow },
+            React.createElement("span", { className: styles.itemNext },
+                React.createElement("span", { className: styles.itemNumber }, r.msse_requestnumber || "—"),
+                " to",
+                " ",
+                r.msse_receivinginstitution || "unknown institution"),
+            closed ? React.createElement("span", { className: styles.itemMeta }, fmtDate(r.msse_completedon || r.msse_receivedon)) : React.createElement(DueLabel, { row: r })),
+        React.createElement("span", { className: styles.itemRow },
+            React.createElement("span", { className: styles.itemNext }, next.text),
+            React.createElement("span", { className: styles.itemBadges },
+                priority === 0 ? (React.createElement(Badge, { appearance: "filled", color: "danger", size: "small" }, "High priority")) : null,
+                route !== undefined ? (React.createElement(Badge, { appearance: "tint", color: routeColor(route), size: "small" }, choiceLabel(r, "msse_route", ROUTE_LABELS))) : null))));
+}
+function InstitutionBanner(props) {
+    var styles = useStyles();
+    var r = props.row;
+    return (React.createElement("div", { className: styles.institutions },
+        React.createElement("span", { className: styles.institution },
+            React.createElement("span", { className: styles.k }, "Relinquishing institution"),
+            React.createElement("span", { className: styles.institutionName }, RELINQUISHING_INSTITUTION)),
+        React.createElement("span", { className: styles.institutionArrow, "aria-hidden": "true" },
+            React.createElement(ArrowRightRegular, null)),
+        React.createElement("span", { className: styles.institution },
+            React.createElement("span", { className: styles.k }, "Receiving institution"),
+            React.createElement("span", { className: styles.institutionName }, r.msse_receivinginstitution || "Not on the form")),
+        React.createElement("span", { className: styles.institutionAmount }, money(r.msse_transferamount))));
 }
 function SummaryCard(props) {
     var styles = useStyles();
     var r = props.row;
-    var onForm = choiceLabel(r, "msse_accounttypeonform", ACCOUNT_TYPE_LABELS);
-    var onFile = props.account ? choiceLabel(props.account, "msse_accounttype", ACCOUNT_TYPE_LABELS) : "";
-    var typeMismatch = !!onForm && !!onFile && onForm !== onFile;
-    var sig = isTrue(r.msse_signaturepresent);
+    var next = nextAction(r, props.account);
+    var closed = isClosed(r);
     return (React.createElement("section", { className: styles.card, "aria-labelledby": "tw-summary" },
         React.createElement("div", { className: styles.cardHeader },
             React.createElement("div", null,
@@ -1041,29 +1538,196 @@ function SummaryCard(props) {
                     " \u00B7 ",
                     r.msse_clientnameonform || r.msse_name || "Unnamed client"),
                 React.createElement(Text, { size: 200, className: styles.k },
-                    "Received ",
+                    "Investment account transfer received ",
                     fmtDate(r.msse_receivedon, true))),
             React.createElement("div", { className: styles.badges },
                 React.createElement(Badge, { appearance: "tint", color: routeColor(num(r.msse_route)) }, choiceLabel(r, "msse_route", ROUTE_LABELS) || "No route"),
                 React.createElement(Badge, { appearance: "outline", color: statusColor(num(r.msse_status)) }, choiceLabel(r, "msse_status", STATUS_LABELS) || "No status"),
-                React.createElement(Button, { size: "small", appearance: "subtle", icon: React.createElement(OpenRegular, null), onClick: function () { return openRecord(r.msse_transferrequestid); }, "aria-label": "Open the transfer request form" }, "Open record"))),
-        React.createElement("div", { className: styles.grid },
-            React.createElement(KeyValue, { label: "Receiving institution", value: r.msse_receivinginstitution }),
-            React.createElement(KeyValue, { label: "Receiving account #", value: r.msse_receivingaccountnumber }),
-            React.createElement(KeyValue, { label: "Woodgrove account # (form)", value: r.msse_accountnumberonform }),
-            React.createElement(KeyValue, { label: "Account type on form", value: onForm, highlight: typeMismatch }),
-            React.createElement(KeyValue, { label: "Account type on file", value: props.account
-                    ? "".concat(onFile || "—").concat(props.account.msse_accountnumber ? " (".concat(props.account.msse_accountnumber, ")") : "")
-                    : "No client account linked", highlight: typeMismatch }),
-            React.createElement(KeyValue, { label: "Amount", value: money(r.msse_transferamount) }),
-            React.createElement(KeyValue, { label: "Method / currency", value: "".concat(choiceLabel(r, "msse_transfermethod", METHOD_LABELS) || "—", " / ").concat(choiceLabel(r, "msse_currency", CURRENCY_LABELS) || "—") }),
-            React.createElement(KeyValue, { label: "Signature", value: sig ? "Present \u00B7 ".concat(fmtDateOnly(r.msse_signaturedate)) : "Not present", highlight: !sig }),
-            React.createElement(KeyValue, { label: "Transfer form", value: r.msse_formdocument_name ? (React.createElement("button", { type: "button", className: styles.link, onClick: function () { return openFile(r.msse_transferrequestid, "msse_formdocument"); } },
-                    React.createElement(DocumentRegular, null),
-                    " ",
-                    r.msse_formdocument_name)) : ("No file") })),
-        typeMismatch ? (React.createElement(MessageBar, { intent: "warning" },
-            React.createElement(MessageBarBody, null, "The account type on the form doesn't match the account on file."))) : null));
+                React.createElement(Button, { size: "small", appearance: "subtle", icon: React.createElement(OpenRegular, null), onClick: function () { return openRecord(r.msse_transferrequestid); } }, "Open record"))),
+        React.createElement(InstitutionBanner, { row: r }),
+        React.createElement("div", { className: styles.nextAction },
+            React.createElement(ClockRegular, { "aria-hidden": "true" }),
+            React.createElement("span", null,
+                closed ? null : "Next: ",
+                React.createElement("strong", null, next.text)),
+            next.owner ? React.createElement("span", { className: styles.k }, next.owner) : null,
+            closed ? null : (React.createElement(React.Fragment, null,
+                React.createElement(DueLabel, { row: r }),
+                React.createElement(Badge, { appearance: "tint", size: "small", color: priorityOf(r) === 0 ? "danger" : "informative" },
+                    PRIORITY_LABELS[priorityOf(r)],
+                    " priority"))))));
+}
+// A scanned PDF is one JPEG per page. Showing those images directly works everywhere, including hosts without a PDF viewer.
+// Returns nothing unless every page is a page-sized JPEG, so a digital PDF with a photo or logo in it isn't mistaken for a scan.
+function scannedPages(bytes) {
+    var _a, _b;
+    var text = new TextDecoder("latin1").decode(bytes);
+    var pageCount = (text.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+    var pages = [];
+    var at = text.indexOf("/DCTDecode");
+    while (at !== -1) {
+        var dictionary = text.slice(text.lastIndexOf(" obj", at), text.indexOf("stream", at));
+        var start = text.indexOf("stream", at) + "stream".length;
+        var first = start + (text.startsWith("\r\n", start) ? 2 : 1);
+        var end = text.indexOf("endstream", first);
+        var width = Number((_a = /\/Width\s+(\d+)/.exec(dictionary)) === null || _a === void 0 ? void 0 : _a[1]);
+        var height = Number((_b = /\/Height\s+(\d+)/.exec(dictionary)) === null || _b === void 0 ? void 0 : _b[1]);
+        var ratio = Math.max(width, height) / Math.min(width, height);
+        var jpeg = new Uint8Array(bytes, first, Math.max(end - first, 0));
+        if (Math.max(width, height) >= 1000 && ratio >= 1.2 && ratio <= 1.7 && jpeg[0] === 0xff && jpeg[1] === 0xd8) {
+            pages.push(new Blob([jpeg], { type: "image/jpeg" }));
+        }
+        at = text.indexOf("/DCTDecode", Math.max(end, at + 1));
+    }
+    return pages.length > 0 && pages.length === pageCount ? pages : [];
+}
+// Version 1.0 stored some emailed PDFs as base64 text. Decode those so they still open after an upgrade.
+function pdfBytes(bytes) {
+    var head = function (b) { return new TextDecoder("latin1").decode(b.slice(0, 5)); };
+    var content = bytes;
+    if (head(content) === "JVBER") {
+        var binary = atob(new TextDecoder("latin1").decode(content).trim());
+        var decoded = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++)
+            decoded[i] = binary.charCodeAt(i);
+        content = decoded.buffer;
+    }
+    if (head(content) !== "%PDF-")
+        throw new Error("The stored file isn't a PDF");
+    return content;
+}
+// The scan is downloaded and shown from memory: the file endpoint serves it as a generic binary, which browsers won't render inline.
+function ScanViewer(props) {
+    var styles = useStyles();
+    var requestId = props.row.msse_transferrequestid;
+    var fileName = props.row.msse_formdocument_name || "";
+    var _a = useState({ status: fileName ? "loading" : "none" }), scan = _a[0], setScan = _a[1];
+    useEffect(function () {
+        var source = fileName ? fileUrl(requestId, "msse_formdocument") : undefined;
+        if (!source) {
+            setScan({ status: fileName ? "error" : "none" });
+            return;
+        }
+        var cancelled = false;
+        var urls = [];
+        var show = function (blob) {
+            urls.push(URL.createObjectURL(blob));
+            return urls[urls.length - 1];
+        };
+        var extension = (fileName.split(".").pop() || "").toLowerCase();
+        var imageType = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[extension];
+        setScan({ status: "loading" });
+        fetch(source, { credentials: "same-origin" })
+            .then(function (res) {
+            if (!res.ok)
+                throw new Error("HTTP ".concat(res.status));
+            return res.arrayBuffer();
+        })
+            .then(function (bytes) {
+            if (cancelled)
+                return;
+            var content = imageType ? bytes : pdfBytes(bytes);
+            var images = imageType ? [new Blob([content], { type: imageType })] : scannedPages(content);
+            setScan(images.length
+                ? { status: "ready", pages: images.map(show) }
+                : { status: "ready", pdf: show(new Blob([content], { type: "application/pdf" })) });
+        })
+            .catch(function (e) {
+            console.error("Transfer Workbench: scan not loaded", e);
+            if (!cancelled)
+                setScan({ status: "error" });
+        });
+        return function () {
+            cancelled = true;
+            urls.forEach(function (u) { return URL.revokeObjectURL(u); });
+        };
+    }, [requestId, fileName]);
+    if (scan.pages) {
+        return (React.createElement("div", { className: mergeClasses(styles.evidenceDoc, styles.evidencePages), tabIndex: 0, role: "group", "aria-label": "Scanned form ".concat(fileName) }, scan.pages.map(function (url, i) { return (React.createElement("img", { key: url, className: styles.evidenceImage, src: url, alt: "Page ".concat(i + 1, " of the scanned form") })); })));
+    }
+    if (scan.pdf) {
+        return (React.createElement("div", { className: styles.evidenceDoc },
+            React.createElement("iframe", { className: styles.evidenceFrame, src: "".concat(scan.pdf, "#toolbar=0&navpanes=0&view=FitH"), title: "Transfer form ".concat(fileName) })));
+    }
+    if (scan.status === "loading") {
+        return (React.createElement("div", { className: styles.evidenceDoc },
+            React.createElement(Spinner, { label: "Loading the scanned form" })));
+    }
+    return (React.createElement("div", { className: mergeClasses(styles.evidenceDoc, styles.evidenceDocEmpty) }, scan.status === "error" ? (React.createElement(EmptyState, { icon: React.createElement(WarningRegular, null), title: "The scan couldn't be shown here", text: "Open the file instead." })) : (React.createElement(EmptyState, { icon: React.createElement(DocumentRegular, null), title: "No scan stored", text: "Forms that arrive by email are kept. Forms attached in chat are read by the agent but not saved." }))));
+}
+function Confidence(props) {
+    var styles = useStyles();
+    if (props.value === undefined)
+        return React.createElement("span", { className: styles.k }, "\u2014");
+    var low = props.value < props.minimum;
+    var pct = Math.round(props.value * 100);
+    return (React.createElement("span", { className: mergeClasses(styles.confidence, low ? styles.overdue : undefined) },
+        React.createElement("span", { className: styles.confidenceTrack, "aria-hidden": "true" },
+            React.createElement("span", { className: styles.confidenceFill, style: {
+                    width: "".concat(pct, "%"),
+                    backgroundColor: low ? tokens.colorPaletteRedForeground1 : tokens.colorPaletteGreenForeground1,
+                } })),
+        pct,
+        "%",
+        low ? " low" : ""));
+}
+var CHECK_BADGES = {
+    match: { label: "Matches", color: "success" },
+    mismatch: { label: "Doesn't match", color: "danger" },
+    missing: { label: "Missing", color: "warning" },
+    read: { label: "Read", color: "informative" },
+};
+function EvidenceCard(props) {
+    var styles = useStyles();
+    var r = props.row;
+    var evidence = buildEvidence(r, props.account);
+    var perField = evidence.some(function (e) { return e.confidence !== undefined; });
+    var lowest = num(r.msse_lowestconfidence);
+    var passedRules = num(r.msse_goodorderstatus) === 677310001;
+    // The good-order rules decide the route. When they passed but a value still differs, say so instead of hiding it.
+    var unexplained = passedRules ? evidence.filter(function (e) { return e.check === "mismatch"; }).map(function (e) { return e.label.toLowerCase(); }) : [];
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "tw-evidence" },
+        React.createElement("div", { className: styles.cardHeader },
+            React.createElement("h3", { id: "tw-evidence", className: styles.cardTitle },
+                React.createElement(DocumentSearchRegular, null),
+                " Evidence: what the AI read, and what's on file"),
+            r.msse_formdocument_name ? (React.createElement("button", { type: "button", className: styles.link, onClick: function () { return openFile(r.msse_transferrequestid, "msse_formdocument"); } },
+                React.createElement(OpenRegular, null),
+                " Open the scanned form")) : null),
+        unexplained.length ? (React.createElement(MessageBar, { intent: "warning", layout: "multiline" },
+            React.createElement(MessageBarBody, null,
+                "This request passed the good-order rules, but a value differs from the file: ",
+                unexplained.join(", "),
+                ". Check it before the transfer completes."))) : null,
+        React.createElement("div", { className: styles.evidence },
+            React.createElement(ScanViewer, { key: r.msse_transferrequestid, row: r }),
+            React.createElement("div", { className: styles.evidenceData },
+                React.createElement("table", { className: styles.evidenceTable },
+                    React.createElement("thead", null,
+                        React.createElement("tr", null,
+                            React.createElement("th", { scope: "col" }, "Field"),
+                            React.createElement("th", { scope: "col" }, "On the form"),
+                            React.createElement("th", { scope: "col" }, "Confidence"),
+                            React.createElement("th", { scope: "col" }, "On file"),
+                            React.createElement("th", { scope: "col" }, "Check"))),
+                    React.createElement("tbody", null, evidence.map(function (e) {
+                        var low = e.confidence !== undefined && e.confidence < props.minConfidence;
+                        var flagged = e.check === "mismatch" || e.check === "missing" || low;
+                        var badge = CHECK_BADGES[e.check];
+                        return (React.createElement("tr", { key: e.label, className: flagged ? styles.evidenceFlagged : undefined },
+                            React.createElement("th", { scope: "row" }, e.label),
+                            React.createElement("td", { className: styles.evidenceValue },
+                                e.onForm || "Blank",
+                                e.note ? React.createElement("div", { className: styles.overdue }, e.note) : null),
+                            React.createElement("td", null,
+                                React.createElement(Confidence, { value: e.confidence, minimum: props.minConfidence })),
+                            React.createElement("td", null, e.onFile || React.createElement("span", { className: styles.k }, "Not compared")),
+                            React.createElement("td", null,
+                                React.createElement(Badge, { appearance: "tint", color: badge.color, size: "small", style: { whiteSpace: "nowrap" } }, badge.label))));
+                    }))),
+                React.createElement(Text, { size: 200, className: styles.k, block: true, style: { marginTop: "8px" } }, perField
+                    ? "Fields below ".concat(Math.round(props.minConfidence * 100), "% confidence make a request not in good order.")
+                    : "Confidence per field wasn't recorded for this request.".concat(lowest !== undefined ? " Lowest across all fields: ".concat(Math.round(lowest * 100), "%.") : ""))))));
 }
 function GoodOrderCard(props) {
     var styles = useStyles();
@@ -1104,7 +1768,7 @@ function RetentionCard(props) {
                 : undefined;
     var amountInvalid = !!amountError;
     var save = function () { return __awaiter(_this, void 0, void 0, function () {
-        var patch, e_1;
+        var patch, e_2;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
@@ -1127,7 +1791,7 @@ function RetentionCard(props) {
                     setState({ saving: false, message: "Retention outcome saved.", intent: "success" });
                     return [3 /*break*/, 4];
                 case 3:
-                    e_1 = _a.sent();
+                    e_2 = _a.sent();
                     setState({ saving: false, message: "Couldn't save the retention outcome. Try again.", intent: "error" });
                     return [3 /*break*/, 4];
                 case 4: return [2 /*return*/];
@@ -1171,7 +1835,7 @@ function OutreachCard(props) {
     var status = num(r.msse_outreachstatus);
     var pending = status === undefined || status === OUTREACH_STATUS.pendingApproval;
     var run = function (kind) { return __awaiter(_this, void 0, void 0, function () {
-        var patch, e_2;
+        var patch, e_3;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
@@ -1194,7 +1858,7 @@ function OutreachCard(props) {
                     });
                     return [3 /*break*/, 4];
                 case 3:
-                    e_2 = _a.sent();
+                    e_3 = _a.sent();
                     setState({ busy: "", intent: "error", message: "Couldn't update the outreach. Try again." });
                     return [3 /*break*/, 4];
                 case 4: return [2 /*return*/];
@@ -1267,18 +1931,19 @@ function AuditTimeline(props) {
 }
 // ---------------------------------------------------------------- page
 var GeneratedComponent = function (props) {
-    var _a;
+    var _a, _b, _c;
     var dataApi = props.dataApi;
     var dataReady = !!dataApi;
     var styles = useStyles();
-    var _b = useState(function () {
+    var _d = useState(function () {
         var cached = winAny[CACHE_KEY];
         return { data: cached !== null && cached !== void 0 ? cached : null, loading: !cached, error: null };
-    }), _c = _b[0], data = _c.data, loading = _c.loading, error = _c.error, setData = _b[1];
-    var _d = useState("all"), filter = _d[0], setFilter = _d[1];
-    var _e = useState(""), search = _e[0], setSearch = _e[1];
-    var _f = useState(null), selectedId = _f[0], setSelectedId = _f[1];
-    var _g = useState(0), reloadKey = _g[0], setReloadKey = _g[1];
+    }), _e = _d[0], data = _e.data, loading = _e.loading, error = _e.error, setData = _d[1];
+    var _f = useState("all"), filter = _f[0], setFilter = _f[1];
+    var _g = useState("priority"), sort = _g[0], setSort = _g[1];
+    var _h = useState(""), search = _h[0], setSearch = _h[1];
+    var _j = useState(null), selectedId = _j[0], setSelectedId = _j[1];
+    var _k = useState(0), reloadKey = _k[0], setReloadKey = _k[1];
     useEffect(function () {
         if (!dataReady)
             return;
@@ -1310,32 +1975,30 @@ var GeneratedComponent = function (props) {
     }, [dataReady, reloadKey]);
     var requests = (_a = data === null || data === void 0 ? void 0 : data.requests) !== null && _a !== void 0 ? _a : [];
     var kpis = useMemo(function () {
-        var now = Date.now();
-        var thirtyDays = 30 * 24 * 60 * 60 * 1000;
         var open = 0;
-        var retention = 0;
-        var outreach = 0;
-        var completed30 = 0;
+        var atRisk = 0;
+        var pastTarget = 0;
+        var toApprove = 0;
         var retained = 0;
         requests.forEach(function (r) {
-            var _a;
+            var _a, _b, _c;
             var status = num(r.msse_status);
-            if (!isClosed(r))
+            if (!isClosed(r)) {
                 open++;
-            if (status === STATUS.underRetention)
-                retention++;
+                if (((_a = businessDaysLeft(r.msse_targetdate)) !== null && _a !== void 0 ? _a : 0) < 0)
+                    pastTarget++;
+            }
+            if (status === STATUS.underRetention && !hasOutcome(r))
+                atRisk += (_b = num(r.msse_transferamount)) !== null && _b !== void 0 ? _b : 0;
             if (num(r.msse_outreachstatus) === OUTREACH_STATUS.pendingApproval)
-                outreach++;
-            var done = toDate(r.msse_completedon);
-            if (status === STATUS.completed && (!done || now - done.getTime() <= thirtyDays))
-                completed30++;
-            retained += (_a = num(r.msse_amountretained)) !== null && _a !== void 0 ? _a : 0;
+                toApprove++;
+            retained += (_c = num(r.msse_amountretained)) !== null && _c !== void 0 ? _c : 0;
         });
-        return { open: open, retention: retention, outreach: outreach, completed30: completed30, retained: retained };
+        return { open: open, atRisk: atRisk, pastTarget: pastTarget, toApprove: toApprove, retained: retained };
     }, [requests]);
     var filtered = useMemo(function () {
         var q = search.trim().toLowerCase();
-        return requests.filter(function (r) {
+        var visible = requests.filter(function (r) {
             if (!matchesFilter(r, filter))
                 return false;
             if (!q)
@@ -1344,12 +2007,19 @@ var GeneratedComponent = function (props) {
                 .filter(Boolean)
                 .some(function (s) { return String(s).toLowerCase().includes(q); });
         });
-    }, [requests, filter, search]);
+        return visible.sort(compareBy(sort));
+    }, [requests, filter, search, sort]);
     var selected = useMemo(function () {
         var _a;
         var inList = filtered.find(function (r) { return r.msse_transferrequestid === selectedId; });
         return (_a = inList !== null && inList !== void 0 ? inList : filtered[0]) !== null && _a !== void 0 ? _a : null;
     }, [filtered, selectedId]);
+    // Keep the request on screen when saving changes its place in the queue.
+    var autoSelectedId = selectedId ? null : ((_b = selected === null || selected === void 0 ? void 0 : selected.msse_transferrequestid) !== null && _b !== void 0 ? _b : null);
+    useEffect(function () {
+        if (autoSelectedId)
+            setSelectedId(autoSelectedId);
+    }, [autoSelectedId]);
     var selectedLogs = useMemo(function () {
         if (!selected || !data)
             return [];
@@ -1384,16 +2054,16 @@ var GeneratedComponent = function (props) {
     return (React.createElement("div", { className: styles.root },
         React.createElement("header", { className: styles.header },
             React.createElement("div", null,
-                React.createElement("h1", { className: styles.title }, "Transfer Workbench"),
-                React.createElement(Text, { className: styles.subtitle }, "Woodgrove Bank transfer-out requests \u2013 good order, retention and outreach in one place")),
+                React.createElement("h1", { className: styles.title }, "Investment account transfers"),
+                React.createElement(Text, { className: styles.subtitle }, "Requests to move client investments from Woodgrove Bank to another financial institution")),
             React.createElement(Button, { icon: loading ? React.createElement(Spinner, { size: "tiny" }) : React.createElement(ArrowClockwiseRegular, null), onClick: function () { return setReloadKey(function (k) { return k + 1; }); }, disabled: loading, "aria-label": "Refresh transfer requests" }, "Refresh")),
         React.createElement("div", { className: styles.kpis, role: "list", "aria-label": "Key figures" }, [
-            { label: "Open", value: String(kpis.open) },
-            { label: "Retention reviews", value: String(kpis.retention) },
-            { label: "Outreach pending approval", value: String(kpis.outreach) },
-            { label: "Completed (30 days)", value: String(kpis.completed30) },
-            { label: "$ retained", value: money(kpis.retained, true), accent: true },
-        ].map(function (k) { return (React.createElement("div", { key: k.label, className: styles.kpi, role: "listitem" },
+            { label: "Assets at risk", value: money(kpis.atRisk, true), hint: "Under retention review: the client hasn't decided yet", accent: true },
+            { label: "Assets retained", value: money(kpis.retained, true), hint: "Kept at Woodgrove Bank after a retention review" },
+            { label: "Open requests", value: String(kpis.open), hint: "Not completed or closed" },
+            { label: "Past target date", value: String(kpis.pastTarget), hint: "Open requests past their target date" },
+            { label: "Emails to approve", value: String(kpis.toApprove), hint: "Fix-up emails waiting for an ops analyst" },
+        ].map(function (k) { return (React.createElement("div", { key: k.label, className: styles.kpi, role: "listitem", title: k.hint },
             React.createElement("span", { className: styles.kpiLabel }, k.label),
             React.createElement("span", { className: mergeClasses(styles.kpiValue, k.accent ? styles.kpiAccent : undefined) }, loading && !data ? "…" : k.value))); })),
         error ? (React.createElement("div", { style: { padding: "0 24px 12px" } },
@@ -1404,19 +2074,25 @@ var GeneratedComponent = function (props) {
                 React.createElement("div", { className: styles.queueTools },
                     React.createElement(Input, { contentBefore: React.createElement(SearchRegular, null), placeholder: "Search number, client, institution", value: search, onChange: function (_, d) { return setSearch(d.value); }, "aria-label": "Search transfer requests" }),
                     React.createElement("div", { className: styles.pills, role: "group", "aria-label": "Filter by route" }, FILTERS.map(function (f) { return (React.createElement("button", { key: f.key, type: "button", className: mergeClasses(styles.pill, filter === f.key ? styles.pillActive : undefined), "aria-pressed": filter === f.key, onClick: function () { return setFilter(f.key); } }, f.label)); })),
-                    React.createElement("span", { className: styles.count, "aria-live": "polite" },
-                        filtered.length,
-                        " of ",
-                        requests.length,
-                        " requests")),
+                    React.createElement("div", { className: styles.sortRow },
+                        React.createElement("span", { className: styles.count, "aria-live": "polite" },
+                            filtered.length,
+                            " of ",
+                            requests.length,
+                            " requests"),
+                        React.createElement(Select, { size: "small", value: sort, onChange: function (_, d) { return setSort(d.value); }, "aria-label": "Sort requests", title: "High priority: past target, due within ".concat(DUE_SOON_DAYS, " business days, or ").concat(money(HIGH_VALUE, true), " or more under retention review") },
+                            React.createElement("option", { value: "priority" }, "Priority first"),
+                            React.createElement("option", { value: "newest" }, "Newest first"),
+                            React.createElement("option", { value: "amount" }, "Largest amount first")))),
                 React.createElement("div", { className: styles.list }, loading && !data ? (React.createElement("div", { className: styles.center },
-                    React.createElement(Spinner, { label: "Loading requests" }))) : filtered.length === 0 ? (React.createElement(EmptyState, { icon: React.createElement(SearchRegular, null), title: requests.length ? "No matching requests" : "No transfer requests yet", text: requests.length ? "Change the filter or search." : "New requests appear here when the intake agent receives a form." })) : (filtered.map(function (r) { return (React.createElement(QueueItem, { key: r.msse_transferrequestid, row: r, stage: stageFor(r, data === null || data === void 0 ? void 0 : data.stages), selected: (selected === null || selected === void 0 ? void 0 : selected.msse_transferrequestid) === r.msse_transferrequestid, onSelect: setSelectedId })); })))),
+                    React.createElement(Spinner, { label: "Loading requests" }))) : filtered.length === 0 ? (React.createElement(EmptyState, { icon: React.createElement(SearchRegular, null), title: requests.length ? "No matching requests" : "No transfer requests yet", text: requests.length ? "Change the filter or search." : "New requests appear here when the intake agent receives a form." })) : (filtered.map(function (r) { return (React.createElement(QueueItem, { key: r.msse_transferrequestid, row: r, account: data === null || data === void 0 ? void 0 : data.accounts[normId(r._msse_clientaccountref_value)], selected: (selected === null || selected === void 0 ? void 0 : selected.msse_transferrequestid) === r.msse_transferrequestid, onSelect: setSelectedId })); })))),
             React.createElement("main", { className: styles.detail, "aria-label": "Selected transfer request" }, loading && !data ? (React.createElement("div", { className: styles.card },
                 React.createElement(Spinner, { label: "Loading" }))) : !selected ? (React.createElement("div", { className: styles.card },
                 React.createElement(EmptyState, { icon: React.createElement(DocumentRegular, null), title: "Select a transfer request", text: "Pick a request from the queue to see its details." }))) : (React.createElement(React.Fragment, null,
-                React.createElement(ProcessStepper, { row: selected, stage: stageFor(selected, data === null || data === void 0 ? void 0 : data.stages) }),
                 React.createElement(SummaryCard, { row: selected, account: account }),
+                React.createElement(ProcessStepper, { row: selected, stage: stageFor(selected, data === null || data === void 0 ? void 0 : data.stages) }),
                 React.createElement(GoodOrderCard, { row: selected }),
+                React.createElement(EvidenceCard, { row: selected, account: account, minConfidence: (_c = data === null || data === void 0 ? void 0 : data.minConfidence) !== null && _c !== void 0 ? _c : DEFAULT_MIN_CONFIDENCE }),
                 isTrue(selected.msse_retentionrequired) ? (React.createElement(RetentionCard, { key: "ret-".concat(selected.msse_transferrequestid), row: selected, onSave: saveRequest })) : null,
                 num(selected.msse_route) === ROUTE.exceptionOutreach ? (React.createElement(OutreachCard, { key: "out-".concat(selected.msse_transferrequestid), row: selected, onSave: saveRequest })) : null,
                 React.createElement(CompletionCard, { row: selected }),

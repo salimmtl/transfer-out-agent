@@ -227,7 +227,7 @@
                     }
                   },
                   {
-                    "id": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "id": "builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502",
                     "name": "Ops Var",
                     "type": "builtinFunction",
                     "version": 1,
@@ -303,7 +303,7 @@
                           "node-2": [
                             "Succeeded"
                           ],
-                          "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa": [
+                          "builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502": [
                             "Succeeded"
                           ]
                         }
@@ -360,7 +360,7 @@
                           "poster": "Flow bot",
                           "location": "Chat with Flow bot",
                           "body/recipient": "@coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisoremail'], coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], ''))",
-                          "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' wants to move $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
+                          "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' asked to move investments worth $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' from Woodgrove Bank to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
                         },
                         "operationType": "OpenApiConnection",
                         "connectionName": "shared_teams",
@@ -398,7 +398,7 @@
                           "entityName": "msse_transferauditlogs",
                           "item/msse_name": "Retention brief prepared",
                           "item/msse_actortype": 677310000,
-                          "item/msse_actor": "Transfer-Out Agent",
+                          "item/msse_actor": "Investment Transfer-Out Agent",
                           "item/msse_decision": "@concat('Brief sent to advisor ', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisorname'], ''))",
                           "item/msse_details": "@triggerBody()?['content']",
                           "item/msse_eventon": "@utcNow()",
@@ -478,7 +478,7 @@
                           "poster": "Flow bot",
                           "location": "Chat with Flow bot",
                           "body/recipient": "@coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], '')",
-                          "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The transfer request from ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
+                          "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The investment account transfer to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
                         },
                         "operationType": "OpenApiConnection",
                         "connectionName": "shared_teams",
@@ -516,7 +516,7 @@
                           "entityName": "msse_transferauditlogs",
                           "item/msse_name": "Outreach draft prepared",
                           "item/msse_actortype": 677310000,
-                          "item/msse_actor": "Transfer-Out Agent",
+                          "item/msse_actor": "Investment Transfer-Out Agent",
                           "item/msse_decision": "@concat('Fix-up email drafted to ', coalesce(triggerBody()?['outreachRecipient'], 'Client'), ' (', coalesce(triggerBody()?['outreachTo'], ''), '); waiting for ops analyst approval')",
                           "item/msse_details": "@triggerBody()?['content']",
                           "item/msse_eventon": "@utcNow()",
@@ -542,7 +542,7 @@
                     }
                   },
                   {
-                    "id": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "id": "builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1",
                     "name": "Respond",
                     "type": "builtinFunction",
                     "version": 1,
@@ -622,9 +622,9 @@
                     "target": "node-2"
                   },
                   {
-                    "id": "edge-node-1-builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "id": "edge-node-1-builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502",
                     "source": "node-1",
-                    "target": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa"
+                    "target": "builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502"
                   },
                   {
                     "id": "edge-node-3-condition:0-node-4",
@@ -664,19 +664,19 @@
                     "target": "node-3"
                   },
                   {
-                    "id": "edge-builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa-node-3",
-                    "source": "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa",
+                    "id": "edge-builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502-node-3",
+                    "source": "builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502",
                     "target": "node-3"
                   },
                   {
-                    "id": "edge-node-6-builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "id": "edge-node-6-builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1",
                     "source": "node-6",
-                    "target": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45"
+                    "target": "builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1"
                   },
                   {
-                    "id": "edge-node-9-builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45",
+                    "id": "edge-node-9-builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1",
                     "source": "node-9",
-                    "target": "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45"
+                    "target": "builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1"
                   }
                 ],
                 "connectionReferences": {
@@ -707,7 +707,7 @@
                 "node-2": [
                   "Get_Request"
                 ],
-                "builtinFunction-232ed2b3-fa68-4050-80d1-d82d87c168aa": [
+                "builtinFunction-304a27ce-d09a-4abc-8f9e-f9c781761502": [
                   "Ops_Var"
                 ],
                 "node-3": [
@@ -731,7 +731,7 @@
                 "node-9": [
                   "Audit_Outreach"
                 ],
-                "builtinFunction-fde4ccf6-033e-4ee9-8cfc-f8cd6ffbfd45": [
+                "builtinFunction-f1eb178b-87fc-41f2-a178-91d65eb34ff1": [
                   "Respond"
                 ]
               }
@@ -837,7 +837,7 @@
                   "poster": "Flow bot",
                   "location": "Chat with Flow bot",
                   "body/recipient": "@coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisoremail'], coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], ''))",
-                  "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' wants to move $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
+                  "body/messageBody": "@concat('<p><b>Retention review needed - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>', body('Get_Request')?['msse_clientnameonform'], ' asked to move investments worth $', formatNumber(float(coalesce(body('Get_Request')?['msse_transferamount'], 0)), 'N0'), ' from Woodgrove Bank to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'another firm'), '. This is at or above the retention threshold.</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Open the request and record the outcome</a></p>')"
                 }
               },
               "runAfter": {
@@ -861,7 +861,7 @@
                   "entityName": "msse_transferauditlogs",
                   "item/msse_name": "Retention brief prepared",
                   "item/msse_actortype": 677310000,
-                  "item/msse_actor": "Transfer-Out Agent",
+                  "item/msse_actor": "Investment Transfer-Out Agent",
                   "item/msse_decision": "@concat('Brief sent to advisor ', coalesce(body('Get_Request')?['msse_ClientAccountRef']?['msse_advisorname'], ''))",
                   "item/msse_details": "@triggerBody()?['content']",
                   "item/msse_eventon": "@utcNow()",
@@ -916,7 +916,7 @@
                     "poster": "Flow bot",
                     "location": "Chat with Flow bot",
                     "body/recipient": "@coalesce(first(first(body('Ops_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Ops_Var'))?['defaultvalue'], '')",
-                    "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The transfer request from ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
+                    "body/messageBody": "@concat('<p><b>Outreach draft waiting for approval - ', body('Get_Request')?['msse_requestnumber'], '</b></p><p>The investment account transfer to ', coalesce(body('Get_Request')?['msse_receivinginstitution'], 'the receiving firm'), ' for ', body('Get_Request')?['msse_clientnameonform'], ' is not in good order: ', coalesce(body('Get_Request')?['msse_goodordernotes'], ''), '</p><p>To: ', coalesce(triggerBody()?['outreachTo'], ''), '<br>Subject: ', coalesce(triggerBody()?['outreachSubject'], ''), '</p><p>', replace(triggerBody()?['content'], decodeUriComponent('%0A'), '<br>'), '</p><p><a href=\"', concat(first(split(coalesce(body('Get_Request')?['@odata.id'], ''), '/api/')), '/main.aspx?pagetype=entityrecord&etn=msse_transferrequest&id=', triggerBody()?['requestId']), '\">Review, edit and approve</a></p>')"
                   }
                 },
                 "runAfter": {
@@ -940,7 +940,7 @@
                     "entityName": "msse_transferauditlogs",
                     "item/msse_name": "Outreach draft prepared",
                     "item/msse_actortype": 677310000,
-                    "item/msse_actor": "Transfer-Out Agent",
+                    "item/msse_actor": "Investment Transfer-Out Agent",
                     "item/msse_decision": "@concat('Fix-up email drafted to ', coalesce(triggerBody()?['outreachRecipient'], 'Client'), ' (', coalesce(triggerBody()?['outreachTo'], ''), '); waiting for ops analyst approval')",
                     "item/msse_details": "@triggerBody()?['content']",
                     "item/msse_eventon": "@utcNow()",

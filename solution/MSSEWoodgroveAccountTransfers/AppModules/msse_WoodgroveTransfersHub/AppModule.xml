@@ -14,9 +14,14 @@
     <AppModuleComponent type="1" schemaName="entity" />
     <AppModuleComponent type="1" schemaName="entity" />
     <AppModuleComponent type="26" id="{1be202a3-180b-4091-9a8b-0a2c542aa8cb}" />
+    <AppModuleComponent type="26" id="{cd633370-33ba-449d-905f-1dc61ce2fe66}" />
+    <AppModuleComponent type="26" id="{14a2786d-8a6a-43fa-9e65-3436f8f77880}" />
     <AppModuleComponent type="26" id="{57ccfdc7-083c-564d-9734-4a6adb198976}" />
+    <AppModuleComponent type="26" id="{2f5b7d2a-7cd6-41c5-85e6-6e1613394380}" />
     <AppModuleComponent type="26" id="{0055ee7a-a381-43e3-aaaf-6faa4e6c26e2}" />
     <AppModuleComponent type="26" id="{b5da25fd-723e-50cb-b433-70ec2c9fb65f}" />
+    <AppModuleComponent type="26" id="{cf7cb967-dfc4-4d1c-8279-87286ebb9276}" />
+    <AppModuleComponent type="26" id="{dc3e5098-4e35-4068-b1e0-8e12e25f4f02}" />
     <AppModuleComponent type="26" id="{9c1ca97e-b5b8-48dc-b233-c706d315a5c4}" />
     <AppModuleComponent type="26" id="{15893454-8c6c-42b3-8f11-c782f3c754c4}" />
     <AppModuleComponent type="26" id="{89485430-58d3-46e3-aa3e-d465d4cb37d4}" />
@@ -28,11 +33,15 @@
     <AppModuleComponent type="59" id="{ce0dc76f-080a-54e2-b90e-32d4af6e4951}" />
     <AppModuleComponent type="59" id="{f1a227e0-e635-56d5-9a8b-37a39736751f}" />
     <AppModuleComponent type="59" id="{ffe63ef0-28b6-5fbc-98b6-5c427d45a664}" />
+    <AppModuleComponent type="60" id="{03176bcf-70bb-4ec6-b79f-24e297666554}" />
     <AppModuleComponent type="60" id="{72abe86d-df4d-5d89-8c25-32ef15ea92c3}" />
     <AppModuleComponent type="60" id="{7e2ddcc5-ccdd-4bf9-89f6-6a1321e1ccd7}" />
     <AppModuleComponent type="60" id="{76ef9555-2bd1-4090-8276-73f23d76118c}" />
+    <AppModuleComponent type="60" id="{f574a3ab-1060-43ee-a95f-9aa922b497db}" />
     <AppModuleComponent type="60" id="{f61d6232-0163-4586-88b0-a71c4e0f4adc}" />
     <AppModuleComponent type="60" id="{3666d8f8-3f19-47bb-b738-cee01f7ba240}" />
+    <AppModuleComponent type="60" id="{6cf0d69e-f51a-4370-a2d1-f42eab9e1c94}" />
+    <AppModuleComponent type="60" id="{8a426d4d-8a48-40b0-ae33-fbb04c43afcd}" />
     <AppModuleComponent type="62" schemaName="msse_WoodgroveTransfersHub" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
@@ -40,10 +49,10 @@
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
   </AppModuleRoleMaps>
   <LocalizedNames>
-    <LocalizedName description="Woodgrove Transfers Hub" languagecode="1033" />
+    <LocalizedName description="Investment Account Transfer Hub" languagecode="1033" />
   </LocalizedNames>
   <Descriptions>
-    <Description description="Woodgrove Bank transfer-out requests: good order, retention and exception outreach." languagecode="1033" />
+    <Description description="Financial services: transfers of client investment accounts from Woodgrove Bank to other institutions, with good-order checks, retention and exception outreach." languagecode="1033" />
   </Descriptions>
   <appsettings>
     <appsetting settingdefinitionid.uniquename="AppChannel">

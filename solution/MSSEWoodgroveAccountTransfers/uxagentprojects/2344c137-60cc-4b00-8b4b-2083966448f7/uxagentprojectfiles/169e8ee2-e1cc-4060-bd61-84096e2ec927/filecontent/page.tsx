@@ -16,11 +16,14 @@ import {
 } from "@fluentui/react-components";
 import {
     ArrowClockwiseRegular,
+    ArrowRightRegular,
     BotRegular,
     CheckmarkCircleRegular,
     CheckmarkRegular,
+    ClockRegular,
     DocumentArrowDownRegular,
     DocumentRegular,
+    DocumentSearchRegular,
     FlowRegular,
     HistoryRegular,
     MailRegular,
@@ -120,6 +123,18 @@ const RETENTION_REASON_OPTIONS = [
 ];
 const ACTOR_LABELS: Record<number, string> = { 677310000: "Agent", 677310001: "Person", 677310002: "Workflow" };
 const CHANNEL_LABELS: Record<number, string> = { 677310000: "Email", 677310001: "Chat" };
+const FORM_TYPE_LABELS: Record<number, string> = {
+    677310000: "CA56 Non-registered",
+    677310001: "CA63 Registered",
+    677310002: "Unknown",
+};
+const FORM_TYPE = { nonRegistered: 677310000, registered: 677310001 };
+const NON_REGISTERED_ACCOUNT = 677310007;
+const RELINQUISHING_INSTITUTION = "Woodgrove Bank";
+const DEFAULT_MIN_CONFIDENCE = 0.8;
+// Priority rules (shown to the user as a tooltip on the sort control).
+const HIGH_VALUE = 250000;
+const DUE_SOON_DAYS = 2;
 
 // Transfer-Out Process (BPF) stages, in order (workflows/bpf-stages.json).
 const PROCESS_STAGES = ["Received", "Good Order Check", "Human Review", "Processing", "Closed"];
@@ -140,6 +155,7 @@ const STAGE_BY_STATUS: Record<number, string> = {
     677310006: "Closed",
 };
 
+type SortKey = "priority" | "newest" | "amount";
 type FilterKey = "all" | "retention" | "outreach" | "straight" | "completed";
 const FILTERS: { key: FilterKey; label: string }[] = [
     { key: "all", label: "All" },
@@ -187,9 +203,24 @@ const TR_SELECT = [
     "msse_completedon",
     "msse_completiondocument_name",
     "msse_formdocument_name",
+    "msse_targetdate",
+    "msse_formtype",
+    "msse_sinlast3onform",
+    "msse_lowestconfidence",
+    "msse_extractionjson",
     "_msse_clientaccountref_value",
 ];
-const CA_SELECT = ["msse_clientaccountid", "msse_name", "msse_accountnumber", "msse_accounttype", "msse_advisorname"];
+const CA_SELECT = [
+    "msse_clientaccountid",
+    "msse_name",
+    "msse_firstname",
+    "msse_lastname",
+    "msse_sinlast3",
+    "msse_accountnumber",
+    "msse_accounttype",
+    "msse_marketvalue",
+    "msse_advisorname",
+];
 const AL_SELECT = [
     "msse_transferauditlogid",
     "msse_name",
@@ -211,14 +242,37 @@ interface WorkbenchData {
     logs: Row[];
     // transfer request id -> active BPF stage name (empty when the BPF isn't readable)
     stages: Record<string, string>;
+    minConfidence: number;
 }
 
 const winAny = window as any;
-const CACHE_KEY = "__ppTransferWorkbench_dataCache_v2";
-const INFLIGHT_KEY = "__ppTransferWorkbench_dataInflight_v2";
+const CACHE_KEY = "__ppTransferWorkbench_dataCache_v3";
+const INFLIGHT_KEY = "__ppTransferWorkbench_dataInflight_v3";
+
+// The workflow and this page must judge confidence against the same setting.
+async function loadMinConfidence(dataApi: any): Promise<number> {
+    try {
+        const defs = await dataApi.queryTable("environmentvariabledefinition", {
+            select: ["environmentvariabledefinitionid", "defaultvalue"],
+            filter: "schemaname eq 'msse_MinConfidence'",
+            pageSize: 1,
+        });
+        const def = (defs.rows as Row[])[0];
+        if (!def) return DEFAULT_MIN_CONFIDENCE;
+        const values = await dataApi.queryTable("environmentvariablevalue", {
+            select: ["value"],
+            filter: `_environmentvariabledefinitionid_value eq ${normId(def.environmentvariabledefinitionid)}`,
+            pageSize: 1,
+        });
+        return num((values.rows as Row[])[0]?.value) ?? num(def.defaultvalue) ?? DEFAULT_MIN_CONFIDENCE;
+    } catch (e) {
+        console.warn("Transfer Workbench: minimum confidence setting not readable, using the default", e);
+        return DEFAULT_MIN_CONFIDENCE;
+    }
+}
 
 async function loadAll(dataApi: any): Promise<WorkbenchData> {
-    const [tr, ca, al, bpf] = await Promise.all([
+    const [tr, ca, al, bpf, minConfidence] = await Promise.all([
         dataApi.queryTable("msse_transferrequest", { select: TR_SELECT, orderBy: "msse_receivedon desc", pageSize: 250 }),
         dataApi.queryTable("msse_clientaccount", { select: CA_SELECT, pageSize: 500 }),
         dataApi.queryTable("msse_transferauditlog", { select: AL_SELECT, orderBy: "msse_eventon desc", pageSize: 1000 }),
@@ -229,6 +283,7 @@ async function loadAll(dataApi: any): Promise<WorkbenchData> {
                 console.warn("Transfer Workbench: BPF instances not readable, using status", e);
                 return { rows: [] };
             }),
+        loadMinConfidence(dataApi),
     ]);
     const accounts: Record<string, Row> = {};
     (ca.rows as Row[]).forEach((a) => {
@@ -241,7 +296,7 @@ async function loadAll(dataApi: any): Promise<WorkbenchData> {
         const name = STAGE_BY_ID[normId(b._activestageid_value)] ?? fv(b, "_activestageid_value");
         if (name && PROCESS_STAGES.includes(name)) stages[reqId] = name;
     });
-    return { requests: tr.rows as Row[], accounts, logs: al.rows as Row[], stages };
+    return { requests: tr.rows as Row[], accounts, logs: al.rows as Row[], stages, minConfidence };
 }
 
 function fetchShared(dataApi: any, force: boolean): Promise<WorkbenchData> {
@@ -459,6 +514,228 @@ function openRecord(requestId: string): void {
     );
 }
 
+// ---------------------------------------------------------------- priority and next action
+function dateOnly(v: unknown): Date | undefined {
+    const m = typeof v === "string" ? v.match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : undefined;
+}
+
+// Business days from today to the target date (negative when past). Weekends are skipped, public holidays aren't.
+function businessDaysLeft(target: unknown, today: Date = new Date()): number | undefined {
+    const end = dateOnly(target);
+    if (!end) return undefined;
+    const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const step = end >= cursor ? 1 : -1;
+    let days = 0;
+    while (cursor.toDateString() !== end.toDateString()) {
+        cursor.setDate(cursor.getDate() + step);
+        const weekday = cursor.getDay();
+        if (weekday !== 0 && weekday !== 6) days += step;
+    }
+    // A target on the weekend that has just passed is still past.
+    return days === 0 && step === -1 ? -1 : days;
+}
+
+function dueText(days: number | undefined): string {
+    if (days === undefined) return "No target date";
+    if (days === 0) return "Due today";
+    const n = Math.abs(days);
+    const unit = `business day${n === 1 ? "" : "s"}`;
+    return days < 0 ? `${n} ${unit} past target` : `${n} ${unit} left`;
+}
+
+function hasOutcome(r: Row): boolean {
+    return num(r.msse_retentionoutcome) !== undefined;
+}
+
+interface NextAction {
+    text: string;
+    owner: string;
+    // true when someone at Woodgrove has to act now
+    needsPerson: boolean;
+}
+
+function nextAction(r: Row, account?: Row): NextAction {
+    switch (num(r.msse_status)) {
+        case STATUS.underRetention:
+            // Normally lasts seconds. If it stays, the "Apply decision" workflow failed.
+            if (hasOutcome(r)) return { text: "Outcome recorded, waiting for the workflow to apply it", owner: "Workflow", needsPerson: false };
+            return {
+                text: "Call the client and record the outcome",
+                owner: account?.msse_advisorname ? `Advisor: ${account.msse_advisorname}` : "Advisor",
+                needsPerson: true,
+            };
+        case STATUS.awaitingOutreach:
+            if (num(r.msse_outreachstatus) === OUTREACH_STATUS.approved)
+                return { text: "Email approved, waiting for the workflow to send it", owner: "Workflow", needsPerson: false };
+            return { text: "Review and approve the fix-up email", owner: "Ops analyst", needsPerson: true };
+        case STATUS.outreachSent:
+            return {
+                text: "Waiting for a corrected form",
+                owner: choiceLabel(r, "msse_outreachrecipient", OUTREACH_RECIPIENT_LABELS) || "Client",
+                needsPerson: false,
+            };
+        case STATUS.approved:
+            return { text: "Transfer is being completed", owner: "Workflow", needsPerson: false };
+        case STATUS.completed:
+            return { text: "Transfer completed", owner: "", needsPerson: false };
+        case STATUS.closedRetained:
+            return { text: "Assets stayed at Woodgrove Bank", owner: "", needsPerson: false };
+        default:
+            return { text: "Good-order check is running", owner: "Workflow", needsPerson: false };
+    }
+}
+
+// 0 = high, 1 = medium, 2 = low, 3 = closed
+function priorityOf(r: Row): number {
+    if (isClosed(r)) return 3;
+    const days = businessDaysLeft(r.msse_targetdate);
+    const status = num(r.msse_status);
+    if (days !== undefined && days <= DUE_SOON_DAYS) return 0;
+    if (status === STATUS.underRetention && !hasOutcome(r) && (num(r.msse_transferamount) ?? 0) >= HIGH_VALUE) return 0;
+    return nextAction(r).needsPerson ? 1 : 2;
+}
+const PRIORITY_LABELS = ["High", "Medium", "Low", ""];
+
+function compareBy(sort: SortKey): (a: Row, b: Row) => number {
+    const received = (r: Row) => toDate(r.msse_receivedon)?.getTime() ?? 0;
+    const amount = (r: Row) => num(r.msse_transferamount) ?? 0;
+    if (sort === "newest") return (a, b) => received(b) - received(a);
+    if (sort === "amount") return (a, b) => amount(b) - amount(a);
+    return (a, b) => {
+        const byPriority = priorityOf(a) - priorityOf(b);
+        if (byPriority) return byPriority;
+        if (isClosed(a)) return received(b) - received(a);
+        // Within a priority: what a person here can act on, then the nearest target date, then the larger amount.
+        const byPerson = Number(nextAction(b).needsPerson) - Number(nextAction(a).needsPerson);
+        if (byPerson) return byPerson;
+        const byDays = (businessDaysLeft(a.msse_targetdate) ?? 999) - (businessDaysLeft(b.msse_targetdate) ?? 999);
+        return byDays || amount(b) - amount(a);
+    };
+}
+
+// ---------------------------------------------------------------- evidence
+type Check = "match" | "mismatch" | "missing" | "read";
+interface EvidenceRow {
+    label: string;
+    onForm: string;
+    onFile: string;
+    confidence?: number;
+    check: Check;
+    note?: string;
+}
+
+function fieldConfidence(r: Row): Record<string, number> {
+    try {
+        const scores = JSON.parse(r.msse_extractionjson || "{}")?.fieldConfidence;
+        const out: Record<string, number> = {};
+        Object.keys(scores ?? {}).forEach((k) => {
+            const n = num(scores[k]);
+            if (n !== undefined) out[k] = Math.min(Math.max(n, 0), 1);
+        });
+        return out;
+    } catch {
+        return {};
+    }
+}
+
+function buildEvidence(r: Row, account: Row | undefined): EvidenceRow[] {
+    const conf = fieldConfidence(r);
+    const nameOnForm = String(r.msse_clientnameonform || "");
+    const sinOnForm = String(r.msse_sinlast3onform || "");
+    const formType = num(r.msse_formtype);
+    const typeOnForm = num(r.msse_accounttypeonform);
+    const typeOnFile = account ? num(account.msse_accounttype) : undefined;
+    const amount = num(r.msse_transferamount);
+    const marketValue = account ? num(account.msse_marketvalue) : undefined;
+    const method = choiceLabel(r, "msse_transfermethod", METHOD_LABELS);
+    const currency = choiceLabel(r, "msse_currency", CURRENCY_LABELS);
+    const signed = isTrue(r.msse_signaturepresent);
+    const compare = (value: unknown, onFile: boolean, same: boolean): Check =>
+        !value ? "missing" : !onFile ? "read" : same ? "match" : "mismatch";
+    const has = (value: string): Check => (value && value !== "Not specified" ? "read" : "missing");
+    // Same test as the workflow: the form must contain both the first and the last name on file.
+    const nameMatches =
+        !!account &&
+        [account.msse_firstname, account.msse_lastname].every((n) => nameOnForm.toLowerCase().includes(String(n || "").toLowerCase()));
+    const expectedForm =
+        typeOnFile === undefined ? undefined : typeOnFile === NON_REGISTERED_ACCOUNT ? FORM_TYPE.nonRegistered : FORM_TYPE.registered;
+    return [
+        {
+            label: "Client name",
+            onForm: nameOnForm,
+            onFile: account?.msse_name || "",
+            confidence: conf.clientName,
+            check: compare(nameOnForm, !!account, nameMatches),
+        },
+        {
+            label: "SIN (last 3)",
+            onForm: sinOnForm ? `***-***-${sinOnForm}` : "",
+            onFile: account?.msse_sinlast3 ? `***-***-${account.msse_sinlast3}` : "",
+            confidence: conf.sinLast3,
+            check: compare(sinOnForm, !!account, sinOnForm === String(account?.msse_sinlast3 || "")),
+        },
+        {
+            label: "Account at Woodgrove Bank",
+            onForm: r.msse_accountnumberonform || "",
+            onFile: account?.msse_accountnumber || "Not found",
+            confidence: conf.accountNumber,
+            check: !r.msse_accountnumberonform ? "missing" : account ? "match" : "mismatch",
+        },
+        {
+            label: "Account type",
+            onForm: choiceLabel(r, "msse_accounttypeonform", ACCOUNT_TYPE_LABELS),
+            onFile: account ? choiceLabel(account, "msse_accounttype", ACCOUNT_TYPE_LABELS) : "",
+            confidence: conf.accountType,
+            check: compare(typeOnForm !== undefined, typeOnFile !== undefined, typeOnForm === typeOnFile),
+        },
+        {
+            label: "Transfer form",
+            onForm: choiceLabel(r, "msse_formtype", FORM_TYPE_LABELS),
+            onFile: expectedForm === undefined ? "" : `${FORM_TYPE_LABELS[expectedForm]} needed`,
+            check: compare(formType !== undefined, expectedForm !== undefined, formType === expectedForm),
+        },
+        {
+            label: "Receiving institution",
+            onForm: r.msse_receivinginstitution || "",
+            onFile: "",
+            confidence: conf.receivingInstitution,
+            check: has(r.msse_receivinginstitution || ""),
+        },
+        {
+            label: "Account at receiving institution",
+            onForm: r.msse_receivingaccountnumber || "",
+            onFile: "",
+            confidence: conf.receivingAccountNumber,
+            check: has(r.msse_receivingaccountnumber || ""),
+        },
+        { label: "Transfer method", onForm: method, onFile: "", confidence: conf.transferMethod, check: has(method) },
+        { label: "Currency", onForm: currency, onFile: "", confidence: conf.currency, check: has(currency) },
+        {
+            label: "Amount",
+            onForm: amount === undefined ? "" : money(amount),
+            onFile: marketValue === undefined ? "" : `${money(marketValue)} market value`,
+            confidence: conf.amount,
+            check: !amount ? "missing" : marketValue === undefined ? "read" : amount <= marketValue ? "match" : "mismatch",
+            note: amount && marketValue !== undefined && amount > marketValue ? "More than the account is worth" : undefined,
+        },
+        {
+            label: "Signature",
+            onForm: signed ? "Signed" : "",
+            onFile: "",
+            confidence: conf.signaturePresent,
+            check: signed ? "read" : "missing",
+        },
+        {
+            label: "Signature date",
+            onForm: r.msse_signaturedate ? fmtDateOnly(String(r.msse_signaturedate).slice(0, 10)) : "",
+            onFile: "",
+            confidence: conf.signatureDate,
+            check: r.msse_signaturedate ? "read" : "missing",
+        },
+    ];
+}
+
 function renderInline(text: string, keyBase: string): React.ReactNode[] {
     return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
         part.startsWith("**") && part.endsWith("**") ? (
@@ -600,7 +877,16 @@ const useStyles = makeStyles({
     itemAmount: { fontVariantNumeric: "tabular-nums", fontWeight: 600, whiteSpace: "nowrap" },
     itemMeta: { color: tokens.colorNeutralForeground3, fontSize: "12px", whiteSpace: "nowrap" },
     badges: { display: "flex", gap: "6px", flexWrap: "wrap", minWidth: 0 },
-    detail: { flex: 1, minWidth: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: "12px" },
+    detail: {
+        flex: 1,
+        minWidth: 0,
+        overflowY: "auto",
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+        // Cards must keep their natural height inside the scrolling column.
+        "& > *": { flexShrink: 0 },
+    },
     card: {
         backgroundColor: tokens.colorNeutralBackground1,
         borderRadius: "8px",
@@ -635,6 +921,21 @@ const useStyles = makeStyles({
     briefH: { fontWeight: 600, fontSize: "14px", margin: "8px 0 4px" },
     briefP: { margin: "4px 0" },
     briefUl: { margin: "4px 0", paddingLeft: "20px" },
+    briefTable: {
+        borderCollapse: "collapse",
+        margin: "6px 0 8px",
+        fontSize: "13px",
+        width: "100%",
+        maxWidth: "560px",
+        "& th, & td": {
+            textAlign: "left",
+            padding: "4px 10px",
+            borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+            verticalAlign: "top",
+        },
+        "& th": { fontWeight: 600, color: tokens.colorNeutralForeground2 },
+        "& td:first-child": { color: tokens.colorNeutralForeground2, width: "40%" },
+    },
     formGrid: {
         display: "grid",
         gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
@@ -741,6 +1042,74 @@ const useStyles = makeStyles({
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
     },
+    institutions: {
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+        flexWrap: "wrap",
+        backgroundColor: tokens.colorNeutralBackground2,
+        borderRadius: "6px",
+        padding: "10px 16px",
+    },
+    institution: { display: "flex", flexDirection: "column", minWidth: 0 },
+    institutionName: { fontSize: "16px", fontWeight: 600 },
+    institutionArrow: { fontSize: "20px", color: ACCENT, display: "flex" },
+    institutionAmount: { marginLeft: "auto", fontSize: "20px", fontWeight: 600, fontVariantNumeric: "tabular-nums" },
+    nextAction: { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", fontSize: "14px" },
+    itemNext: {
+        fontSize: "12px",
+        color: tokens.colorNeutralForeground2,
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+    },
+    itemBadges: { display: "flex", gap: "6px", flexShrink: 0, "& > *": { whiteSpace: "nowrap", flexShrink: 0 } },
+    overdue: { color: tokens.colorPaletteRedForeground1, fontWeight: 600 },
+    sortRow: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" },
+    evidence: { display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch" },
+    evidenceDoc: {
+        flex: "1 1 380px",
+        minWidth: 0,
+        minHeight: "560px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        overflow: "hidden",
+        borderRadius: "6px",
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        backgroundColor: tokens.colorNeutralBackground3,
+    },
+    evidenceDocEmpty: { minHeight: "200px", flex: "1 1 240px" },
+    evidenceFrame: { flex: 1, width: "100%", minHeight: "560px", border: "none", display: "block" },
+    evidencePages: { justifyContent: "flex-start", overflowY: "auto", height: "640px", gap: "8px", "& > *": { flexShrink: 0 } },
+    evidenceImage: { width: "100%", height: "auto", display: "block" },
+    evidenceData: { flex: "1.2 1 460px", minWidth: 0, overflowX: "auto" },
+    evidenceTable: {
+        borderCollapse: "collapse",
+        width: "100%",
+        fontSize: "13px",
+        "& th, & td": {
+            textAlign: "left",
+            padding: "7px 8px",
+            borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
+            verticalAlign: "top",
+        },
+        "& thead th": { color: tokens.colorNeutralForeground3, fontWeight: 600, fontSize: "12px" },
+        "& tbody th": { fontWeight: 400, color: tokens.colorNeutralForeground2 },
+    },
+    evidenceValue: { fontWeight: 600, overflowWrap: "anywhere" },
+    evidenceFlagged: { backgroundColor: tokens.colorPaletteRedBackground1 },
+    confidence: { display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
+    confidenceTrack: {
+        width: "40px",
+        height: "6px",
+        borderRadius: "3px",
+        backgroundColor: tokens.colorNeutralBackground5,
+        overflow: "hidden",
+        flexShrink: 0,
+    },
+    confidenceFill: { display: "block", height: "100%" },
     link: {
         color: ACCENT,
         background: "none",
@@ -771,26 +1140,87 @@ function BriefView(props: { text: string }) {
     const styles = useStyles();
     const blocks: React.ReactNode[] = [];
     let bullets: string[] = [];
-    const flush = (key: string) => {
+    let ordered = false;
+    let rows: string[][] = [];
+    const cells = (line: string) =>
+        line
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((c) => c.trim());
+    const flushList = (key: string) => {
         if (bullets.length) {
+            const items = bullets.map((b, i) => <li key={i}>{renderInline(b, `${key}-${i}`)}</li>);
             blocks.push(
-                <ul key={key} className={styles.briefUl}>
-                    {bullets.map((b, i) => (
-                        <li key={i}>{renderInline(b, `${key}-${i}`)}</li>
-                    ))}
-                </ul>,
+                ordered ? (
+                    <ol key={key} className={styles.briefUl}>
+                        {items}
+                    </ol>
+                ) : (
+                    <ul key={key} className={styles.briefUl}>
+                        {items}
+                    </ul>
+                ),
             );
             bullets = [];
         }
     };
+    const flushTable = (key: string) => {
+        if (!rows.length) return;
+        const header = rows[0];
+        // Empty header cells (e.g. "| | |") mean a key/value table without a visible header row.
+        const hasHeader = header.some((c) => c.length > 0);
+        const body = rows.slice(1);
+        blocks.push(
+            <table key={key} className={styles.briefTable}>
+                {hasHeader ? (
+                    <thead>
+                        <tr>
+                            {header.map((c, i) => (
+                                <th key={i} scope="col">
+                                    {renderInline(c, `${key}-h-${i}`)}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                ) : null}
+                <tbody>
+                    {body.map((r, ri) => (
+                        <tr key={ri}>
+                            {r.map((c, ci) => (
+                                <td key={ci}>{renderInline(c, `${key}-${ri}-${ci}`)}</td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>,
+        );
+        rows = [];
+    };
+    const flush = (key: string) => {
+        flushList(`l-${key}`);
+        flushTable(`t-${key}`);
+    };
     props.text.split(/\r?\n/).forEach((raw, i) => {
         const line = raw.trim();
-        if (/^[-*•]\s+/.test(line)) {
-            bullets.push(line.replace(/^[-*•]\s+/, ""));
+        if (line.startsWith("|")) {
+            flushList(`l-${i}`);
+            // Skip the markdown separator row (|---|:---:|).
+            if (!/^\|?[\s:|-]+\|?$/.test(line) || !line.includes("-")) rows.push(cells(line));
             return;
         }
-        flush(`ul-${i}`);
+        flushTable(`t-${i}`);
+        const bullet = /^[-*•]\s+/.test(line);
+        const numbered = /^\d+[.)]\s+/.test(line);
+        if (bullet || numbered) {
+            if (bullets.length && ordered !== numbered) flushList(`l-${i}`);
+            ordered = numbered;
+            bullets.push(line.replace(/^([-*•]|\d+[.)])\s+/, ""));
+            return;
+        }
+        flushList(`l-${i}`);
         if (!line) return;
+        if (/^-{3,}$/.test(line)) return;
         if (/^#{1,6}\s+/.test(line)) {
             blocks.push(
                 <div key={i} className={styles.briefH} role="heading" aria-level={4}>
@@ -828,7 +1258,7 @@ function ProcessStepper(props: { row: Row; stage: string }) {
     const activeIdx = Math.max(0, PROCESS_STAGES.indexOf(props.stage));
     const finished = props.stage === "Closed" && isClosed(r);
     return (
-        <ol className={styles.stepper} aria-label="Transfer-Out Process">
+        <ol className={styles.stepper} aria-label="Investment account transfer process">
             {PROCESS_STAGES.map((name, i) => {
                 const done = i < activeIdx || (finished && i === activeIdx);
                 const active = i === activeIdx;
@@ -870,55 +1300,89 @@ function ProcessStepper(props: { row: Row; stage: string }) {
     );
 }
 
-function QueueItem(props: { row: Row; stage: string; selected: boolean; onSelect: (id: string) => void }) {
+function DueLabel(props: { row: Row }) {
+    const styles = useStyles();
+    const days = businessDaysLeft(props.row.msse_targetdate);
+    const overdue = days !== undefined && days < 0;
+    return (
+        <span className={mergeClasses(styles.itemMeta, overdue ? styles.overdue : undefined)}>
+            {dueText(days)}
+        </span>
+    );
+}
+
+function QueueItem(props: { row: Row; account?: Row; selected: boolean; onSelect: (id: string) => void }) {
     const styles = useStyles();
     const r = props.row;
     const route = num(r.msse_route);
-    const status = num(r.msse_status);
+    const closed = isClosed(r);
+    const next = nextAction(r, props.account);
+    const priority = priorityOf(r);
     return (
         <button
             type="button"
             className={mergeClasses(styles.item, props.selected ? styles.itemSelected : undefined)}
             onClick={() => props.onSelect(r.msse_transferrequestid)}
             aria-pressed={props.selected}
-            aria-label={`${r.msse_requestnumber || "Request"} ${r.msse_clientnameonform || ""}`}
         >
-            <div className={styles.itemRow}>
-                <span className={styles.itemNumber}>{r.msse_requestnumber || "—"}</span>
-                <span className={styles.itemAmount}>{money(r.msse_transferamount)}</span>
-            </div>
-            <div className={styles.itemRow}>
+            <span className={styles.itemRow}>
                 <span className={styles.itemName} title={r.msse_clientnameonform || r.msse_name}>
                     {r.msse_clientnameonform || r.msse_name || "Unnamed client"}
                 </span>
-                <span className={styles.itemMeta}>{fmtDate(r.msse_receivedon)}</span>
-            </div>
-            <div className={styles.badges}>
-                {route !== undefined ? (
-                    <Badge appearance="tint" color={routeColor(route)} size="small">
-                        {choiceLabel(r, "msse_route", ROUTE_LABELS)}
-                    </Badge>
-                ) : null}
-                {status !== undefined ? (
-                    <Badge appearance="outline" color={statusColor(status)} size="small">
-                        {choiceLabel(r, "msse_status", STATUS_LABELS)}
-                    </Badge>
-                ) : null}
-                <Badge appearance="filled" color="informative" size="small" aria-label={`Process stage ${props.stage}`}>
-                    Process: {props.stage}
-                </Badge>
-            </div>
+                <span className={styles.itemAmount}>{money(r.msse_transferamount)}</span>
+            </span>
+            <span className={styles.itemRow}>
+                <span className={styles.itemNext}>
+                    <span className={styles.itemNumber}>{r.msse_requestnumber || "—"}</span> to{" "}
+                    {r.msse_receivinginstitution || "unknown institution"}
+                </span>
+                {closed ? <span className={styles.itemMeta}>{fmtDate(r.msse_completedon || r.msse_receivedon)}</span> : <DueLabel row={r} />}
+            </span>
+            <span className={styles.itemRow}>
+                <span className={styles.itemNext}>{next.text}</span>
+                <span className={styles.itemBadges}>
+                    {priority === 0 ? (
+                        <Badge appearance="filled" color="danger" size="small">
+                            High priority
+                        </Badge>
+                    ) : null}
+                    {route !== undefined ? (
+                        <Badge appearance="tint" color={routeColor(route)} size="small">
+                            {choiceLabel(r, "msse_route", ROUTE_LABELS)}
+                        </Badge>
+                    ) : null}
+                </span>
+            </span>
         </button>
+    );
+}
+
+function InstitutionBanner(props: { row: Row }) {
+    const styles = useStyles();
+    const r = props.row;
+    return (
+        <div className={styles.institutions}>
+            <span className={styles.institution}>
+                <span className={styles.k}>Relinquishing institution</span>
+                <span className={styles.institutionName}>{RELINQUISHING_INSTITUTION}</span>
+            </span>
+            <span className={styles.institutionArrow} aria-hidden="true">
+                <ArrowRightRegular />
+            </span>
+            <span className={styles.institution}>
+                <span className={styles.k}>Receiving institution</span>
+                <span className={styles.institutionName}>{r.msse_receivinginstitution || "Not on the form"}</span>
+            </span>
+            <span className={styles.institutionAmount}>{money(r.msse_transferamount)}</span>
+        </div>
     );
 }
 
 function SummaryCard(props: { row: Row; account?: Row }) {
     const styles = useStyles();
     const r = props.row;
-    const onForm = choiceLabel(r, "msse_accounttypeonform", ACCOUNT_TYPE_LABELS);
-    const onFile = props.account ? choiceLabel(props.account, "msse_accounttype", ACCOUNT_TYPE_LABELS) : "";
-    const typeMismatch = !!onForm && !!onFile && onForm !== onFile;
-    const sig = isTrue(r.msse_signaturepresent);
+    const next = nextAction(r, props.account);
+    const closed = isClosed(r);
     return (
         <section className={styles.card} aria-labelledby="tw-summary">
             <div className={styles.cardHeader}>
@@ -927,7 +1391,7 @@ function SummaryCard(props: { row: Row; account?: Row }) {
                         {r.msse_requestnumber || "Request"} · {r.msse_clientnameonform || r.msse_name || "Unnamed client"}
                     </h2>
                     <Text size={200} className={styles.k}>
-                        Received {fmtDate(r.msse_receivedon, true)}
+                        Investment account transfer received {fmtDate(r.msse_receivedon, true)}
                     </Text>
                 </div>
                 <div className={styles.badges}>
@@ -937,65 +1401,262 @@ function SummaryCard(props: { row: Row; account?: Row }) {
                     <Badge appearance="outline" color={statusColor(num(r.msse_status))}>
                         {choiceLabel(r, "msse_status", STATUS_LABELS) || "No status"}
                     </Badge>
-                    <Button
-                        size="small"
-                        appearance="subtle"
-                        icon={<OpenRegular />}
-                        onClick={() => openRecord(r.msse_transferrequestid)}
-                        aria-label="Open the transfer request form"
-                    >
+                    <Button size="small" appearance="subtle" icon={<OpenRegular />} onClick={() => openRecord(r.msse_transferrequestid)}>
                         Open record
                     </Button>
                 </div>
             </div>
-            <div className={styles.grid}>
-                <KeyValue label="Receiving institution" value={r.msse_receivinginstitution} />
-                <KeyValue label="Receiving account #" value={r.msse_receivingaccountnumber} />
-                <KeyValue label="Woodgrove account # (form)" value={r.msse_accountnumberonform} />
-                <KeyValue label="Account type on form" value={onForm} highlight={typeMismatch} />
-                <KeyValue
-                    label="Account type on file"
-                    value={
-                        props.account
-                            ? `${onFile || "—"}${props.account.msse_accountnumber ? ` (${props.account.msse_accountnumber})` : ""}`
-                            : "No client account linked"
-                    }
-                    highlight={typeMismatch}
-                />
-                <KeyValue label="Amount" value={money(r.msse_transferamount)} />
-                <KeyValue
-                    label="Method / currency"
-                    value={`${choiceLabel(r, "msse_transfermethod", METHOD_LABELS) || "—"} / ${
-                        choiceLabel(r, "msse_currency", CURRENCY_LABELS) || "—"
-                    }`}
-                />
-                <KeyValue
-                    label="Signature"
-                    value={sig ? `Present · ${fmtDateOnly(r.msse_signaturedate)}` : "Not present"}
-                    highlight={!sig}
-                />
-                <KeyValue
-                    label="Transfer form"
-                    value={
-                        r.msse_formdocument_name ? (
-                            <button
-                                type="button"
-                                className={styles.link}
-                                onClick={() => openFile(r.msse_transferrequestid, "msse_formdocument")}
-                            >
-                                <DocumentRegular /> {r.msse_formdocument_name}
-                            </button>
-                        ) : (
-                            "No file"
-                        )
-                    }
-                />
+            <InstitutionBanner row={r} />
+            <div className={styles.nextAction}>
+                <ClockRegular aria-hidden="true" />
+                <span>
+                    {closed ? null : "Next: "}
+                    <strong>{next.text}</strong>
+                </span>
+                {next.owner ? <span className={styles.k}>{next.owner}</span> : null}
+                {closed ? null : (
+                    <>
+                        <DueLabel row={r} />
+                        <Badge appearance="tint" size="small" color={priorityOf(r) === 0 ? "danger" : "informative"}>
+                            {PRIORITY_LABELS[priorityOf(r)]} priority
+                        </Badge>
+                    </>
+                )}
             </div>
-            {typeMismatch ? (
-                <MessageBar intent="warning">
-                    <MessageBarBody>The account type on the form doesn't match the account on file.</MessageBarBody>
+        </section>
+    );
+}
+
+type ScanState = { status: "none" | "loading" | "ready" | "error"; pages?: string[]; pdf?: string };
+
+// A scanned PDF is one JPEG per page. Showing those images directly works everywhere, including hosts without a PDF viewer.
+// Returns nothing unless every page is a page-sized JPEG, so a digital PDF with a photo or logo in it isn't mistaken for a scan.
+function scannedPages(bytes: ArrayBuffer): Blob[] {
+    const text = new TextDecoder("latin1").decode(bytes);
+    const pageCount = (text.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+    const pages: Blob[] = [];
+    let at = text.indexOf("/DCTDecode");
+    while (at !== -1) {
+        const dictionary = text.slice(text.lastIndexOf(" obj", at), text.indexOf("stream", at));
+        const start = text.indexOf("stream", at) + "stream".length;
+        const first = start + (text.startsWith("\r\n", start) ? 2 : 1);
+        const end = text.indexOf("endstream", first);
+        const width = Number(/\/Width\s+(\d+)/.exec(dictionary)?.[1]);
+        const height = Number(/\/Height\s+(\d+)/.exec(dictionary)?.[1]);
+        const ratio = Math.max(width, height) / Math.min(width, height);
+        const jpeg = new Uint8Array(bytes, first, Math.max(end - first, 0));
+        if (Math.max(width, height) >= 1000 && ratio >= 1.2 && ratio <= 1.7 && jpeg[0] === 0xff && jpeg[1] === 0xd8) {
+            pages.push(new Blob([jpeg], { type: "image/jpeg" }));
+        }
+        at = text.indexOf("/DCTDecode", Math.max(end, at + 1));
+    }
+    return pages.length > 0 && pages.length === pageCount ? pages : [];
+}
+
+// Version 1.0 stored some emailed PDFs as base64 text. Decode those so they still open after an upgrade.
+function pdfBytes(bytes: ArrayBuffer): ArrayBuffer {
+    const head = (b: ArrayBuffer) => new TextDecoder("latin1").decode(b.slice(0, 5));
+    let content = bytes;
+    if (head(content) === "JVBER") {
+        const binary = atob(new TextDecoder("latin1").decode(content).trim());
+        const decoded = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) decoded[i] = binary.charCodeAt(i);
+        content = decoded.buffer;
+    }
+    if (head(content) !== "%PDF-") throw new Error("The stored file isn't a PDF");
+    return content;
+}
+
+// The scan is downloaded and shown from memory: the file endpoint serves it as a generic binary, which browsers won't render inline.
+function ScanViewer(props: { row: Row }) {
+    const styles = useStyles();
+    const requestId: string = props.row.msse_transferrequestid;
+    const fileName: string = props.row.msse_formdocument_name || "";
+    const [scan, setScan] = useState<ScanState>({ status: fileName ? "loading" : "none" });
+
+    useEffect(() => {
+        const source = fileName ? fileUrl(requestId, "msse_formdocument") : undefined;
+        if (!source) {
+            setScan({ status: fileName ? "error" : "none" });
+            return;
+        }
+        let cancelled = false;
+        const urls: string[] = [];
+        const show = (blob: Blob) => {
+            urls.push(URL.createObjectURL(blob));
+            return urls[urls.length - 1];
+        };
+        const extension = (fileName.split(".").pop() || "").toLowerCase();
+        const imageType = ({ png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" } as Record<string, string>)[extension];
+        setScan({ status: "loading" });
+        fetch(source, { credentials: "same-origin" })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.arrayBuffer();
+            })
+            .then((bytes) => {
+                if (cancelled) return;
+                const content = imageType ? bytes : pdfBytes(bytes);
+                const images = imageType ? [new Blob([content], { type: imageType })] : scannedPages(content);
+                setScan(
+                    images.length
+                        ? { status: "ready", pages: images.map(show) }
+                        : { status: "ready", pdf: show(new Blob([content], { type: "application/pdf" })) },
+                );
+            })
+            .catch((e) => {
+                console.error("Transfer Workbench: scan not loaded", e);
+                if (!cancelled) setScan({ status: "error" });
+            });
+        return () => {
+            cancelled = true;
+            urls.forEach((u) => URL.revokeObjectURL(u));
+        };
+    }, [requestId, fileName]);
+
+    if (scan.pages) {
+        return (
+            <div className={mergeClasses(styles.evidenceDoc, styles.evidencePages)} tabIndex={0} role="group" aria-label={`Scanned form ${fileName}`}>
+                {scan.pages.map((url, i) => (
+                    <img key={url} className={styles.evidenceImage} src={url} alt={`Page ${i + 1} of the scanned form`} />
+                ))}
+            </div>
+        );
+    }
+    if (scan.pdf) {
+        return (
+            <div className={styles.evidenceDoc}>
+                <iframe className={styles.evidenceFrame} src={`${scan.pdf}#toolbar=0&navpanes=0&view=FitH`} title={`Transfer form ${fileName}`} />
+            </div>
+        );
+    }
+    if (scan.status === "loading") {
+        return (
+            <div className={styles.evidenceDoc}>
+                <Spinner label="Loading the scanned form" />
+            </div>
+        );
+    }
+    return (
+        <div className={mergeClasses(styles.evidenceDoc, styles.evidenceDocEmpty)}>
+            {scan.status === "error" ? (
+                <EmptyState icon={<WarningRegular />} title="The scan couldn't be shown here" text="Open the file instead." />
+            ) : (
+                <EmptyState
+                    icon={<DocumentRegular />}
+                    title="No scan stored"
+                    text="Forms that arrive by email are kept. Forms attached in chat are read by the agent but not saved."
+                />
+            )}
+        </div>
+    );
+}
+
+function Confidence(props: { value?: number; minimum: number }) {
+    const styles = useStyles();
+    if (props.value === undefined) return <span className={styles.k}>—</span>;
+    const low = props.value < props.minimum;
+    const pct = Math.round(props.value * 100);
+    return (
+        <span className={mergeClasses(styles.confidence, low ? styles.overdue : undefined)}>
+            <span className={styles.confidenceTrack} aria-hidden="true">
+                <span
+                    className={styles.confidenceFill}
+                    style={{
+                        width: `${pct}%`,
+                        backgroundColor: low ? tokens.colorPaletteRedForeground1 : tokens.colorPaletteGreenForeground1,
+                    }}
+                />
+            </span>
+            {pct}%{low ? " low" : ""}
+        </span>
+    );
+}
+
+const CHECK_BADGES: Record<Check, { label: string; color: "success" | "danger" | "warning" | "informative" }> = {
+    match: { label: "Matches", color: "success" },
+    mismatch: { label: "Doesn't match", color: "danger" },
+    missing: { label: "Missing", color: "warning" },
+    read: { label: "Read", color: "informative" },
+};
+
+function EvidenceCard(props: { row: Row; account?: Row; minConfidence: number }) {
+    const styles = useStyles();
+    const r = props.row;
+    const evidence = buildEvidence(r, props.account);
+    const perField = evidence.some((e) => e.confidence !== undefined);
+    const lowest = num(r.msse_lowestconfidence);
+    const passedRules = num(r.msse_goodorderstatus) === 677310001;
+    // The good-order rules decide the route. When they passed but a value still differs, say so instead of hiding it.
+    const unexplained = passedRules ? evidence.filter((e) => e.check === "mismatch").map((e) => e.label.toLowerCase()) : [];
+    return (
+        <section className={styles.card} aria-labelledby="tw-evidence">
+            <div className={styles.cardHeader}>
+                <h3 id="tw-evidence" className={styles.cardTitle}>
+                    <DocumentSearchRegular /> Evidence: what the AI read, and what's on file
+                </h3>
+                {r.msse_formdocument_name ? (
+                    <button type="button" className={styles.link} onClick={() => openFile(r.msse_transferrequestid, "msse_formdocument")}>
+                        <OpenRegular /> Open the scanned form
+                    </button>
+                ) : null}
+            </div>
+            {unexplained.length ? (
+                <MessageBar intent="warning" layout="multiline">
+                    <MessageBarBody>
+                        This request passed the good-order rules, but a value differs from the file: {unexplained.join(", ")}. Check it before
+                        the transfer completes.
+                    </MessageBarBody>
                 </MessageBar>
             ) : null}
+            <div className={styles.evidence}>
+                <ScanViewer key={r.msse_transferrequestid} row={r} />
+                <div className={styles.evidenceData}>
+                    <table className={styles.evidenceTable}>
+                        <thead>
+                            <tr>
+                                <th scope="col">Field</th>
+                                <th scope="col">On the form</th>
+                                <th scope="col">Confidence</th>
+                                <th scope="col">On file</th>
+                                <th scope="col">Check</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {evidence.map((e) => {
+                                const low = e.confidence !== undefined && e.confidence < props.minConfidence;
+                                const flagged = e.check === "mismatch" || e.check === "missing" || low;
+                                const badge = CHECK_BADGES[e.check];
+                                return (
+                                    <tr key={e.label} className={flagged ? styles.evidenceFlagged : undefined}>
+                                        <th scope="row">{e.label}</th>
+                                        <td className={styles.evidenceValue}>
+                                            {e.onForm || "Blank"}
+                                            {e.note ? <div className={styles.overdue}>{e.note}</div> : null}
+                                        </td>
+                                        <td>
+                                            <Confidence value={e.confidence} minimum={props.minConfidence} />
+                                        </td>
+                                        <td>{e.onFile || <span className={styles.k}>Not compared</span>}</td>
+                                        <td>
+                                            <Badge appearance="tint" color={badge.color} size="small" style={{ whiteSpace: "nowrap" }}>
+                                                {badge.label}
+                                            </Badge>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                    <Text size={200} className={styles.k} block style={{ marginTop: "8px" }}>
+                        {perField
+                            ? `Fields below ${Math.round(props.minConfidence * 100)}% confidence make a request not in good order.`
+                            : `Confidence per field wasn't recorded for this request.${
+                                  lowest !== undefined ? ` Lowest across all fields: ${Math.round(lowest * 100)}%.` : ""
+                              }`}
+                    </Text>
+                </div>
+            </div>
         </section>
     );
 }
@@ -1351,6 +2012,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         },
     );
     const [filter, setFilter] = useState<FilterKey>("all");
+    const [sort, setSort] = useState<SortKey>("priority");
     const [search, setSearch] = useState("");
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
@@ -1383,40 +2045,46 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const requests = data?.requests ?? [];
 
     const kpis = useMemo(() => {
-        const now = Date.now();
-        const thirtyDays = 30 * 24 * 60 * 60 * 1000;
         let open = 0;
-        let retention = 0;
-        let outreach = 0;
-        let completed30 = 0;
+        let atRisk = 0;
+        let pastTarget = 0;
+        let toApprove = 0;
         let retained = 0;
         requests.forEach((r) => {
             const status = num(r.msse_status);
-            if (!isClosed(r)) open++;
-            if (status === STATUS.underRetention) retention++;
-            if (num(r.msse_outreachstatus) === OUTREACH_STATUS.pendingApproval) outreach++;
-            const done = toDate(r.msse_completedon);
-            if (status === STATUS.completed && (!done || now - done.getTime() <= thirtyDays)) completed30++;
+            if (!isClosed(r)) {
+                open++;
+                if ((businessDaysLeft(r.msse_targetdate) ?? 0) < 0) pastTarget++;
+            }
+            if (status === STATUS.underRetention && !hasOutcome(r)) atRisk += num(r.msse_transferamount) ?? 0;
+            if (num(r.msse_outreachstatus) === OUTREACH_STATUS.pendingApproval) toApprove++;
             retained += num(r.msse_amountretained) ?? 0;
         });
-        return { open, retention, outreach, completed30, retained };
+        return { open, atRisk, pastTarget, toApprove, retained };
     }, [requests]);
 
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
-        return requests.filter((r) => {
+        const visible = requests.filter((r) => {
             if (!matchesFilter(r, filter)) return false;
             if (!q) return true;
             return [r.msse_requestnumber, r.msse_clientnameonform, r.msse_name, r.msse_receivinginstitution, r.msse_accountnumberonform]
                 .filter(Boolean)
                 .some((s: string) => String(s).toLowerCase().includes(q));
         });
-    }, [requests, filter, search]);
+        return visible.sort(compareBy(sort));
+    }, [requests, filter, search, sort]);
 
     const selected = useMemo(() => {
         const inList = filtered.find((r) => r.msse_transferrequestid === selectedId);
         return inList ?? filtered[0] ?? null;
     }, [filtered, selectedId]);
+
+    // Keep the request on screen when saving changes its place in the queue.
+    const autoSelectedId = selectedId ? null : (selected?.msse_transferrequestid ?? null);
+    useEffect(() => {
+        if (autoSelectedId) setSelectedId(autoSelectedId);
+    }, [autoSelectedId]);
 
     const selectedLogs = useMemo(() => {
         if (!selected || !data) return [];
@@ -1448,9 +2116,9 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         <div className={styles.root}>
             <header className={styles.header}>
                 <div>
-                    <h1 className={styles.title}>Transfer Workbench</h1>
+                    <h1 className={styles.title}>Investment account transfers</h1>
                     <Text className={styles.subtitle}>
-                        Woodgrove Bank transfer-out requests – good order, retention and outreach in one place
+                        Requests to move client investments from Woodgrove Bank to another financial institution
                     </Text>
                 </div>
                 <Button
@@ -1465,13 +2133,13 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
 
             <div className={styles.kpis} role="list" aria-label="Key figures">
                 {[
-                    { label: "Open", value: String(kpis.open) },
-                    { label: "Retention reviews", value: String(kpis.retention) },
-                    { label: "Outreach pending approval", value: String(kpis.outreach) },
-                    { label: "Completed (30 days)", value: String(kpis.completed30) },
-                    { label: "$ retained", value: money(kpis.retained, true), accent: true },
+                    { label: "Assets at risk", value: money(kpis.atRisk, true), hint: "Under retention review: the client hasn't decided yet", accent: true },
+                    { label: "Assets retained", value: money(kpis.retained, true), hint: "Kept at Woodgrove Bank after a retention review" },
+                    { label: "Open requests", value: String(kpis.open), hint: "Not completed or closed" },
+                    { label: "Past target date", value: String(kpis.pastTarget), hint: "Open requests past their target date" },
+                    { label: "Emails to approve", value: String(kpis.toApprove), hint: "Fix-up emails waiting for an ops analyst" },
                 ].map((k) => (
-                    <div key={k.label} className={styles.kpi} role="listitem">
+                    <div key={k.label} className={styles.kpi} role="listitem" title={k.hint}>
                         <span className={styles.kpiLabel}>{k.label}</span>
                         <span className={mergeClasses(styles.kpiValue, k.accent ? styles.kpiAccent : undefined)}>
                             {loading && !data ? "…" : k.value}
@@ -1511,9 +2179,22 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 </button>
                             ))}
                         </div>
-                        <span className={styles.count} aria-live="polite">
-                            {filtered.length} of {requests.length} requests
-                        </span>
+                        <div className={styles.sortRow}>
+                            <span className={styles.count} aria-live="polite">
+                                {filtered.length} of {requests.length} requests
+                            </span>
+                            <Select
+                                size="small"
+                                value={sort}
+                                onChange={(_, d) => setSort(d.value as SortKey)}
+                                aria-label="Sort requests"
+                                title={`High priority: past target, due within ${DUE_SOON_DAYS} business days, or ${money(HIGH_VALUE, true)} or more under retention review`}
+                            >
+                                <option value="priority">Priority first</option>
+                                <option value="newest">Newest first</option>
+                                <option value="amount">Largest amount first</option>
+                            </Select>
+                        </div>
                     </div>
                     <div className={styles.list}>
                         {loading && !data ? (
@@ -1531,7 +2212,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 <QueueItem
                                     key={r.msse_transferrequestid}
                                     row={r}
-                                    stage={stageFor(r, data?.stages)}
+                                    account={data?.accounts[normId(r._msse_clientaccountref_value)]}
                                     selected={selected?.msse_transferrequestid === r.msse_transferrequestid}
                                     onSelect={setSelectedId}
                                 />
@@ -1551,9 +2232,10 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                         </div>
                     ) : (
                         <>
-                            <ProcessStepper row={selected} stage={stageFor(selected, data?.stages)} />
                             <SummaryCard row={selected} account={account} />
+                            <ProcessStepper row={selected} stage={stageFor(selected, data?.stages)} />
                             <GoodOrderCard row={selected} />
+                            <EvidenceCard row={selected} account={account} minConfidence={data?.minConfidence ?? DEFAULT_MIN_CONFIDENCE} />
                             {isTrue(selected.msse_retentionrequired) ? (
                                 <RetentionCard key={`ret-${selected.msse_transferrequestid}`} row={selected} onSave={saveRequest} />
                             ) : null}

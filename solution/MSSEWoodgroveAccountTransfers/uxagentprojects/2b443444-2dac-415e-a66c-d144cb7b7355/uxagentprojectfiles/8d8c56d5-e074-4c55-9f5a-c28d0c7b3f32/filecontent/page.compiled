@@ -1,0 +1,1337 @@
+// --- BEGIN GENERATED RUNTIME TYPES ---
+
+var msse_demoscenario_statecode;
+(function (msse_demoscenario_statecode) {
+    msse_demoscenario_statecode[msse_demoscenario_statecode["Active"] = 0] = "Active";
+    msse_demoscenario_statecode[msse_demoscenario_statecode["Inactive"] = 1] = "Inactive";
+})(msse_demoscenario_statecode || (msse_demoscenario_statecode = {}));
+var msse_demoscenario_statuscode;
+(function (msse_demoscenario_statuscode) {
+    msse_demoscenario_statuscode[msse_demoscenario_statuscode["Active"] = 1] = "Active";
+    msse_demoscenario_statuscode[msse_demoscenario_statuscode["Inactive"] = 2] = "Inactive";
+})(msse_demoscenario_statuscode || (msse_demoscenario_statuscode = {}));
+var msse_demoscenario_msse_expectedroute;
+(function (msse_demoscenario_msse_expectedroute) {
+    msse_demoscenario_msse_expectedroute[msse_demoscenario_msse_expectedroute["Straight-through"] = 677310000] = "Straight-through";
+    msse_demoscenario_msse_expectedroute[msse_demoscenario_msse_expectedroute["Retention"] = 677310001] = "Retention";
+    msse_demoscenario_msse_expectedroute[msse_demoscenario_msse_expectedroute["Exception outreach"] = 677310002] = "Exception outreach";
+})(msse_demoscenario_msse_expectedroute || (msse_demoscenario_msse_expectedroute = {}));
+var msse_clientaccount_statecode;
+(function (msse_clientaccount_statecode) {
+    msse_clientaccount_statecode[msse_clientaccount_statecode["Active"] = 0] = "Active";
+    msse_clientaccount_statecode[msse_clientaccount_statecode["Inactive"] = 1] = "Inactive";
+})(msse_clientaccount_statecode || (msse_clientaccount_statecode = {}));
+var msse_clientaccount_statuscode;
+(function (msse_clientaccount_statuscode) {
+    msse_clientaccount_statuscode[msse_clientaccount_statuscode["Active"] = 1] = "Active";
+    msse_clientaccount_statuscode[msse_clientaccount_statuscode["Inactive"] = 2] = "Inactive";
+})(msse_clientaccount_statuscode || (msse_clientaccount_statuscode = {}));
+var msse_clientaccount_msse_accounttype;
+(function (msse_clientaccount_msse_accounttype) {
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["TFSA"] = 677310000] = "TFSA";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["RRSP"] = 677310001] = "RRSP";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["Spousal RRSP"] = 677310002] = "Spousal RRSP";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["RRIF"] = 677310003] = "RRIF";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["LIRA"] = 677310004] = "LIRA";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["LIF"] = 677310005] = "LIF";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["RESP"] = 677310006] = "RESP";
+    msse_clientaccount_msse_accounttype[msse_clientaccount_msse_accounttype["Non-registered"] = 677310007] = "Non-registered";
+})(msse_clientaccount_msse_accounttype || (msse_clientaccount_msse_accounttype = {}));
+var msse_clientaccount_msse_openorders;
+(function (msse_clientaccount_msse_openorders) {
+    msse_clientaccount_msse_openorders[msse_clientaccount_msse_openorders["No"] = 0] = "No";
+    msse_clientaccount_msse_openorders[msse_clientaccount_msse_openorders["Yes"] = 1] = "Yes";
+})(msse_clientaccount_msse_openorders || (msse_clientaccount_msse_openorders = {}));
+var msse_clientaccount_msse_rrifminimumpaid;
+(function (msse_clientaccount_msse_rrifminimumpaid) {
+    msse_clientaccount_msse_rrifminimumpaid[msse_clientaccount_msse_rrifminimumpaid["No"] = 0] = "No";
+    msse_clientaccount_msse_rrifminimumpaid[msse_clientaccount_msse_rrifminimumpaid["Yes"] = 1] = "Yes";
+})(msse_clientaccount_msse_rrifminimumpaid || (msse_clientaccount_msse_rrifminimumpaid = {}));
+var msse_transferrequest_statecode;
+(function (msse_transferrequest_statecode) {
+    msse_transferrequest_statecode[msse_transferrequest_statecode["Active"] = 0] = "Active";
+    msse_transferrequest_statecode[msse_transferrequest_statecode["Inactive"] = 1] = "Inactive";
+})(msse_transferrequest_statecode || (msse_transferrequest_statecode = {}));
+var msse_transferrequest_statuscode;
+(function (msse_transferrequest_statuscode) {
+    msse_transferrequest_statuscode[msse_transferrequest_statuscode["Active"] = 1] = "Active";
+    msse_transferrequest_statuscode[msse_transferrequest_statuscode["Inactive"] = 2] = "Inactive";
+})(msse_transferrequest_statuscode || (msse_transferrequest_statuscode = {}));
+var msse_transferrequest_msse_accounttypeonform;
+(function (msse_transferrequest_msse_accounttypeonform) {
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["TFSA"] = 677310000] = "TFSA";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["RRSP"] = 677310001] = "RRSP";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["Spousal RRSP"] = 677310002] = "Spousal RRSP";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["RRIF"] = 677310003] = "RRIF";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["LIRA"] = 677310004] = "LIRA";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["LIF"] = 677310005] = "LIF";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["RESP"] = 677310006] = "RESP";
+    msse_transferrequest_msse_accounttypeonform[msse_transferrequest_msse_accounttypeonform["Non-registered"] = 677310007] = "Non-registered";
+})(msse_transferrequest_msse_accounttypeonform || (msse_transferrequest_msse_accounttypeonform = {}));
+var msse_transferrequest_msse_channel;
+(function (msse_transferrequest_msse_channel) {
+    msse_transferrequest_msse_channel[msse_transferrequest_msse_channel["Email"] = 677310000] = "Email";
+    msse_transferrequest_msse_channel[msse_transferrequest_msse_channel["Chat"] = 677310001] = "Chat";
+})(msse_transferrequest_msse_channel || (msse_transferrequest_msse_channel = {}));
+var msse_transferrequest_msse_currency;
+(function (msse_transferrequest_msse_currency) {
+    msse_transferrequest_msse_currency[msse_transferrequest_msse_currency["CAD"] = 677310000] = "CAD";
+    msse_transferrequest_msse_currency[msse_transferrequest_msse_currency["USD"] = 677310001] = "USD";
+    msse_transferrequest_msse_currency[msse_transferrequest_msse_currency["All"] = 677310002] = "All";
+    msse_transferrequest_msse_currency[msse_transferrequest_msse_currency["Not specified"] = 677310003] = "Not specified";
+})(msse_transferrequest_msse_currency || (msse_transferrequest_msse_currency = {}));
+var msse_transferrequest_msse_formtype;
+(function (msse_transferrequest_msse_formtype) {
+    msse_transferrequest_msse_formtype[msse_transferrequest_msse_formtype["CA56 Non-registered"] = 677310000] = "CA56 Non-registered";
+    msse_transferrequest_msse_formtype[msse_transferrequest_msse_formtype["CA63 Registered"] = 677310001] = "CA63 Registered";
+    msse_transferrequest_msse_formtype[msse_transferrequest_msse_formtype["Unknown"] = 677310002] = "Unknown";
+})(msse_transferrequest_msse_formtype || (msse_transferrequest_msse_formtype = {}));
+var msse_transferrequest_msse_goodorderstatus;
+(function (msse_transferrequest_msse_goodorderstatus) {
+    msse_transferrequest_msse_goodorderstatus[msse_transferrequest_msse_goodorderstatus["Pending"] = 677310000] = "Pending";
+    msse_transferrequest_msse_goodorderstatus[msse_transferrequest_msse_goodorderstatus["In good order"] = 677310001] = "In good order";
+    msse_transferrequest_msse_goodorderstatus[msse_transferrequest_msse_goodorderstatus["Not in good order"] = 677310002] = "Not in good order";
+})(msse_transferrequest_msse_goodorderstatus || (msse_transferrequest_msse_goodorderstatus = {}));
+var msse_transferrequest_msse_nigoreasons;
+(function (msse_transferrequest_msse_nigoreasons) {
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Account not found"] = 677310000] = "Account not found";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Name mismatch"] = 677310001] = "Name mismatch";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Missing signature"] = 677310002] = "Missing signature";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Missing signature date"] = 677310003] = "Missing signature date";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Wrong form for account type"] = 677310004] = "Wrong form for account type";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Open orders"] = 677310005] = "Open orders";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["RRIF minimum not paid"] = 677310006] = "RRIF minimum not paid";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Transfer method or currency not specified"] = 677310007] = "Transfer method or currency not specified";
+    msse_transferrequest_msse_nigoreasons[msse_transferrequest_msse_nigoreasons["Low-confidence extraction"] = 677310008] = "Low-confidence extraction";
+})(msse_transferrequest_msse_nigoreasons || (msse_transferrequest_msse_nigoreasons = {}));
+var msse_transferrequest_msse_outreachrecipient;
+(function (msse_transferrequest_msse_outreachrecipient) {
+    msse_transferrequest_msse_outreachrecipient[msse_transferrequest_msse_outreachrecipient["Client"] = 677310000] = "Client";
+    msse_transferrequest_msse_outreachrecipient[msse_transferrequest_msse_outreachrecipient["Receiving firm"] = 677310001] = "Receiving firm";
+})(msse_transferrequest_msse_outreachrecipient || (msse_transferrequest_msse_outreachrecipient = {}));
+var msse_transferrequest_msse_outreachstatus;
+(function (msse_transferrequest_msse_outreachstatus) {
+    msse_transferrequest_msse_outreachstatus[msse_transferrequest_msse_outreachstatus["Pending approval"] = 677310000] = "Pending approval";
+    msse_transferrequest_msse_outreachstatus[msse_transferrequest_msse_outreachstatus["Approved"] = 677310001] = "Approved";
+    msse_transferrequest_msse_outreachstatus[msse_transferrequest_msse_outreachstatus["Sent"] = 677310002] = "Sent";
+    msse_transferrequest_msse_outreachstatus[msse_transferrequest_msse_outreachstatus["Cancelled"] = 677310003] = "Cancelled";
+})(msse_transferrequest_msse_outreachstatus || (msse_transferrequest_msse_outreachstatus = {}));
+var msse_transferrequest_msse_retentionoutcome;
+(function (msse_transferrequest_msse_retentionoutcome) {
+    msse_transferrequest_msse_retentionoutcome[msse_transferrequest_msse_retentionoutcome["Kept"] = 677310000] = "Kept";
+    msse_transferrequest_msse_retentionoutcome[msse_transferrequest_msse_retentionoutcome["Partly kept"] = 677310001] = "Partly kept";
+    msse_transferrequest_msse_retentionoutcome[msse_transferrequest_msse_retentionoutcome["Lost"] = 677310002] = "Lost";
+})(msse_transferrequest_msse_retentionoutcome || (msse_transferrequest_msse_retentionoutcome = {}));
+var msse_transferrequest_msse_retentionreason;
+(function (msse_transferrequest_msse_retentionreason) {
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Fees"] = 677310000] = "Fees";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Performance"] = 677310001] = "Performance";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Advisor relationship"] = 677310002] = "Advisor relationship";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Consolidating elsewhere"] = 677310003] = "Consolidating elsewhere";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Rate or offer"] = 677310004] = "Rate or offer";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Service issue"] = 677310005] = "Service issue";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Life event"] = 677310006] = "Life event";
+    msse_transferrequest_msse_retentionreason[msse_transferrequest_msse_retentionreason["Other"] = 677310007] = "Other";
+})(msse_transferrequest_msse_retentionreason || (msse_transferrequest_msse_retentionreason = {}));
+var msse_transferrequest_msse_retentionrequired;
+(function (msse_transferrequest_msse_retentionrequired) {
+    msse_transferrequest_msse_retentionrequired[msse_transferrequest_msse_retentionrequired["No"] = 0] = "No";
+    msse_transferrequest_msse_retentionrequired[msse_transferrequest_msse_retentionrequired["Yes"] = 1] = "Yes";
+})(msse_transferrequest_msse_retentionrequired || (msse_transferrequest_msse_retentionrequired = {}));
+var msse_transferrequest_msse_route;
+(function (msse_transferrequest_msse_route) {
+    msse_transferrequest_msse_route[msse_transferrequest_msse_route["Straight-through"] = 677310000] = "Straight-through";
+    msse_transferrequest_msse_route[msse_transferrequest_msse_route["Retention"] = 677310001] = "Retention";
+    msse_transferrequest_msse_route[msse_transferrequest_msse_route["Exception outreach"] = 677310002] = "Exception outreach";
+})(msse_transferrequest_msse_route || (msse_transferrequest_msse_route = {}));
+var msse_transferrequest_msse_signaturepresent;
+(function (msse_transferrequest_msse_signaturepresent) {
+    msse_transferrequest_msse_signaturepresent[msse_transferrequest_msse_signaturepresent["No"] = 0] = "No";
+    msse_transferrequest_msse_signaturepresent[msse_transferrequest_msse_signaturepresent["Yes"] = 1] = "Yes";
+})(msse_transferrequest_msse_signaturepresent || (msse_transferrequest_msse_signaturepresent = {}));
+var msse_transferrequest_msse_status;
+(function (msse_transferrequest_msse_status) {
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Received"] = 677310000] = "Received";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Under retention review"] = 677310001] = "Under retention review";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Awaiting outreach approval"] = 677310002] = "Awaiting outreach approval";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Outreach sent"] = 677310003] = "Outreach sent";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Approved for processing"] = 677310004] = "Approved for processing";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Completed"] = 677310005] = "Completed";
+    msse_transferrequest_msse_status[msse_transferrequest_msse_status["Closed - assets retained"] = 677310006] = "Closed - assets retained";
+})(msse_transferrequest_msse_status || (msse_transferrequest_msse_status = {}));
+var msse_transferrequest_msse_transfermethod;
+(function (msse_transferrequest_msse_transfermethod) {
+    msse_transferrequest_msse_transfermethod[msse_transferrequest_msse_transfermethod["All in cash"] = 677310000] = "All in cash";
+    msse_transferrequest_msse_transfermethod[msse_transferrequest_msse_transfermethod["All in kind"] = 677310001] = "All in kind";
+    msse_transferrequest_msse_transfermethod[msse_transferrequest_msse_transfermethod["Mixed"] = 677310002] = "Mixed";
+    msse_transferrequest_msse_transfermethod[msse_transferrequest_msse_transfermethod["Partial"] = 677310003] = "Partial";
+    msse_transferrequest_msse_transfermethod[msse_transferrequest_msse_transfermethod["Not specified"] = 677310004] = "Not specified";
+})(msse_transferrequest_msse_transfermethod || (msse_transferrequest_msse_transfermethod = {}));
+var environmentvariabledefinition_statecode;
+(function (environmentvariabledefinition_statecode) {
+    environmentvariabledefinition_statecode[environmentvariabledefinition_statecode["Active"] = 0] = "Active";
+    environmentvariabledefinition_statecode[environmentvariabledefinition_statecode["Inactive"] = 1] = "Inactive";
+})(environmentvariabledefinition_statecode || (environmentvariabledefinition_statecode = {}));
+var environmentvariabledefinition_statuscode;
+(function (environmentvariabledefinition_statuscode) {
+    environmentvariabledefinition_statuscode[environmentvariabledefinition_statuscode["Active"] = 1] = "Active";
+    environmentvariabledefinition_statuscode[environmentvariabledefinition_statuscode["Inactive"] = 2] = "Inactive";
+})(environmentvariabledefinition_statuscode || (environmentvariabledefinition_statuscode = {}));
+var environmentvariabledefinition_componentstate;
+(function (environmentvariabledefinition_componentstate) {
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Published"] = 0] = "Published";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Unpublished"] = 1] = "Unpublished";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Deleted"] = 2] = "Deleted";
+    environmentvariabledefinition_componentstate[environmentvariabledefinition_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(environmentvariabledefinition_componentstate || (environmentvariabledefinition_componentstate = {}));
+var environmentvariabledefinition_ismanaged;
+(function (environmentvariabledefinition_ismanaged) {
+    environmentvariabledefinition_ismanaged[environmentvariabledefinition_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    environmentvariabledefinition_ismanaged[environmentvariabledefinition_ismanaged["Managed"] = 1] = "Managed";
+})(environmentvariabledefinition_ismanaged || (environmentvariabledefinition_ismanaged = {}));
+var environmentvariabledefinition_isrequired;
+(function (environmentvariabledefinition_isrequired) {
+    environmentvariabledefinition_isrequired[environmentvariabledefinition_isrequired["No"] = 0] = "No";
+    environmentvariabledefinition_isrequired[environmentvariabledefinition_isrequired["Yes"] = 1] = "Yes";
+})(environmentvariabledefinition_isrequired || (environmentvariabledefinition_isrequired = {}));
+var environmentvariabledefinition_secretstore;
+(function (environmentvariabledefinition_secretstore) {
+    environmentvariabledefinition_secretstore[environmentvariabledefinition_secretstore["Azure Key Vault"] = 0] = "Azure Key Vault";
+    environmentvariabledefinition_secretstore[environmentvariabledefinition_secretstore["Microsoft Dataverse"] = 1] = "Microsoft Dataverse";
+})(environmentvariabledefinition_secretstore || (environmentvariabledefinition_secretstore = {}));
+var environmentvariabledefinition_type;
+(function (environmentvariabledefinition_type) {
+    environmentvariabledefinition_type[environmentvariabledefinition_type["String"] = 100000000] = "String";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Number"] = 100000001] = "Number";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Boolean"] = 100000002] = "Boolean";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["JSON"] = 100000003] = "JSON";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Data Source"] = 100000004] = "Data Source";
+    environmentvariabledefinition_type[environmentvariabledefinition_type["Secret"] = 100000005] = "Secret";
+})(environmentvariabledefinition_type || (environmentvariabledefinition_type = {}));
+var environmentvariablevalue_statecode;
+(function (environmentvariablevalue_statecode) {
+    environmentvariablevalue_statecode[environmentvariablevalue_statecode["Active"] = 0] = "Active";
+    environmentvariablevalue_statecode[environmentvariablevalue_statecode["Inactive"] = 1] = "Inactive";
+})(environmentvariablevalue_statecode || (environmentvariablevalue_statecode = {}));
+var environmentvariablevalue_statuscode;
+(function (environmentvariablevalue_statuscode) {
+    environmentvariablevalue_statuscode[environmentvariablevalue_statuscode["Active"] = 1] = "Active";
+    environmentvariablevalue_statuscode[environmentvariablevalue_statuscode["Inactive"] = 2] = "Inactive";
+})(environmentvariablevalue_statuscode || (environmentvariablevalue_statuscode = {}));
+var environmentvariablevalue_componentstate;
+(function (environmentvariablevalue_componentstate) {
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Published"] = 0] = "Published";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Unpublished"] = 1] = "Unpublished";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Deleted"] = 2] = "Deleted";
+    environmentvariablevalue_componentstate[environmentvariablevalue_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(environmentvariablevalue_componentstate || (environmentvariablevalue_componentstate = {}));
+var environmentvariablevalue_ismanaged;
+(function (environmentvariablevalue_ismanaged) {
+    environmentvariablevalue_ismanaged[environmentvariablevalue_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    environmentvariablevalue_ismanaged[environmentvariablevalue_ismanaged["Managed"] = 1] = "Managed";
+})(environmentvariablevalue_ismanaged || (environmentvariablevalue_ismanaged = {}));
+var workflow_statecode;
+(function (workflow_statecode) {
+    workflow_statecode[workflow_statecode["Draft"] = 0] = "Draft";
+    workflow_statecode[workflow_statecode["Activated"] = 1] = "Activated";
+    workflow_statecode[workflow_statecode["Suspended"] = 2] = "Suspended";
+})(workflow_statecode || (workflow_statecode = {}));
+var workflow_statuscode;
+(function (workflow_statuscode) {
+    workflow_statuscode[workflow_statuscode["Draft"] = 1] = "Draft";
+    workflow_statuscode[workflow_statuscode["Activated"] = 2] = "Activated";
+    workflow_statuscode[workflow_statuscode["CompanyDLPViolation"] = 3] = "CompanyDLPViolation";
+})(workflow_statuscode || (workflow_statuscode = {}));
+var workflow_asyncautodelete;
+(function (workflow_asyncautodelete) {
+    workflow_asyncautodelete[workflow_asyncautodelete["No"] = 0] = "No";
+    workflow_asyncautodelete[workflow_asyncautodelete["Yes"] = 1] = "Yes";
+})(workflow_asyncautodelete || (workflow_asyncautodelete = {}));
+var workflow_businessprocesstype;
+(function (workflow_businessprocesstype) {
+    workflow_businessprocesstype[workflow_businessprocesstype["Business Flow"] = 0] = "Business Flow";
+    workflow_businessprocesstype[workflow_businessprocesstype["Task Flow"] = 1] = "Task Flow";
+})(workflow_businessprocesstype || (workflow_businessprocesstype = {}));
+var workflow_category;
+(function (workflow_category) {
+    workflow_category[workflow_category["Workflow"] = 0] = "Workflow";
+    workflow_category[workflow_category["Dialog"] = 1] = "Dialog";
+    workflow_category[workflow_category["Business Rule"] = 2] = "Business Rule";
+    workflow_category[workflow_category["Action"] = 3] = "Action";
+    workflow_category[workflow_category["Business Process Flow"] = 4] = "Business Process Flow";
+    workflow_category[workflow_category["Modern Flow"] = 5] = "Modern Flow";
+    workflow_category[workflow_category["Desktop Flow"] = 6] = "Desktop Flow";
+    workflow_category[workflow_category["AI Flow"] = 7] = "AI Flow";
+})(workflow_category || (workflow_category = {}));
+var workflow_clientdataiscompressed;
+(function (workflow_clientdataiscompressed) {
+    workflow_clientdataiscompressed[workflow_clientdataiscompressed["Workflow does not have compressed client data"] = 0] = "Workflow does not have compressed client data";
+    workflow_clientdataiscompressed[workflow_clientdataiscompressed["Workflow has compressed client data"] = 1] = "Workflow has compressed client data";
+})(workflow_clientdataiscompressed || (workflow_clientdataiscompressed = {}));
+var workflow_componentstate;
+(function (workflow_componentstate) {
+    workflow_componentstate[workflow_componentstate["Published"] = 0] = "Published";
+    workflow_componentstate[workflow_componentstate["Unpublished"] = 1] = "Unpublished";
+    workflow_componentstate[workflow_componentstate["Deleted"] = 2] = "Deleted";
+    workflow_componentstate[workflow_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(workflow_componentstate || (workflow_componentstate = {}));
+var workflow_createstage;
+(function (workflow_createstage) {
+    workflow_createstage[workflow_createstage["Pre-operation"] = 20] = "Pre-operation";
+    workflow_createstage[workflow_createstage["Post-operation"] = 40] = "Post-operation";
+})(workflow_createstage || (workflow_createstage = {}));
+var workflow_deletestage;
+(function (workflow_deletestage) {
+    workflow_deletestage[workflow_deletestage["Pre-operation"] = 20] = "Pre-operation";
+    workflow_deletestage[workflow_deletestage["Post-operation"] = 40] = "Post-operation";
+})(workflow_deletestage || (workflow_deletestage = {}));
+var workflow_iscrmuiworkflow;
+(function (workflow_iscrmuiworkflow) {
+    workflow_iscrmuiworkflow[workflow_iscrmuiworkflow["No"] = 0] = "No";
+    workflow_iscrmuiworkflow[workflow_iscrmuiworkflow["Yes"] = 1] = "Yes";
+})(workflow_iscrmuiworkflow || (workflow_iscrmuiworkflow = {}));
+var workflow_ismanaged;
+(function (workflow_ismanaged) {
+    workflow_ismanaged[workflow_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    workflow_ismanaged[workflow_ismanaged["Managed"] = 1] = "Managed";
+})(workflow_ismanaged || (workflow_ismanaged = {}));
+var workflow_istransacted;
+(function (workflow_istransacted) {
+    workflow_istransacted[workflow_istransacted["No"] = 0] = "No";
+    workflow_istransacted[workflow_istransacted["Yes"] = 1] = "Yes";
+})(workflow_istransacted || (workflow_istransacted = {}));
+var workflow_mode;
+(function (workflow_mode) {
+    workflow_mode[workflow_mode["Background"] = 0] = "Background";
+    workflow_mode[workflow_mode["Real-time"] = 1] = "Real-time";
+})(workflow_mode || (workflow_mode = {}));
+var workflow_modernflowtype;
+(function (workflow_modernflowtype) {
+    workflow_modernflowtype[workflow_modernflowtype["PowerAutomateFlow"] = 0] = "PowerAutomateFlow";
+    workflow_modernflowtype[workflow_modernflowtype["CopilotStudioFlow"] = 1] = "CopilotStudioFlow";
+    workflow_modernflowtype[workflow_modernflowtype["M365CopilotAgentFlow"] = 2] = "M365CopilotAgentFlow";
+})(workflow_modernflowtype || (workflow_modernflowtype = {}));
+var workflow_ondemand;
+(function (workflow_ondemand) {
+    workflow_ondemand[workflow_ondemand["No"] = 0] = "No";
+    workflow_ondemand[workflow_ondemand["Yes"] = 1] = "Yes";
+})(workflow_ondemand || (workflow_ondemand = {}));
+var workflow_planverified;
+(function (workflow_planverified) {
+    workflow_planverified[workflow_planverified["NotVerified"] = 0] = "NotVerified";
+    workflow_planverified[workflow_planverified["Verified"] = 1] = "Verified";
+})(workflow_planverified || (workflow_planverified = {}));
+var workflow_processtriggerscope;
+(function (workflow_processtriggerscope) {
+    workflow_processtriggerscope[workflow_processtriggerscope["Form"] = 1] = "Form";
+    workflow_processtriggerscope[workflow_processtriggerscope["Entity"] = 2] = "Entity";
+})(workflow_processtriggerscope || (workflow_processtriggerscope = {}));
+var workflow_runas;
+(function (workflow_runas) {
+    workflow_runas[workflow_runas["Owner"] = 0] = "Owner";
+    workflow_runas[workflow_runas["Calling User"] = 1] = "Calling User";
+})(workflow_runas || (workflow_runas = {}));
+var workflow_scope;
+(function (workflow_scope) {
+    workflow_scope[workflow_scope["User"] = 1] = "User";
+    workflow_scope[workflow_scope["Business Unit"] = 2] = "Business Unit";
+    workflow_scope[workflow_scope["Parent: Child Business Units"] = 3] = "Parent: Child Business Units";
+    workflow_scope[workflow_scope["Organization"] = 4] = "Organization";
+})(workflow_scope || (workflow_scope = {}));
+var workflow_subprocess;
+(function (workflow_subprocess) {
+    workflow_subprocess[workflow_subprocess["No"] = 0] = "No";
+    workflow_subprocess[workflow_subprocess["Yes"] = 1] = "Yes";
+})(workflow_subprocess || (workflow_subprocess = {}));
+var workflow_syncworkflowlogonfailure;
+(function (workflow_syncworkflowlogonfailure) {
+    workflow_syncworkflowlogonfailure[workflow_syncworkflowlogonfailure["No"] = 0] = "No";
+    workflow_syncworkflowlogonfailure[workflow_syncworkflowlogonfailure["Yes"] = 1] = "Yes";
+})(workflow_syncworkflowlogonfailure || (workflow_syncworkflowlogonfailure = {}));
+var workflow_throttlingbehavior;
+(function (workflow_throttlingbehavior) {
+    workflow_throttlingbehavior[workflow_throttlingbehavior["None"] = 0] = "None";
+    workflow_throttlingbehavior[workflow_throttlingbehavior["TenantPool"] = 1] = "TenantPool";
+    workflow_throttlingbehavior[workflow_throttlingbehavior["CopilotStudio"] = 2] = "CopilotStudio";
+})(workflow_throttlingbehavior || (workflow_throttlingbehavior = {}));
+var workflow_triggeroncreate;
+(function (workflow_triggeroncreate) {
+    workflow_triggeroncreate[workflow_triggeroncreate["No"] = 0] = "No";
+    workflow_triggeroncreate[workflow_triggeroncreate["Yes"] = 1] = "Yes";
+})(workflow_triggeroncreate || (workflow_triggeroncreate = {}));
+var workflow_triggerondelete;
+(function (workflow_triggerondelete) {
+    workflow_triggerondelete[workflow_triggerondelete["No"] = 0] = "No";
+    workflow_triggerondelete[workflow_triggerondelete["Yes"] = 1] = "Yes";
+})(workflow_triggerondelete || (workflow_triggerondelete = {}));
+var workflow_trustedaccess;
+(function (workflow_trustedaccess) {
+    workflow_trustedaccess[workflow_trustedaccess["Workflow has not gone through access check"] = 0] = "Workflow has not gone through access check";
+    workflow_trustedaccess[workflow_trustedaccess["Workflow has gone through access check"] = 1] = "Workflow has gone through access check";
+})(workflow_trustedaccess || (workflow_trustedaccess = {}));
+var workflow_type;
+(function (workflow_type) {
+    workflow_type[workflow_type["Definition"] = 1] = "Definition";
+    workflow_type[workflow_type["Activation"] = 2] = "Activation";
+    workflow_type[workflow_type["Template"] = 3] = "Template";
+})(workflow_type || (workflow_type = {}));
+var workflow_uiflowtype;
+(function (workflow_uiflowtype) {
+    workflow_uiflowtype[workflow_uiflowtype["Recording"] = 101] = "Recording";
+    workflow_uiflowtype[workflow_uiflowtype["Windows recorder (V1)"] = 0] = "Windows recorder (V1)";
+    workflow_uiflowtype[workflow_uiflowtype["Selenium IDE"] = 1] = "Selenium IDE";
+    workflow_uiflowtype[workflow_uiflowtype["Power Automate Desktop"] = 2] = "Power Automate Desktop";
+    workflow_uiflowtype[workflow_uiflowtype["Test"] = 3] = "Test";
+    workflow_uiflowtype[workflow_uiflowtype["Template"] = 4] = "Template";
+    workflow_uiflowtype[workflow_uiflowtype["Library"] = 5] = "Library";
+})(workflow_uiflowtype || (workflow_uiflowtype = {}));
+var workflow_updatestage;
+(function (workflow_updatestage) {
+    workflow_updatestage[workflow_updatestage["Pre-operation"] = 20] = "Pre-operation";
+    workflow_updatestage[workflow_updatestage["Post-operation"] = 40] = "Post-operation";
+})(workflow_updatestage || (workflow_updatestage = {}));
+var connectionreference_statecode;
+(function (connectionreference_statecode) {
+    connectionreference_statecode[connectionreference_statecode["Active"] = 0] = "Active";
+    connectionreference_statecode[connectionreference_statecode["Inactive"] = 1] = "Inactive";
+})(connectionreference_statecode || (connectionreference_statecode = {}));
+var connectionreference_statuscode;
+(function (connectionreference_statuscode) {
+    connectionreference_statuscode[connectionreference_statuscode["Active"] = 1] = "Active";
+    connectionreference_statuscode[connectionreference_statuscode["Inactive"] = 2] = "Inactive";
+})(connectionreference_statuscode || (connectionreference_statuscode = {}));
+var connectionreference_componentstate;
+(function (connectionreference_componentstate) {
+    connectionreference_componentstate[connectionreference_componentstate["Published"] = 0] = "Published";
+    connectionreference_componentstate[connectionreference_componentstate["Unpublished"] = 1] = "Unpublished";
+    connectionreference_componentstate[connectionreference_componentstate["Deleted"] = 2] = "Deleted";
+    connectionreference_componentstate[connectionreference_componentstate["Deleted Unpublished"] = 3] = "Deleted Unpublished";
+})(connectionreference_componentstate || (connectionreference_componentstate = {}));
+var connectionreference_ismanaged;
+(function (connectionreference_ismanaged) {
+    connectionreference_ismanaged[connectionreference_ismanaged["Unmanaged"] = 0] = "Unmanaged";
+    connectionreference_ismanaged[connectionreference_ismanaged["Managed"] = 1] = "Managed";
+})(connectionreference_ismanaged || (connectionreference_ismanaged = {}));
+var connectionreference_promptingbehavior;
+(function (connectionreference_promptingbehavior) {
+    connectionreference_promptingbehavior[connectionreference_promptingbehavior["Prompt on import"] = 0] = "Prompt on import";
+    connectionreference_promptingbehavior[connectionreference_promptingbehavior["Skip"] = 1] = "Skip";
+})(connectionreference_promptingbehavior || (connectionreference_promptingbehavior = {}));
+
+// --- END GENERATED RUNTIME TYPES ---
+
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
+    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var _a;
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Badge, Button, Field, Input, makeStyles, MessageBar, MessageBarBody, Spinner, Text, tokens, } from "@fluentui/react-components";
+import { ArrowClockwiseRegular, ArrowUploadRegular, CheckmarkCircleRegular, ClipboardTaskRegular, DatabaseArrowUpRegular, DeleteRegular, DocumentMultipleRegular, ErrorCircleRegular, PlayRegular, QuestionCircleRegular, } from "@fluentui/react-icons";
+// ---------------------------------------------------------------- domain constants
+var ACCENT = "#0f6cbd";
+var V = 677310000;
+var ROUTE = { straightThrough: V, retention: V + 1, exceptionOutreach: V + 2 };
+var ROUTE_LABELS = (_a = {},
+    _a[ROUTE.straightThrough] = "Straight-through",
+    _a[ROUTE.retention] = "Retention",
+    _a[ROUTE.exceptionOutreach] = "Exception outreach",
+    _a);
+var RELINQUISHING_INSTITUTION = "Woodgrove Bank";
+var SEED_PREFIX = "Seed - ";
+var SEND_WORKFLOW = "Transfers - Send sample form (rehearsal)";
+var WORKFLOWS = [
+    "Transfers - Email intake",
+    "Transfers - Process transfer request",
+    "Transfers - Save agent draft",
+    "Transfers - Apply decision",
+    "Transfers - Complete transfer",
+    "Transfers - Sync process stage",
+    SEND_WORKFLOW,
+];
+var POLL_MS = 10000;
+var SEND_WARNING_MS = 90000;
+var RUN_TIMEOUT_MS = 8 * 60000;
+var TYPE = {
+    tfsa: V,
+    rrsp: V + 1,
+    rrif: V + 3,
+    lira: V + 4,
+    resp: V + 6,
+    nonRegistered: V + 7,
+};
+var CLIENTS = [
+    { first: "Daniel", last: "Okafor", sin3: "418", account: "WG-4471203", type: TYPE.nonRegistered, value: 128450, since: "2015-03-12" },
+    { first: "Priya", last: "Raman", sin3: "772", account: "WG-5582917", type: TYPE.rrsp, value: 612300, since: "2009-06-01" },
+    { first: "William", last: "Beringer", sin3: "946", account: "WG-1234567", type: TYPE.tfsa, value: 88900, since: "2018-09-20" },
+    { first: "Mitchell", last: "Jordan", sin3: "136", account: "WG-2468753", type: TYPE.nonRegistered, value: 241000, since: "2012-11-05", openOrders: true },
+    { first: "Ellis", last: "Turner", sin3: "238", account: "WG-7890123", type: TYPE.tfsa, value: 104500, since: "2020-01-15" },
+    { first: "Sofia", last: "Marchetti", sin3: "551", account: "WG-3305518", type: TYPE.rrif, value: 455200, since: "2004-04-22" },
+    { first: "Hannah", last: "Lefebvre", sin3: "093", account: "WG-6617240", type: TYPE.rrsp, value: 73400, since: "2021-08-30" },
+    { first: "Marcus", last: "Chen", sin3: "327", account: "WG-9020413", type: TYPE.nonRegistered, value: 1320000, since: "2007-02-14" },
+    { first: "Aisha", last: "Mohammed", sin3: "684", account: "WG-1188450", type: TYPE.resp, value: 61200, since: "2016-10-03" },
+    { first: "Gabriel", last: "Roy", sin3: "205", account: "WG-5039877", type: TYPE.lira, value: 198700, since: "2011-05-19" },
+    { first: "Kenji", last: "Nakamura", sin3: "561", account: "WG-7310452", type: TYPE.nonRegistered, value: 96400, since: "2017-04-11" },
+    { first: "Isabelle", last: "Dubois", sin3: "903", account: "WG-8124660", type: TYPE.rrif, value: 538900, since: "2006-09-28", rrifMinimumPaid: true },
+    { first: "Arjun", last: "Patel", sin3: "208", account: "WG-2967015", type: TYPE.rrsp, value: 142300, since: "2019-02-07" },
+    { first: "Emma", last: "Fraser", sin3: "754", account: "WG-5408129", type: TYPE.nonRegistered, value: 67800, since: "2020-06-16" },
+    { first: "Tunde", last: "Oyelaran", sin3: "046", account: "WG-6731884", type: TYPE.tfsa, value: 118250, since: "2013-11-25" },
+    { first: "Sara", last: "Lindqvist", sin3: "382", account: "WG-3392507", type: TYPE.rrsp, value: 204600, since: "2010-03-30" },
+];
+var SCENARIOS = [
+    { name: "A1 - Straight-through", client: "Daniel Okafor", account: "WG-4471203", firm: "Contoso Investments", route: ROUTE.straightThrough, outcome: "In good order and below the threshold: completed with no human touch.", file: "Scenario1-Okafor-Contoso-CA56.pdf" },
+    { name: "A2 - Retention", client: "Priya Raman", account: "WG-5582917", firm: "Fabrikam Wealth", route: ROUTE.retention, outcome: "In good order, $350,000: the advisor gets a retention brief.", file: "Scenario2-Raman-Fabrikam-CA63.pdf" },
+    { name: "A3 - Not in good order", client: "William Beringer", account: "WG-1234567", firm: "Contoso Investments", route: ROUTE.exceptionOutreach, outcome: "Missing signature date and wrong form for a TFSA: a fix-up email is drafted.", file: "Scenario3-Beringer-Contoso-CA56.pdf" },
+    { name: "B1 - Straight-through", client: "Kenji Nakamura", account: "WG-7310452", firm: "Northwind Securities", route: ROUTE.straightThrough, outcome: "In good order, $28,500: completed with no human touch.", file: "SetB-Scenario1-Nakamura-Northwind-CA56.pdf" },
+    { name: "B2 - Retention", client: "Isabelle Dubois", account: "WG-8124660", firm: "Tailspin Financial", route: ROUTE.retention, outcome: "In good order, $275,000 RRIF: the advisor gets a retention brief.", file: "SetB-Scenario2-Dubois-Tailspin-CA63.pdf" },
+    { name: "B3 - Not in good order", client: "Arjun Patel", account: "WG-2967015", firm: "Northwind Securities", route: ROUTE.exceptionOutreach, outcome: "Missing signature date and wrong form for an RRSP: a fix-up email is drafted.", file: "SetB-Scenario3-Patel-Northwind-CA56.pdf" },
+    { name: "C1 - Straight-through", client: "Emma Fraser", account: "WG-5408129", firm: "Tailspin Financial", route: ROUTE.straightThrough, outcome: "In good order, $22,000: completed with no human touch.", file: "SetC-Scenario1-Fraser-Tailspin-CA56.pdf" },
+    { name: "C2 - Retention", client: "Tunde Oyelaran", account: "WG-6731884", firm: "Contoso Investments", route: ROUTE.retention, outcome: "In good order, $95,000 TFSA: the advisor gets a retention brief.", file: "SetC-Scenario2-Oyelaran-Contoso-CA63.pdf" },
+    { name: "C3 - Not in good order", client: "Sara Lindqvist", account: "WG-3392507", firm: "Fabrikam Wealth", route: ROUTE.exceptionOutreach, outcome: "Missing signature, date and currency: a fix-up email is drafted.", file: "SetC-Scenario3-Lindqvist-Fabrikam-CA63.pdf" },
+];
+var SAME_PATTERN = [
+    { document: "Insurance policy replacement", check: "Policy in force, surrender charges, replacement disclosure signed", person: "Retention or licensed advisor" },
+    { document: "Insurance claim form", check: "Coverage dates, policy limits, required attachments", person: "Claims adjuster" },
+    { document: "Beneficiary change", check: "Owner signature, irrevocable beneficiary consent, shares total 100%", person: "Policy or account services" },
+    { document: "New account and KYC package", check: "ID validity, address match, risk profile complete", person: "Compliance analyst" },
+    { document: "Loan or mortgage documents", check: "Income evidence, signatures, dates within policy", person: "Underwriter" },
+];
+var winAny = window;
+var CACHE_KEY = "__ppDemoCenter_dataCache_v1";
+var INFLIGHT_KEY = "__ppDemoCenter_dataInflight_v1";
+// Runs outlive the page, so someone can watch the workbench and come back.
+var RUNS_KEY = "__ppDemoCenter_runs_v1";
+var WORKBENCH_CACHE_KEY = "__ppTransferWorkbench_dataCache_v3";
+function optional(what, read) {
+    return __awaiter(this, void 0, void 0, function () {
+        var e_1;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    _a.trys.push([0, 2, , 3]);
+                    return [4 /*yield*/, read()];
+                case 1: return [2 /*return*/, _a.sent()];
+                case 2:
+                    e_1 = _a.sent();
+                    console.warn("Demo Center: ".concat(what, " not readable"), e_1);
+                    return [2 /*return*/, undefined];
+                case 3: return [2 /*return*/];
+            }
+        });
+    });
+}
+function loadSettings(dataApi) {
+    return __awaiter(this, void 0, void 0, function () {
+        var _a, defs, values, byDefinition, settings;
+        return __generator(this, function (_b) {
+            switch (_b.label) {
+                case 0: return [4 /*yield*/, Promise.all([
+                        dataApi.queryTable("environmentvariabledefinition", {
+                            select: ["environmentvariabledefinitionid", "schemaname", "defaultvalue"],
+                            filter: "schemaname eq 'msse_IntakeMailbox' or schemaname eq 'msse_OpsAnalystEmail'",
+                            pageSize: 10,
+                        }),
+                        dataApi.queryTable("environmentvariablevalue", {
+                            select: ["value", "_environmentvariabledefinitionid_value"],
+                            pageSize: 500,
+                        }),
+                    ])];
+                case 1:
+                    _a = _b.sent(), defs = _a[0], values = _a[1];
+                    byDefinition = {};
+                    values.rows.forEach(function (v) {
+                        byDefinition[normId(v._environmentvariabledefinitionid_value)] = v.value || "";
+                    });
+                    settings = {};
+                    defs.rows.forEach(function (d) {
+                        settings[d.schemaname] = byDefinition[normId(d.environmentvariabledefinitionid)] || d.defaultvalue || "";
+                    });
+                    return [2 /*return*/, settings];
+            }
+        });
+    });
+}
+function loadAll(dataApi) {
+    return __awaiter(this, void 0, void 0, function () {
+        var _a, scenarios, requests, accounts, settings, workflows, connections;
+        var _this = this;
+        return __generator(this, function (_b) {
+            switch (_b.label) {
+                case 0: return [4 /*yield*/, Promise.all([
+                        dataApi.queryTable("msse_demoscenario", {
+                            select: [
+                                "msse_demoscenarioid",
+                                "msse_name",
+                                "msse_sortorder",
+                                "msse_clientname",
+                                "msse_accountnumber",
+                                "msse_receivinginstitution",
+                                "msse_expectedroute",
+                                "msse_expectedoutcome",
+                                "msse_samplefilename",
+                                "msse_sampleform_name",
+                                "msse_lastsenton",
+                            ],
+                            orderBy: "msse_sortorder asc",
+                            pageSize: 100,
+                        }),
+                        dataApi.queryTable("msse_transferrequest", {
+                            select: ["msse_transferrequestid", "msse_name", "msse_requestnumber", "msse_accountnumberonform", "msse_route", "msse_status", "createdon"],
+                            orderBy: "createdon desc",
+                            pageSize: 500,
+                        }),
+                        dataApi.queryTable("msse_clientaccount", { select: ["msse_accountnumber"], pageSize: 500 }),
+                        optional("settings", function () { return loadSettings(dataApi); }),
+                        optional("workflows", function () { return __awaiter(_this, void 0, void 0, function () {
+                            var r;
+                            return __generator(this, function (_a) {
+                                switch (_a.label) {
+                                    case 0: return [4 /*yield*/, dataApi.queryTable("workflow", {
+                                            select: ["name", "statecode"],
+                                            filter: "startswith(name,'Transfers - ') and type eq 1",
+                                            pageSize: 50,
+                                        })];
+                                    case 1:
+                                        r = _a.sent();
+                                        return [2 /*return*/, r.rows];
+                                }
+                            });
+                        }); }),
+                        optional("connections", function () { return __awaiter(_this, void 0, void 0, function () {
+                            var r;
+                            return __generator(this, function (_a) {
+                                switch (_a.label) {
+                                    case 0: return [4 /*yield*/, dataApi.queryTable("connectionreference", {
+                                            select: ["connectionreferencelogicalname", "connectionreferencedisplayname", "connectionid"],
+                                            filter: "startswith(connectionreferencelogicalname,'msse_wgtransfers')",
+                                            pageSize: 50,
+                                        })];
+                                    case 1:
+                                        r = _a.sent();
+                                        return [2 /*return*/, r.rows];
+                                }
+                            });
+                        }); }),
+                    ])];
+                case 1:
+                    _a = _b.sent(), scenarios = _a[0], requests = _a[1], accounts = _a[2], settings = _a[3], workflows = _a[4], connections = _a[5];
+                    return [2 /*return*/, {
+                            scenarios: scenarios.rows,
+                            requests: requests.rows,
+                            accountNumbers: accounts.rows.map(function (a) { return String(a.msse_accountnumber || ""); }),
+                            settings: settings,
+                            workflows: workflows,
+                            connections: connections,
+                        }];
+            }
+        });
+    });
+}
+// The cache only fills the first paint: requests change while this page is closed, so opening it always reads again.
+// Without force, the host's double mount shares one read.
+function fetchShared(dataApi, force) {
+    if (!force && winAny[INFLIGHT_KEY])
+        return winAny[INFLIGHT_KEY];
+    var p = loadAll(dataApi)
+        .then(function (d) {
+        winAny[CACHE_KEY] = d;
+        return d;
+    })
+        .finally(function () {
+        if (winAny[INFLIGHT_KEY] === p)
+            delete winAny[INFLIGHT_KEY];
+    });
+    winAny[INFLIGHT_KEY] = p;
+    return p;
+}
+// ---------------------------------------------------------------- helpers
+function normId(v) {
+    var m = typeof v === "string" ? v.match(/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}/) : null;
+    return m ? m[0].toLowerCase() : "";
+}
+function label(row, field) {
+    return row["".concat(field, "@OData.Community.Display.V1.FormattedValue")] || "";
+}
+function errorText(e) {
+    return e instanceof Error && e.message ? e.message : "Something went wrong.";
+}
+// Requests created by the demo: they use a demo scenario's account and aren't seeded history.
+function demoRequests(data) {
+    var accounts = new Set(data.scenarios.map(function (s) { return s.msse_accountnumber; }).filter(Boolean));
+    return data.requests.filter(function (r) { return accounts.has(r.msse_accountnumberonform) && !String(r.msse_name || "").startsWith(SEED_PREFIX); });
+}
+function latestRequest(data, scenario) {
+    return demoRequests(data).find(function (r) { return r.msse_accountnumberonform === scenario.msse_accountnumber; });
+}
+function uploadSampleForm(scenarioId, file) {
+    var _a, _b, _c, _d, _e;
+    return __awaiter(this, void 0, void 0, function () {
+        var base, res;
+        return __generator(this, function (_f) {
+            switch (_f.label) {
+                case 0:
+                    base = (_e = (_d = (_c = (_b = (_a = winAny.Xrm) === null || _a === void 0 ? void 0 : _a.Utility) === null || _b === void 0 ? void 0 : _b.getGlobalContext) === null || _c === void 0 ? void 0 : _c.call(_b)) === null || _d === void 0 ? void 0 : _d.getClientUrl) === null || _e === void 0 ? void 0 : _e.call(_d);
+                    if (!base)
+                        throw new Error("The environment address isn't available on this page.");
+                    return [4 /*yield*/, fetch("".concat(base, "/api/data/v9.2/msse_demoscenarios(").concat(normId(scenarioId), ")/msse_sampleform"), {
+                            method: "PATCH",
+                            credentials: "same-origin",
+                            headers: { "Content-Type": "application/octet-stream", "x-ms-file-name": encodeURIComponent(file.name) },
+                            body: file,
+                        })];
+                case 1:
+                    res = _f.sent();
+                    if (!res.ok)
+                        throw new Error("".concat(file.name, " wasn't uploaded (HTTP ").concat(res.status, ")."));
+                    return [2 /*return*/];
+            }
+        });
+    });
+}
+function setupChecks(data) {
+    var unreadable = "Can't be read with your permissions";
+    var setting = function (name, schema) {
+        if (!data.settings)
+            return { name: name, state: "unknown", detail: unreadable };
+        var value = data.settings[schema];
+        return value
+            ? { name: name, state: "ok", detail: value }
+            : { name: name, state: "action", detail: "Set the \"".concat(name, "\" environment variable in the solution") };
+    };
+    var off = data.workflows
+        ? WORKFLOWS.filter(function (n) { return !data.workflows.some(function (w) { return w.name === n && Number(w.statecode) === 1; }); })
+        : [];
+    var unlinked = data.connections ? data.connections.filter(function (c) { return !c.connectionid; }) : [];
+    var accounts = CLIENTS.filter(function (c) { return data.accountNumbers.includes(c.account); }).length;
+    var forms = data.scenarios.filter(function (s) { return s.msse_sampleform_name; }).length;
+    return [
+        setting("Intake Mailbox", "msse_IntakeMailbox"),
+        setting("Ops Analyst Email", "msse_OpsAnalystEmail"),
+        !data.workflows
+            ? { name: "Workflows", state: "unknown", detail: unreadable }
+            : off.length
+                ? { name: "Workflows", state: "action", detail: "Turn on: ".concat(off.join(", ")) }
+                : { name: "Workflows", state: "ok", detail: "All ".concat(WORKFLOWS.length, " are on") },
+        !data.connections || !data.connections.length
+            ? { name: "Connections", state: "unknown", detail: data.connections ? "No connection references found" : unreadable }
+            : unlinked.length
+                ? {
+                    name: "Connections",
+                    state: "action",
+                    detail: "Connect: ".concat(unlinked.map(function (c) { return c.connectionreferencedisplayname || c.connectionreferencelogicalname; }).join(", ")),
+                }
+                : { name: "Connections", state: "ok", detail: "All ".concat(data.connections.length, " are connected") },
+        {
+            name: "Demo clients",
+            state: accounts === CLIENTS.length ? "ok" : "action",
+            detail: "".concat(accounts, " of ").concat(CLIENTS.length, " client accounts loaded"),
+        },
+        {
+            name: "Sample forms",
+            state: data.scenarios.length >= SCENARIOS.length && forms === data.scenarios.length ? "ok" : "action",
+            detail: "".concat(forms, " of ").concat(Math.max(SCENARIOS.length, data.scenarios.length), " scenarios have their form"),
+        },
+    ];
+}
+// ---------------------------------------------------------------- styles
+var useStyles = makeStyles({
+    root: {
+        height: "100%",
+        overflowY: "auto",
+        boxSizing: "border-box",
+        backgroundColor: tokens.colorNeutralBackground2,
+        color: tokens.colorNeutralForeground1,
+        fontFamily: tokens.fontFamilyBase,
+        padding: "20px 24px 24px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "16px",
+        position: "relative",
+        contain: "layout",
+        "& > *": { flexShrink: 0 },
+    },
+    header: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" },
+    title: { fontSize: "24px", lineHeight: "32px", fontWeight: 600, margin: 0 },
+    muted: { color: tokens.colorNeutralForeground3 },
+    card: {
+        backgroundColor: tokens.colorNeutralBackground1,
+        borderRadius: "8px",
+        border: "1px solid ".concat(tokens.colorNeutralStroke2),
+        padding: "16px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+        minWidth: 0,
+    },
+    cardTitle: { fontSize: "16px", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px", margin: 0 },
+    checks: {
+        display: "grid",
+        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        gap: "12px 24px",
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        "@media (max-width: 1000px)": { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+        "@media (max-width: 640px)": { gridTemplateColumns: "1fr" },
+    },
+    check: { display: "flex", gap: "10px", minWidth: 0 },
+    checkIcon: { fontSize: "20px", display: "flex", flexShrink: 0 },
+    checkText: { display: "flex", flexDirection: "column", minWidth: 0, overflowWrap: "anywhere" },
+    tableWrap: { overflowX: "auto" },
+    table: {
+        borderCollapse: "collapse",
+        width: "100%",
+        fontSize: "14px",
+        "& th, & td": {
+            textAlign: "left",
+            padding: "10px 12px 10px 0",
+            borderBottom: "1px solid ".concat(tokens.colorNeutralStroke3),
+            verticalAlign: "top",
+        },
+        "& thead th": { color: tokens.colorNeutralForeground3, fontWeight: 600, fontSize: "12px" },
+        "& tbody th": { fontWeight: 600 },
+    },
+    stack: { display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" },
+    row: { display: "flex", gap: "12px", alignItems: "flex-end", flexWrap: "wrap" },
+    primary: { backgroundColor: ACCENT, ":hover": { backgroundColor: "#115ea3" } },
+    columns: {
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gap: "16px",
+        "@media (max-width: 900px)": { gridTemplateColumns: "1fr" },
+    },
+    steps: { margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" },
+});
+// ---------------------------------------------------------------- sub-components
+var CHECK_ICONS = {
+    ok: { icon: React.createElement(CheckmarkCircleRegular, null), color: tokens.colorPaletteGreenForeground1, text: "Ready" },
+    action: { icon: React.createElement(ErrorCircleRegular, null), color: tokens.colorPaletteRedForeground1, text: "Action needed" },
+    unknown: { icon: React.createElement(QuestionCircleRegular, null), color: tokens.colorNeutralForeground3, text: "Unknown" },
+};
+function SetupCard(props) {
+    var styles = useStyles();
+    var open = props.checks.filter(function (c) { return c.state === "action"; }).length;
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "dc-setup" },
+        React.createElement("h2", { id: "dc-setup", className: styles.cardTitle },
+            React.createElement(ClipboardTaskRegular, null),
+            " Setup check",
+            React.createElement(Badge, { appearance: "tint", color: open ? "danger" : "success" }, open ? "".concat(open, " to fix") : "Ready to run")),
+        React.createElement("ul", { className: styles.checks }, props.checks.map(function (c) { return (React.createElement("li", { key: c.name, className: styles.check },
+            React.createElement("span", { className: styles.checkIcon, style: { color: CHECK_ICONS[c.state].color }, role: "img", "aria-label": CHECK_ICONS[c.state].text }, CHECK_ICONS[c.state].icon),
+            React.createElement("span", { className: styles.checkText },
+                React.createElement(Text, { weight: "semibold" }, c.name),
+                React.createElement(Text, { size: 200, className: styles.muted }, c.detail)))); }))));
+}
+function RunStatus(props) {
+    var styles = useStyles();
+    var run = props.run, scenario = props.scenario, request = props.request;
+    if (run) {
+        var sent = (scenario.msse_lastsenton || "") !== run.previousSentOn;
+        var stuck = !sent && props.now - run.startedAt > SEND_WARNING_MS;
+        return (React.createElement("span", { className: styles.stack },
+            stuck ? null : React.createElement(Spinner, { size: "tiny", label: sent ? "Form sent. The agent is reading it" : "Sending the form" }),
+            stuck ? (React.createElement(Text, { size: 200 },
+                "The form hasn't been sent. Check that \"",
+                SEND_WORKFLOW,
+                "\" is published and on.")) : null));
+    }
+    if (!request)
+        return React.createElement("span", { className: styles.muted }, "Not run yet");
+    var asExpected = Number(request.msse_route) === Number(scenario.msse_expectedroute);
+    return (React.createElement("span", { className: styles.stack },
+        React.createElement(Badge, { appearance: "tint", color: asExpected ? "success" : "danger" }, asExpected ? "As expected" : "Different: ".concat(label(request, "msse_route") || "no route")),
+        React.createElement(Text, { size: 200, className: styles.muted },
+            request.msse_requestnumber,
+            " \u00B7 ",
+            label(request, "msse_status") || "Received")));
+}
+function ScenarioCard(props) {
+    var styles = useStyles();
+    var data = props.data;
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "dc-run" },
+        React.createElement("h2", { id: "dc-run", className: styles.cardTitle },
+            React.createElement(PlayRegular, null),
+            " Run a scenario"),
+        React.createElement(Text, { size: 300, className: styles.muted }, "Emails the scanned form to the intake mailbox, so the whole process runs for real: the agent reads it, the rules route it, and the result appears in the workbench in a few minutes. Each run uses Copilot Credits."),
+        data.scenarios.length ? (React.createElement("div", { className: styles.tableWrap },
+            React.createElement("table", { className: styles.table },
+                React.createElement("thead", null,
+                    React.createElement("tr", null,
+                        React.createElement("th", { scope: "col" }, "Scenario"),
+                        React.createElement("th", { scope: "col" }, "Transfer"),
+                        React.createElement("th", { scope: "col" }, "What should happen"),
+                        React.createElement("th", { scope: "col" }, "Last result"),
+                        React.createElement("th", { scope: "col" },
+                            React.createElement("span", { className: styles.muted }, "Run")))),
+                React.createElement("tbody", null, data.scenarios.map(function (s) {
+                    var id = normId(s.msse_demoscenarioid);
+                    return (React.createElement("tr", { key: id },
+                        React.createElement("th", { scope: "row" }, s.msse_name),
+                        React.createElement("td", null,
+                            React.createElement("span", { className: styles.stack },
+                                React.createElement("span", null, s.msse_clientname),
+                                React.createElement(Text, { size: 200, className: styles.muted },
+                                    RELINQUISHING_INSTITUTION,
+                                    " \u2192 ",
+                                    s.msse_receivinginstitution))),
+                        React.createElement("td", null,
+                            React.createElement("span", { className: styles.stack },
+                                React.createElement("span", null, ROUTE_LABELS[Number(s.msse_expectedroute)] || label(s, "msse_expectedroute")),
+                                React.createElement(Text, { size: 200, className: styles.muted }, s.msse_expectedoutcome))),
+                        React.createElement("td", null,
+                            React.createElement(RunStatus, { run: props.runs[id], scenario: s, request: latestRequest(data, s), now: props.now })),
+                        React.createElement("td", null,
+                            React.createElement(Button, { size: "small", icon: React.createElement(PlayRegular, null), disabled: props.disabled || !!props.runs[id] || !s.msse_sampleform_name, title: s.msse_sampleform_name ? undefined : "Add the sample form first", "aria-label": "Run ".concat(s.msse_name), onClick: function () { return props.onRun(s); } }, "Run"))));
+                }))))) : (React.createElement(Text, null, "No scenarios yet. Load the demo data first."))));
+}
+function LoadDataCard(props) {
+    var styles = useStyles();
+    var _a = useState(undefined), email = _a[0], setEmail = _a[1];
+    var inputRef = useRef(null);
+    var value = email !== null && email !== void 0 ? email : props.defaultEmail;
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "dc-load" },
+        React.createElement("h2", { id: "dc-load", className: styles.cardTitle },
+            React.createElement(DatabaseArrowUpRegular, null),
+            " Load demo data"),
+        React.createElement("ol", { className: styles.steps },
+            React.createElement("li", null,
+                "Create the ",
+                CLIENTS.length,
+                " fictional client accounts and ",
+                SCENARIOS.length,
+                " scenarios. Existing ones are kept."),
+            React.createElement("li", null, "Add the sample PDFs from the package's demo-forms folder. Select them all at once.")),
+        React.createElement(Field, { label: "Advisor email", hint: "Gets the retention notifications for the demo clients." },
+            React.createElement(Input, { type: "email", value: value, onChange: function (_, d) { return setEmail(d.value); } })),
+        React.createElement("div", { className: styles.row },
+            React.createElement(Button, { appearance: "primary", className: styles.primary, icon: React.createElement(DatabaseArrowUpRegular, null), disabled: props.busy || !valid, onClick: function () { return props.onLoad(value.trim()); } }, "Load accounts and scenarios"),
+            React.createElement(Button, { icon: React.createElement(ArrowUploadRegular, null), disabled: props.busy, onClick: function () { var _a; return (_a = inputRef.current) === null || _a === void 0 ? void 0 : _a.click(); } }, "Add sample forms"),
+            React.createElement("input", { ref: inputRef, type: "file", accept: "application/pdf", multiple: true, style: { display: "none" }, "aria-label": "Sample form PDFs", onChange: function (e) {
+                    var files = Array.from(e.target.files || []);
+                    e.target.value = "";
+                    if (files.length)
+                        props.onFiles(files);
+                } }))));
+}
+function ResetCard(props) {
+    var styles = useStyles();
+    var _a = useState(false), confirming = _a[0], setConfirming = _a[1];
+    var count = props.requests.length;
+    var noun = "demo request".concat(count === 1 ? "" : "s");
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "dc-reset" },
+        React.createElement("h2", { id: "dc-reset", className: styles.cardTitle },
+            React.createElement(DeleteRegular, null),
+            " Reset the demo"),
+        React.createElement(Text, { size: 300 }, "Deletes the transfer requests for the demo scenario accounts, with their audit log and documents. Client accounts, scenarios and the seeded history stay."),
+        confirming && count ? (React.createElement(MessageBar, { intent: "warning", layout: "multiline" },
+            React.createElement(MessageBarBody, null,
+                "Permanently delete ",
+                count,
+                " ",
+                noun,
+                ", ",
+                props.requests[count - 1].msse_requestnumber,
+                " to ",
+                props.requests[0].msse_requestnumber,
+                "?"))) : null,
+        React.createElement("div", { className: styles.row }, confirming && count ? (React.createElement(React.Fragment, null,
+            React.createElement(Button, { appearance: "primary", style: { backgroundColor: tokens.colorPaletteRedBackground3 }, disabled: props.busy, onClick: function () {
+                    setConfirming(false);
+                    props.onReset();
+                } },
+                "Delete ",
+                count,
+                " ",
+                noun),
+            React.createElement(Button, { onClick: function () { return setConfirming(false); } }, "Cancel"))) : (React.createElement(Button, { icon: React.createElement(DeleteRegular, null), disabled: props.busy || !count, onClick: function () { return setConfirming(true); } }, count ? "Delete ".concat(count, " ").concat(noun) : "Nothing to delete")))));
+}
+function PatternCard() {
+    var styles = useStyles();
+    return (React.createElement("section", { className: styles.card, "aria-labelledby": "dc-pattern" },
+        React.createElement("h2", { id: "dc-pattern", className: styles.cardTitle },
+            React.createElement(DocumentMultipleRegular, null),
+            " The same pattern for other financial services and insurance documents"),
+        React.createElement(Text, { size: 300, className: styles.muted }, "AI reads the paperwork, rules decide, people approve, and every step is recorded. This accelerator shows it for investment account transfers. The examples below aren't included."),
+        React.createElement("div", { className: styles.tableWrap },
+            React.createElement("table", { className: styles.table },
+                React.createElement("thead", null,
+                    React.createElement("tr", null,
+                        React.createElement("th", { scope: "col" }, "Document"),
+                        React.createElement("th", { scope: "col" }, "What the rules would check"),
+                        React.createElement("th", { scope: "col" }, "Who decides"))),
+                React.createElement("tbody", null, SAME_PATTERN.map(function (p) { return (React.createElement("tr", { key: p.document },
+                    React.createElement("th", { scope: "row" }, p.document),
+                    React.createElement("td", null, p.check),
+                    React.createElement("td", null, p.person))); }))))));
+}
+// ---------------------------------------------------------------- page
+var GeneratedComponent = function (props) {
+    var _a;
+    var dataApi = props.dataApi;
+    var dataReady = !!dataApi;
+    var styles = useStyles();
+    // The host passes a new dataApi every render; timers and handlers read the current one from here.
+    var api = useRef(dataApi);
+    api.current = dataApi;
+    var _b = useState(function () {
+        var _a;
+        return ({
+            data: (_a = winAny[CACHE_KEY]) !== null && _a !== void 0 ? _a : null,
+            loading: !winAny[CACHE_KEY],
+            error: "",
+        });
+    }), _c = _b[0], data = _c.data, loading = _c.loading, error = _c.error, setState = _b[1];
+    var _d = useState(null), message = _d[0], setMessage = _d[1];
+    var _e = useState(""), busy = _e[0], setBusy = _e[1];
+    var _f = useState(function () {
+        var _a;
+        return ({
+            runs: (_a = winAny[RUNS_KEY]) !== null && _a !== void 0 ? _a : {},
+            now: Date.now(),
+        });
+    }), _g = _f[0], runs = _g.runs, now = _g.now, setRunState = _f[1];
+    var runsRef = useRef(runs);
+    var setRuns = function (next) {
+        runsRef.current = next;
+        winAny[RUNS_KEY] = next;
+        setRunState({ runs: next, now: Date.now() });
+    };
+    var reload = function (force) { return __awaiter(void 0, void 0, void 0, function () {
+        var d, e_2;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    _a.trys.push([0, 2, , 3]);
+                    return [4 /*yield*/, fetchShared(api.current, force)];
+                case 1:
+                    d = _a.sent();
+                    setState({ data: d, loading: false, error: "" });
+                    return [2 /*return*/, d];
+                case 2:
+                    e_2 = _a.sent();
+                    console.error("Demo Center: load failed", e_2);
+                    setState(function (prev) { return (__assign(__assign({}, prev), { loading: false, error: "The demo data couldn't be loaded. Check your security role, then refresh." })); });
+                    return [2 /*return*/, undefined];
+                case 3: return [2 /*return*/];
+            }
+        });
+    }); };
+    useEffect(function () {
+        if (dataReady)
+            reload(false);
+        // Readiness only: `dataApi` is a new reference on every render.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataReady]);
+    var running = Object.keys(runs).length > 0;
+    useEffect(function () {
+        if (!running)
+            return;
+        var polling = false;
+        var timer = setInterval(function () { return __awaiter(void 0, void 0, void 0, function () {
+            var d, time, next, timedOut;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (polling)
+                            return [2 /*return*/];
+                        polling = true;
+                        return [4 /*yield*/, reload(true)];
+                    case 1:
+                        d = _a.sent();
+                        polling = false;
+                        time = Date.now();
+                        next = {};
+                        timedOut = [];
+                        Object.keys(runsRef.current).forEach(function (id) {
+                            var _a;
+                            var run = runsRef.current[id];
+                            var scenario = d === null || d === void 0 ? void 0 : d.scenarios.find(function (s) { return normId(s.msse_demoscenarioid) === id; });
+                            var latest = d && scenario ? normId((_a = latestRequest(d, scenario)) === null || _a === void 0 ? void 0 : _a.msse_transferrequestid) : run.previousRequestId;
+                            if (latest !== run.previousRequestId) {
+                                delete winAny[WORKBENCH_CACHE_KEY];
+                                return;
+                            }
+                            if (time - run.startedAt > RUN_TIMEOUT_MS)
+                                timedOut.push((scenario === null || scenario === void 0 ? void 0 : scenario.msse_name) || "The scenario");
+                            else
+                                next[id] = run;
+                        });
+                        setRuns(next);
+                        if (timedOut.length) {
+                            setMessage({ intent: "warning", text: "".concat(timedOut.join(", "), ": no request arrived yet. Check the workflow runs in Copilot Studio.") });
+                        }
+                        return [2 /*return*/];
+                }
+            });
+        }); }, POLL_MS);
+        return function () { return clearInterval(timer); };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [running]);
+    var checks = useMemo(function () { return (data ? setupChecks(data) : []); }, [data]);
+    var resettable = useMemo(function () { return (data ? demoRequests(data) : []); }, [data]);
+    var runTask = function (name, task) { return __awaiter(void 0, void 0, void 0, function () {
+        var text, e_3;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    setBusy(name);
+                    setMessage(null);
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4 /*yield*/, task()];
+                case 2:
+                    text = _a.sent();
+                    setMessage({ intent: "success", text: text });
+                    return [3 /*break*/, 4];
+                case 3:
+                    e_3 = _a.sent();
+                    console.error("Demo Center: ".concat(name, " failed"), e_3);
+                    setMessage({ intent: "error", text: "".concat(name, " didn't finish. ").concat(errorText(e_3)) });
+                    return [3 /*break*/, 4];
+                case 4: return [4 /*yield*/, reload(true)];
+                case 5:
+                    _a.sent();
+                    setBusy("");
+                    return [2 /*return*/];
+            }
+        });
+    }); };
+    var runScenario = function (listed) { return __awaiter(void 0, void 0, void 0, function () {
+        var id, current, scenario, e_4, next;
+        var _a, _b;
+        var _c, _d;
+        return __generator(this, function (_e) {
+            switch (_e.label) {
+                case 0:
+                    id = normId(listed.msse_demoscenarioid);
+                    if (runsRef.current[id])
+                        return [2 /*return*/];
+                    setMessage(null);
+                    setRuns(__assign(__assign({}, runsRef.current), (_a = {}, _a[id] = { startedAt: Date.now(), previousRequestId: "", previousSentOn: "" }, _a)));
+                    _e.label = 1;
+                case 1:
+                    _e.trys.push([1, 4, , 5]);
+                    return [4 /*yield*/, loadAll(api.current)];
+                case 2:
+                    current = _e.sent();
+                    scenario = (_c = current.scenarios.find(function (s) { return normId(s.msse_demoscenarioid) === id; })) !== null && _c !== void 0 ? _c : listed;
+                    setRuns(__assign(__assign({}, runsRef.current), (_b = {}, _b[id] = {
+                        startedAt: Date.now(),
+                        previousRequestId: normId((_d = latestRequest(current, scenario)) === null || _d === void 0 ? void 0 : _d.msse_transferrequestid),
+                        previousSentOn: scenario.msse_lastsenton || "",
+                    }, _b)));
+                    return [4 /*yield*/, api.current.updateRow("msse_demoscenario", id, { msse_runrequestedon: new Date().toISOString() })];
+                case 3:
+                    _e.sent();
+                    return [3 /*break*/, 5];
+                case 4:
+                    e_4 = _e.sent();
+                    console.error("Demo Center: run request failed", e_4);
+                    next = __assign({}, runsRef.current);
+                    delete next[id];
+                    setRuns(next);
+                    setMessage({ intent: "error", text: "".concat(listed.msse_name, " wasn't started. ").concat(errorText(e_4)) });
+                    return [3 /*break*/, 5];
+                case 5: return [2 /*return*/];
+            }
+        });
+    }); };
+    var loadDemoData = function (advisorEmail) {
+        return runTask("Loading the demo data", function () { return __awaiter(void 0, void 0, void 0, function () {
+            var current, created, _i, _a, c, existing, i, s;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, loadAll(api.current)];
+                    case 1:
+                        current = _b.sent();
+                        created = 0;
+                        _i = 0, _a = CLIENTS.filter(function (x) { return !current.accountNumbers.includes(x.account); });
+                        _b.label = 2;
+                    case 2:
+                        if (!(_i < _a.length)) return [3 /*break*/, 5];
+                        c = _a[_i];
+                        return [4 /*yield*/, api.current.createRow("msse_clientaccount", __assign(__assign({ msse_name: "".concat(c.first, " ").concat(c.last), msse_firstname: c.first, msse_lastname: c.last, msse_sinlast3: c.sin3, msse_accountnumber: c.account, msse_accounttype: c.type, msse_marketvalue: c.value, msse_clientsince: c.since, msse_advisorname: "Demo Advisor", msse_advisoremail: advisorEmail, msse_clientemail: "".concat(c.first, ".").concat(c.last, "@example.com").toLowerCase() }, (c.openOrders ? { msse_openorders: 1 } : {})), (c.rrifMinimumPaid ? { msse_rrifminimumpaid: 1 } : {})))];
+                    case 3:
+                        _b.sent();
+                        created++;
+                        _b.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        existing = current.scenarios.map(function (s) { return s.msse_accountnumber; });
+                        i = 0;
+                        _b.label = 6;
+                    case 6:
+                        if (!(i < SCENARIOS.length)) return [3 /*break*/, 9];
+                        s = SCENARIOS[i];
+                        if (existing.includes(s.account))
+                            return [3 /*break*/, 8];
+                        return [4 /*yield*/, api.current.createRow("msse_demoscenario", {
+                                msse_name: s.name,
+                                msse_sortorder: i + 1,
+                                msse_clientname: s.client,
+                                msse_accountnumber: s.account,
+                                msse_receivinginstitution: s.firm,
+                                msse_expectedroute: s.route,
+                                msse_expectedoutcome: s.outcome,
+                                msse_samplefilename: s.file,
+                            })];
+                    case 7:
+                        _b.sent();
+                        created++;
+                        _b.label = 8;
+                    case 8:
+                        i++;
+                        return [3 /*break*/, 6];
+                    case 9: return [2 /*return*/, created ? "".concat(created, " records created.") : "Everything was already loaded."];
+                }
+            });
+        }); });
+    };
+    var addForms = function (files) {
+        return runTask("Adding the sample forms", function () { return __awaiter(void 0, void 0, void 0, function () {
+            var scenarios, skipped, added, _loop_1, _i, files_1, file;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        scenarios = (_a = data === null || data === void 0 ? void 0 : data.scenarios) !== null && _a !== void 0 ? _a : [];
+                        skipped = [];
+                        added = 0;
+                        _loop_1 = function (file) {
+                            var match;
+                            return __generator(this, function (_c) {
+                                switch (_c.label) {
+                                    case 0:
+                                        match = scenarios.find(function (s) { return String(s.msse_samplefilename || "").toLowerCase() === file.name.toLowerCase(); });
+                                        if (!match) {
+                                            skipped.push(file.name);
+                                            return [2 /*return*/, "continue"];
+                                        }
+                                        return [4 /*yield*/, uploadSampleForm(match.msse_demoscenarioid, file)];
+                                    case 1:
+                                        _c.sent();
+                                        added++;
+                                        return [2 /*return*/];
+                                }
+                            });
+                        };
+                        _i = 0, files_1 = files;
+                        _b.label = 1;
+                    case 1:
+                        if (!(_i < files_1.length)) return [3 /*break*/, 4];
+                        file = files_1[_i];
+                        return [5 /*yield**/, _loop_1(file)];
+                    case 2:
+                        _b.sent();
+                        _b.label = 3;
+                    case 3:
+                        _i++;
+                        return [3 /*break*/, 1];
+                    case 4: return [2 /*return*/, "".concat(added, " form").concat(added === 1 ? "" : "s", " added.").concat(skipped.length ? " Not a demo form: ".concat(skipped.join(", "), ".") : "")];
+                }
+            });
+        }); });
+    };
+    var reset = function () {
+        return runTask("Resetting the demo", function () { return __awaiter(void 0, void 0, void 0, function () {
+            var targets, _a, ids, _i, targets_1, r;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = demoRequests;
+                        return [4 /*yield*/, loadAll(api.current)];
+                    case 1:
+                        targets = _a.apply(void 0, [_b.sent()]);
+                        ids = function (rows) { return rows.map(function (r) { return normId(r.msse_transferrequestid); }).sort().join(); };
+                        if (ids(targets) !== ids(resettable))
+                            throw new Error("The list of demo requests changed, so nothing was deleted. Check it and try again.");
+                        _i = 0, targets_1 = targets;
+                        _b.label = 2;
+                    case 2:
+                        if (!(_i < targets_1.length)) return [3 /*break*/, 5];
+                        r = targets_1[_i];
+                        return [4 /*yield*/, api.current.deleteRow("msse_transferrequest", r.msse_transferrequestid)];
+                    case 3:
+                        _b.sent();
+                        _b.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        delete winAny[WORKBENCH_CACHE_KEY];
+                        return [2 /*return*/, "".concat(targets.length, " demo request").concat(targets.length === 1 ? "" : "s", " deleted.")];
+                }
+            });
+        }); });
+    };
+    return (React.createElement("div", { className: styles.root },
+        React.createElement("header", { className: styles.header },
+            React.createElement("div", null,
+                React.createElement("h1", { className: styles.title }, "Demo Center"),
+                React.createElement(Text, { className: styles.muted }, "Set up, run and reset the investment account transfer demo")),
+            React.createElement(Button, { icon: loading ? React.createElement(Spinner, { size: "tiny" }) : React.createElement(ArrowClockwiseRegular, null), disabled: loading || !!busy, onClick: function () {
+                    setState(function (prev) { return (__assign(__assign({}, prev), { loading: true })); });
+                    reload(true);
+                } }, "Refresh")),
+        error ? (React.createElement(MessageBar, { intent: "error" },
+            React.createElement(MessageBarBody, null, error))) : null,
+        busy ? React.createElement(Spinner, { size: "small", label: "".concat(busy, "\u2026"), style: { alignSelf: "flex-start" } }) : null,
+        message ? (React.createElement(MessageBar, { intent: message.intent, layout: "multiline" },
+            React.createElement(MessageBarBody, null, message.text))) : null,
+        data ? (React.createElement(React.Fragment, null,
+            React.createElement(SetupCard, { checks: checks }),
+            React.createElement(ScenarioCard, { data: data, runs: runs, now: now, onRun: runScenario, disabled: !!busy }),
+            React.createElement("div", { className: styles.columns },
+                React.createElement(LoadDataCard, { defaultEmail: ((_a = data.settings) === null || _a === void 0 ? void 0 : _a.msse_OpsAnalystEmail) || "", busy: !!busy, onLoad: loadDemoData, onFiles: addForms }),
+                React.createElement(ResetCard, { requests: resettable, busy: !!busy || running, onReset: reset })))) : loading ? (React.createElement(Spinner, { label: "Loading the demo" })) : null,
+        React.createElement(PatternCard, null)));
+};
+export default GeneratedComponent;
+

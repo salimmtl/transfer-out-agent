@@ -22,7 +22,7 @@ Notes
 
 ## Fresh rehearsal sets (B and C)
 
-Same three scenarios with net-new clients, so you can run the demo again without cleaning up. Their Woodgrove client accounts are in `data/ClientAccounts.csv`; import it before the demo.
+Same three scenarios with net-new clients, so you can run the demo again without cleaning up. The Demo Center page loads their Woodgrove client accounts (or import `data/ClientAccounts.csv`).
 
 | Set | Scenario | File | Woodgrove account on file | Expected outcome |
 |---|---|---|---|---|

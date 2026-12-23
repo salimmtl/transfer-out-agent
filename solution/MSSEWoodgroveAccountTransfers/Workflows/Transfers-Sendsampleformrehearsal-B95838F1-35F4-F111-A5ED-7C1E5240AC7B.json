@@ -34,36 +34,20 @@
         }
       },
       "triggers": {
-        "manual": {
-          "type": "Request",
-          "kind": "Button",
+        "When_a_demo_run_is_requested": {
+          "type": "OpenApiConnectionWebhook",
           "inputs": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "fileName": {
-                  "type": "string",
-                  "description": "PDF file name"
-                },
-                "fileContentBase64": {
-                  "type": "string",
-                  "description": "PDF content, base64"
-                },
-                "receivingFirm": {
-                  "type": "string",
-                  "description": "Firm sending the form, e.g. Contoso Investments"
-                },
-                "clientName": {
-                  "type": "string",
-                  "description": "Client name for the subject line"
-                }
-              },
-              "required": [
-                "fileName",
-                "fileContentBase64",
-                "receivingFirm",
-                "clientName"
-              ]
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "msse_demoscenario",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "msse_runrequestedon",
+              "subscriptionRequest/filterexpression": "msse_runrequestedon ne null"
             }
           },
           "metadata": {
@@ -73,7 +57,7 @@
                 "nodes": [
                   {
                     "id": "start",
-                    "name": "Manual Trigger",
+                    "name": "When_a_demo_run_is_requested",
                     "type": "start",
                     "version": 1,
                     "position": {
@@ -82,92 +66,26 @@
                     },
                     "data": {
                       "config": {
-                        "triggerType": "manual",
-                        "manual": {
-                          "inputsSchema": {
-                            "type": "object",
-                            "properties": {
-                              "fileName": {
-                                "type": "string",
-                                "description": "PDF file name",
-                                "x-ms-dynamically-added": true,
-                                "title": "File Name",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "fileContentBase64": {
-                                "type": "string",
-                                "description": "PDF content, base64",
-                                "x-ms-dynamically-added": true,
-                                "title": "File Content Base64",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "receivingFirm": {
-                                "type": "string",
-                                "description": "Firm sending the form, e.g. Contoso Investments",
-                                "x-ms-dynamically-added": true,
-                                "title": "Receiving Firm",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "clientName": {
-                                "type": "string",
-                                "description": "Client name for the subject line",
-                                "x-ms-dynamically-added": true,
-                                "title": "Client Name",
-                                "x-ms-content-hint": "TEXT"
-                              }
-                            },
-                            "required": [
-                              "fileName",
-                              "fileContentBase64",
-                              "receivingFirm",
-                              "clientName"
-                            ]
-                          }
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "shared_commondataserviceforapps",
+                          "operationName": "SubscribeWebhookTrigger",
+                          "operationType": "OpenApiConnectionWebhook",
+                          "inputs": {
+                            "subscriptionRequest/message": 3,
+                            "subscriptionRequest/entityname": "msse_demoscenario",
+                            "subscriptionRequest/scope": 4,
+                            "subscriptionRequest/filteringattributes": "msse_runrequestedon",
+                            "subscriptionRequest/filterexpression": "msse_runrequestedon ne null"
+                          },
+                          "displayName": "When_a_demo_run_is_requested",
+                          "connectionName": "shared_commondataserviceforapps"
                         }
                       },
                       "outcomes": [
                         {
                           "id": "default",
-                          "label": "Default",
-                          "outcomeSchema": {
-                            "type": "object",
-                            "properties": {
-                              "fileName": {
-                                "type": "string",
-                                "description": "PDF file name",
-                                "x-ms-dynamically-added": true,
-                                "title": "File Name",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "fileContentBase64": {
-                                "type": "string",
-                                "description": "PDF content, base64",
-                                "x-ms-dynamically-added": true,
-                                "title": "File Content Base64",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "receivingFirm": {
-                                "type": "string",
-                                "description": "Firm sending the form, e.g. Contoso Investments",
-                                "x-ms-dynamically-added": true,
-                                "title": "Receiving Firm",
-                                "x-ms-content-hint": "TEXT"
-                              },
-                              "clientName": {
-                                "type": "string",
-                                "description": "Client name for the subject line",
-                                "x-ms-dynamically-added": true,
-                                "title": "Client Name",
-                                "x-ms-content-hint": "TEXT"
-                              }
-                            },
-                            "required": [
-                              "fileName",
-                              "fileContentBase64",
-                              "receivingFirm",
-                              "clientName"
-                            ]
-                          }
+                          "label": "Default"
                         }
                       ]
                     }
@@ -207,7 +125,7 @@
                     }
                   },
                   {
-                    "id": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "id": "builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d",
                     "name": "Mailbox Var",
                     "type": "builtinFunction",
                     "version": 1,
@@ -251,7 +169,7 @@
                   },
                   {
                     "id": "node-2",
-                    "name": "Send Form",
+                    "name": "Get Sample Form",
                     "type": "connector",
                     "version": 1,
                     "position": {
@@ -260,16 +178,53 @@
                     },
                     "data": {
                       "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "GetEntityFileImageFieldContent",
+                        "parameters": {
+                          "entityName": "msse_demoscenarios",
+                          "recordId": "@triggerOutputs()?['body/msse_demoscenarioid']",
+                          "fileImageFieldName": "msse_sampleform"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Get_Sample_Form"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-3",
+                    "name": "Send Form",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 1700,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
                         "apiName": "shared_office365",
                         "operationName": "SendEmailV2",
                         "parameters": {
                           "emailMessage/To": "@coalesce(first(first(body('Mailbox_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Mailbox_Var'))?['defaultvalue'], '')",
-                          "emailMessage/Subject": "@concat('Transfer Authorization - ', triggerBody()?['clientName'], ' (', triggerBody()?['receivingFirm'], ')')",
-                          "emailMessage/Body": "@concat('<p>Please find attached the signed transfer authorization for our mutual client ', triggerBody()?['clientName'], '.</p><p>', triggerBody()?['receivingFirm'], ' - Transfers desk</p>')",
+                          "emailMessage/Subject": "@concat('Transfer Authorization - ', coalesce(triggerOutputs()?['body/msse_clientname'], ''), ' (', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), ')')",
+                          "emailMessage/Body": "@concat('<p>Please find attached the signed investment account transfer authorization for our mutual client ', coalesce(triggerOutputs()?['body/msse_clientname'], ''), '.</p><p>Relinquishing institution: Woodgrove Bank<br>Receiving institution: ', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), '</p><p>', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), ' - Transfers desk</p>')",
                           "emailMessage/Attachments": [
                             {
-                              "Name": "@triggerBody()?['fileName']",
-                              "ContentBytes": "@triggerBody()?['fileContentBase64']"
+                              "Name": "@coalesce(triggerOutputs()?['body/msse_samplefilename'], 'transfer-authorization.pdf')",
+                              "ContentBytes": "@body('Get_Sample_Form')"
                             }
                           ]
                         },
@@ -285,7 +240,44 @@
                       ],
                       "settings": {
                         "runAfter": {
-                          "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a": [
+                          "node-2": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "node-4",
+                    "name": "Mark Sent",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 2100,
+                      "y": 200
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "operationName": "UpdateRecord",
+                        "parameters": {
+                          "entityName": "msse_demoscenarios",
+                          "recordId": "@triggerOutputs()?['body/msse_demoscenarioid']",
+                          "item/msse_lastsenton": "@utcNow()"
+                        },
+                        "operationType": "OpenApiConnection",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "displayName": "Mark_Sent"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default"
+                        }
+                      ],
+                      "settings": {
+                        "runAfter": {
+                          "node-3": [
                             "Succeeded"
                           ]
                         }
@@ -300,14 +292,24 @@
                     "target": "node-1"
                   },
                   {
-                    "id": "edge-node-1-builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "id": "edge-node-1-builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d",
                     "source": "node-1",
-                    "target": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a"
+                    "target": "builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d"
                   },
                   {
-                    "id": "edge-builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a-node-2",
-                    "source": "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a",
+                    "id": "edge-builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d-node-2",
+                    "source": "builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d",
                     "target": "node-2"
+                  },
+                  {
+                    "id": "edge-node-2-node-3",
+                    "source": "node-2",
+                    "target": "node-3"
+                  },
+                  {
+                    "id": "edge-node-3-node-4",
+                    "source": "node-3",
+                    "target": "node-4"
                   }
                 ],
                 "connectionReferences": {
@@ -335,11 +337,17 @@
                 "node-1": [
                   "List_Policy"
                 ],
-                "builtinFunction-fb2447a9-5e7d-4491-8deb-ea6222d2521a": [
+                "builtinFunction-927de12b-5b8a-4bde-8267-88958b86d75d": [
                   "Mailbox_Var"
                 ],
                 "node-2": [
+                  "Get_Sample_Form"
+                ],
+                "node-3": [
                   "Send_Form"
+                ],
+                "node-4": [
+                  "Mark_Sent"
                 ]
               }
             }
@@ -382,6 +390,29 @@
             "nodeId": "Mailbox_Var"
           }
         },
+        "Get_Sample_Form": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetEntityFileImageFieldContent"
+            },
+            "parameters": {
+              "entityName": "msse_demoscenarios",
+              "recordId": "@triggerOutputs()?['body/msse_demoscenarioid']",
+              "fileImageFieldName": "msse_sampleform"
+            }
+          },
+          "runAfter": {
+            "Mailbox_Var": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Get_Sample_Form"
+          }
+        },
         "Send_Form": {
           "type": "OpenApiConnection",
           "inputs": {
@@ -392,23 +423,46 @@
             },
             "parameters": {
               "emailMessage/To": "@coalesce(first(first(body('Mailbox_Var'))?['environmentvariabledefinition_environmentvariablevalue'])?['value'], first(body('Mailbox_Var'))?['defaultvalue'], '')",
-              "emailMessage/Subject": "@concat('Transfer Authorization - ', triggerBody()?['clientName'], ' (', triggerBody()?['receivingFirm'], ')')",
-              "emailMessage/Body": "@concat('<p>Please find attached the signed transfer authorization for our mutual client ', triggerBody()?['clientName'], '.</p><p>', triggerBody()?['receivingFirm'], ' - Transfers desk</p>')",
+              "emailMessage/Subject": "@concat('Transfer Authorization - ', coalesce(triggerOutputs()?['body/msse_clientname'], ''), ' (', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), ')')",
+              "emailMessage/Body": "@concat('<p>Please find attached the signed investment account transfer authorization for our mutual client ', coalesce(triggerOutputs()?['body/msse_clientname'], ''), '.</p><p>Relinquishing institution: Woodgrove Bank<br>Receiving institution: ', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), '</p><p>', coalesce(triggerOutputs()?['body/msse_receivinginstitution'], ''), ' - Transfers desk</p>')",
               "emailMessage/Attachments": [
                 {
-                  "Name": "@triggerBody()?['fileName']",
-                  "ContentBytes": "@triggerBody()?['fileContentBase64']"
+                  "Name": "@coalesce(triggerOutputs()?['body/msse_samplefilename'], 'transfer-authorization.pdf')",
+                  "ContentBytes": "@body('Get_Sample_Form')"
                 }
               ]
             }
           },
           "runAfter": {
-            "Mailbox_Var": [
+            "Get_Sample_Form": [
               "Succeeded"
             ]
           },
           "metadata": {
             "nodeId": "Send_Form"
+          }
+        },
+        "Mark_Sent": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord"
+            },
+            "parameters": {
+              "entityName": "msse_demoscenarios",
+              "recordId": "@triggerOutputs()?['body/msse_demoscenarioid']",
+              "item/msse_lastsenton": "@utcNow()"
+            }
+          },
+          "runAfter": {
+            "Send_Form": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "nodeId": "Mark_Sent"
           }
         }
       },

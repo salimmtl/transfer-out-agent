@@ -13,6 +13,7 @@
     <RolePrivilege name="prvCreatemsse_transferoutprocess" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvReadmsse_ClientAccount" level="Global" />
+    <RolePrivilege name="prvReadmsse_DemoScenario" level="Global" />
     <RolePrivilege name="prvReadmsse_TransferAuditLog" level="Global" />
     <RolePrivilege name="prvReadmsse_transferoutprocess" level="Global" />
     <RolePrivilege name="prvReadmsse_TransferRequest" level="Global" />

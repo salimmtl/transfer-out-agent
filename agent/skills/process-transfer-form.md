@@ -11,10 +11,11 @@ Read the attached PDF/image (in EMAIL INTAKE the fields are already in the messa
 - Currency: CAD (Cdn $ only), USD (US $ only), All; Not specified if no box is ticked.
 - Amount in CAD (number only).
 - Signature present (true/false) and signature date (YYYY-MM-DD, or empty if the date box is blank).
-- Your lowest confidence (0–1) across these key fields. Use ≤ 0.6 for anything you had to guess.
+- **Confidence per field** (0–1): how sure you are of each value, based on how legible it is. Score each field on its own; don't repeat one number for all of them. Use ≤ 0.6 for anything you had to guess. For a blank or unticked field, score how sure you are that it is blank.
+- Your lowest confidence: the lowest of those scores.
 
 ## 2. Call "Transfers - Process transfer request"
-Pass every field above plus `channel` (Chat or Email), `submitterEmail` and `extractionJson` (all extracted fields as compact JSON). Do not skip this step and do not call it twice for the same form.
+Pass every field above plus `channel` (Chat or Email), `submitterEmail` and `extractionJson`: all extracted fields as compact JSON, **including `fieldConfidence`**, an object with one score for each of `clientName`, `sinLast3`, `accountNumber`, `accountType`, `receivingInstitution`, `receivingAccountNumber`, `transferMethod`, `currency`, `amount`, `signaturePresent`, `signatureDate`. In EMAIL INTAKE, pass the `fieldConfidence` you received unchanged; never invent scores. Do not skip this step and do not call it twice for the same form.
 
 ## 3. Act on the route it returns
 - **Straight-through** – nothing else to draft. Tell the user the request is approved for processing and that the completion confirmation PDF will be emailed to the submitter automatically.
@@ -24,6 +25,7 @@ Pass every field above plus `channel` (Chat or Email), `submitterEmail` and `ext
 ## 4. Report back
 Reply with:
 - **TR number** and a link to the record (`recordUrl`).
+- The transfer: Woodgrove Bank → receiving institution.
 - What was read from the form (client, SIN ***-***-xxx, account, type, amount, receiving firm).
 - Good-order result and, if any, the failed checks exactly as returned.
 - Route and next step (who acts next: nobody / the advisor / the ops analyst).

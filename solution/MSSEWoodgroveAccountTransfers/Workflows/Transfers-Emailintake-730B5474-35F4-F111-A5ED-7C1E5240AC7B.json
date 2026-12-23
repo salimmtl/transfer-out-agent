@@ -136,7 +136,7 @@
                     }
                   },
                   {
-                    "id": "builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd",
+                    "id": "builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d",
                     "name": "Pdf Attachments",
                     "type": "builtinFunction",
                     "version": 1,
@@ -196,7 +196,7 @@
                       ],
                       "settings": {
                         "runAfter": {
-                          "builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd": [
+                          "builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d": [
                             "Succeeded"
                           ]
                         }
@@ -206,7 +206,7 @@
                     "height": 200
                   },
                   {
-                    "id": "agent-aa887bc0-3491-49e0-8627-feccc14fd60c",
+                    "id": "agent-0960ea44-e7b3-4266-be2e-42a8bf36baac",
                     "name": "Read Form",
                     "type": "agent",
                     "version": 1,
@@ -221,7 +221,7 @@
                         "botSchemaName": "",
                         "isHitlEscalationEnabled": false,
                         "inlineInstructions": "Read the attached transfer authorization form and return the fields.",
-                        "outputMode": "structured-simple",
+                        "outputMode": "structured",
                         "connectionName": "shared_agentnode",
                         "inlineInstructionsRich": {
                           "segments": [
@@ -299,6 +299,57 @@
                             "signatureDate": {
                               "type": "string"
                             },
+                            "fieldConfidence": {
+                              "type": "object",
+                              "properties": {
+                                "clientName": {
+                                  "type": "number"
+                                },
+                                "sinLast3": {
+                                  "type": "number"
+                                },
+                                "accountNumber": {
+                                  "type": "number"
+                                },
+                                "accountType": {
+                                  "type": "number"
+                                },
+                                "receivingInstitution": {
+                                  "type": "number"
+                                },
+                                "receivingAccountNumber": {
+                                  "type": "number"
+                                },
+                                "transferMethod": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "number"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "signaturePresent": {
+                                  "type": "number"
+                                },
+                                "signatureDate": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "clientName",
+                                "sinLast3",
+                                "accountNumber",
+                                "accountType",
+                                "receivingInstitution",
+                                "receivingAccountNumber",
+                                "transferMethod",
+                                "currency",
+                                "amount",
+                                "signaturePresent",
+                                "signatureDate"
+                              ]
+                            },
                             "lowestConfidence": {
                               "type": "number"
                             }
@@ -313,105 +364,11 @@
                             "amount",
                             "signaturePresent",
                             "signatureDate",
+                            "fieldConfidence",
                             "lowestConfidence"
                           ]
                         },
-                        "jsonSchemaText": "{\"type\":\"object\",\"properties\":{\"formType\":{\"type\":\"string\",\"enum\":[\"CA56\",\"CA63\",\"Unknown\"]},\"clientName\":{\"type\":\"string\"},\"sinLast3\":{\"type\":\"string\"},\"accountNumber\":{\"type\":\"string\"},\"accountType\":{\"type\":\"string\",\"enum\":[\"TFSA\",\"RRSP\",\"Spousal RRSP\",\"RRIF\",\"LIRA\",\"LIF\",\"RESP\",\"Non-registered\"]},\"receivingInstitution\":{\"type\":\"string\"},\"receivingAccountNumber\":{\"type\":\"string\"},\"transferMethod\":{\"type\":\"string\",\"enum\":[\"All in cash\",\"All in kind\",\"Mixed\",\"Partial\",\"Not specified\"]},\"currency\":{\"type\":\"string\",\"enum\":[\"CAD\",\"USD\",\"All\",\"Not specified\"]},\"amount\":{\"type\":\"number\"},\"signaturePresent\":{\"type\":\"boolean\"},\"signatureDate\":{\"type\":\"string\"},\"lowestConfidence\":{\"type\":\"number\"}},\"required\":[\"formType\",\"clientName\",\"accountNumber\",\"accountType\",\"transferMethod\",\"currency\",\"amount\",\"signaturePresent\",\"signatureDate\",\"lowestConfidence\"]}",
-                        "simpleProperties": [
-                          {
-                            "id": "formType-0",
-                            "name": "formType",
-                            "type": "enum",
-                            "enumValues": [
-                              "CA56",
-                              "CA63",
-                              "Unknown"
-                            ]
-                          },
-                          {
-                            "id": "clientName-1",
-                            "name": "clientName",
-                            "type": "string"
-                          },
-                          {
-                            "id": "sinLast3-2",
-                            "name": "sinLast3",
-                            "type": "string"
-                          },
-                          {
-                            "id": "accountNumber-3",
-                            "name": "accountNumber",
-                            "type": "string"
-                          },
-                          {
-                            "id": "accountType-4",
-                            "name": "accountType",
-                            "type": "enum",
-                            "enumValues": [
-                              "TFSA",
-                              "RRSP",
-                              "Spousal RRSP",
-                              "RRIF",
-                              "LIRA",
-                              "LIF",
-                              "RESP",
-                              "Non-registered"
-                            ]
-                          },
-                          {
-                            "id": "receivingInstitution-5",
-                            "name": "receivingInstitution",
-                            "type": "string"
-                          },
-                          {
-                            "id": "receivingAccountNumber-6",
-                            "name": "receivingAccountNumber",
-                            "type": "string"
-                          },
-                          {
-                            "id": "transferMethod-7",
-                            "name": "transferMethod",
-                            "type": "enum",
-                            "enumValues": [
-                              "All in cash",
-                              "All in kind",
-                              "Mixed",
-                              "Partial",
-                              "Not specified"
-                            ]
-                          },
-                          {
-                            "id": "currency-8",
-                            "name": "currency",
-                            "type": "enum",
-                            "enumValues": [
-                              "CAD",
-                              "USD",
-                              "All",
-                              "Not specified"
-                            ]
-                          },
-                          {
-                            "id": "amount-9",
-                            "name": "amount",
-                            "type": "number"
-                          },
-                          {
-                            "id": "signaturePresent-10",
-                            "name": "signaturePresent",
-                            "type": "boolean"
-                          },
-                          {
-                            "id": "signatureDate-11",
-                            "name": "signatureDate",
-                            "type": "string"
-                          },
-                          {
-                            "id": "lowestConfidence-12",
-                            "name": "lowestConfidence",
-                            "type": "number"
-                          }
-                        ],
+                        "jsonSchemaText": "{\"type\":\"object\",\"properties\":{\"formType\":{\"type\":\"string\",\"enum\":[\"CA56\",\"CA63\",\"Unknown\"]},\"clientName\":{\"type\":\"string\"},\"sinLast3\":{\"type\":\"string\"},\"accountNumber\":{\"type\":\"string\"},\"accountType\":{\"type\":\"string\",\"enum\":[\"TFSA\",\"RRSP\",\"Spousal RRSP\",\"RRIF\",\"LIRA\",\"LIF\",\"RESP\",\"Non-registered\"]},\"receivingInstitution\":{\"type\":\"string\"},\"receivingAccountNumber\":{\"type\":\"string\"},\"transferMethod\":{\"type\":\"string\",\"enum\":[\"All in cash\",\"All in kind\",\"Mixed\",\"Partial\",\"Not specified\"]},\"currency\":{\"type\":\"string\",\"enum\":[\"CAD\",\"USD\",\"All\",\"Not specified\"]},\"amount\":{\"type\":\"number\"},\"signaturePresent\":{\"type\":\"boolean\"},\"signatureDate\":{\"type\":\"string\"},\"fieldConfidence\":{\"type\":\"object\",\"properties\":{\"clientName\":{\"type\":\"number\"},\"sinLast3\":{\"type\":\"number\"},\"accountNumber\":{\"type\":\"number\"},\"accountType\":{\"type\":\"number\"},\"receivingInstitution\":{\"type\":\"number\"},\"receivingAccountNumber\":{\"type\":\"number\"},\"transferMethod\":{\"type\":\"number\"},\"currency\":{\"type\":\"number\"},\"amount\":{\"type\":\"number\"},\"signaturePresent\":{\"type\":\"number\"},\"signatureDate\":{\"type\":\"number\"}},\"required\":[\"clientName\",\"sinLast3\",\"accountNumber\",\"accountType\",\"receivingInstitution\",\"receivingAccountNumber\",\"transferMethod\",\"currency\",\"amount\",\"signaturePresent\",\"signatureDate\"]},\"lowestConfidence\":{\"type\":\"number\"}},\"required\":[\"formType\",\"clientName\",\"accountNumber\",\"accountType\",\"transferMethod\",\"currency\",\"amount\",\"signaturePresent\",\"signatureDate\",\"fieldConfidence\",\"lowestConfidence\"]}",
                         "inlineTools": [],
                         "inlineKnowledge": []
                       },
@@ -498,6 +455,57 @@
                                   "signatureDate": {
                                     "type": "string"
                                   },
+                                  "fieldConfidence": {
+                                    "type": "object",
+                                    "properties": {
+                                      "clientName": {
+                                        "type": "number"
+                                      },
+                                      "sinLast3": {
+                                        "type": "number"
+                                      },
+                                      "accountNumber": {
+                                        "type": "number"
+                                      },
+                                      "accountType": {
+                                        "type": "number"
+                                      },
+                                      "receivingInstitution": {
+                                        "type": "number"
+                                      },
+                                      "receivingAccountNumber": {
+                                        "type": "number"
+                                      },
+                                      "transferMethod": {
+                                        "type": "number"
+                                      },
+                                      "currency": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "signaturePresent": {
+                                        "type": "number"
+                                      },
+                                      "signatureDate": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "clientName",
+                                      "sinLast3",
+                                      "accountNumber",
+                                      "accountType",
+                                      "receivingInstitution",
+                                      "receivingAccountNumber",
+                                      "transferMethod",
+                                      "currency",
+                                      "amount",
+                                      "signaturePresent",
+                                      "signatureDate"
+                                    ]
+                                  },
                                   "lowestConfidence": {
                                     "type": "number"
                                   }
@@ -512,6 +520,7 @@
                                   "amount",
                                   "signaturePresent",
                                   "signatureDate",
+                                  "fieldConfidence",
                                   "lowestConfidence"
                                 ],
                                 "title": ""
@@ -531,7 +540,7 @@
                     "parentId": "node-2"
                   },
                   {
-                    "id": "agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e",
+                    "id": "agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e",
                     "name": "Run Transfer Out Agent",
                     "type": "agent",
                     "version": 1,
@@ -578,7 +587,7 @@
                       ],
                       "settings": {
                         "runAfter": {
-                          "agent-aa887bc0-3491-49e0-8627-feccc14fd60c": [
+                          "agent-0960ea44-e7b3-4266-be2e-42a8bf36baac": [
                             "Succeeded"
                           ]
                         }
@@ -615,7 +624,7 @@
                       ],
                       "settings": {
                         "runAfter": {
-                          "agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e": [
+                          "agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e": [
                             "Succeeded"
                           ]
                         }
@@ -701,25 +710,25 @@
                 ],
                 "edges": [
                   {
-                    "id": "edge-node-1-condition:0-builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd",
+                    "id": "edge-node-1-condition:0-builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d",
                     "source": "node-1",
-                    "target": "builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd",
+                    "target": "builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d",
                     "sourceHandle": "condition:0"
                   },
                   {
-                    "id": "edge-node-2-internal-source-agent-aa887bc0-3491-49e0-8627-feccc14fd60c",
+                    "id": "edge-node-2-internal-source-agent-0960ea44-e7b3-4266-be2e-42a8bf36baac",
                     "source": "node-2",
-                    "target": "agent-aa887bc0-3491-49e0-8627-feccc14fd60c",
+                    "target": "agent-0960ea44-e7b3-4266-be2e-42a8bf36baac",
                     "sourceHandle": "internal-source"
                   },
                   {
-                    "id": "edge-agent-aa887bc0-3491-49e0-8627-feccc14fd60c-agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e",
-                    "source": "agent-aa887bc0-3491-49e0-8627-feccc14fd60c",
-                    "target": "agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e"
+                    "id": "edge-agent-0960ea44-e7b3-4266-be2e-42a8bf36baac-agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e",
+                    "source": "agent-0960ea44-e7b3-4266-be2e-42a8bf36baac",
+                    "target": "agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e"
                   },
                   {
-                    "id": "edge-agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e-node-3",
-                    "source": "agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e",
+                    "id": "edge-agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e-node-3",
+                    "source": "agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e",
                     "target": "node-3"
                   },
                   {
@@ -747,8 +756,8 @@
                     "targetHandle": "internal-target"
                   },
                   {
-                    "id": "edge-builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd-node-2-external-input",
-                    "source": "builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd",
+                    "id": "edge-builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d-node-2-external-input",
+                    "source": "builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d",
                     "target": "node-2",
                     "targetHandle": "external-input"
                   },
@@ -792,13 +801,13 @@
                 "node-1": [
                   "Is_New_Form"
                 ],
-                "builtinFunction-8fac33ee-42de-44c6-a569-c730e862ddcd": [
+                "builtinFunction-e90aecfd-8833-425b-8ec4-6cc4c5102d4d": [
                   "Pdf_Attachments"
                 ],
-                "agent-aa887bc0-3491-49e0-8627-feccc14fd60c": [
+                "agent-0960ea44-e7b3-4266-be2e-42a8bf36baac": [
                   "Read_Form"
                 ],
-                "agent-6501105b-ed5a-405d-afb8-a2c3802c1f4e": [
+                "agent-1f2917c9-2d2b-4161-8487-44e5ec7fb92e": [
                   "Run_Transfer_Out_Agent"
                 ],
                 "node-4": [
@@ -868,13 +877,13 @@
                                 "segments": [
                                   {
                                     "$kind": "StaticSegment",
-                                    "value": "You read scanned Transfer Authorization forms. Always open and read the attached file first; if you cannot read it, return clientName empty, accountNumber empty and lowestConfidence 0. Never guess. formType: CA56 = 'Transfer Authorization for Non-Registered Investments', CA63 = 'Transfer Authorization for Registered Investments'. accountNumber: the account number at the relinquishing institution (Woodgrove Bank), e.g. WG-4471203. accountType: the registered type ticked on a CA63 (RSP->RRSP, Spousal RSP->Spousal RRSP, RIF->RRIF, LIRA, LIF, TFSA, RESP); a CA56 is Non-registered. transferMethod/currency: the ticked box; 'Not specified' if none is ticked (Cdn $ only = CAD, US $ only = USD). amount: number in CAD. signatureDate: YYYY-MM-DD or empty string if the date box is blank. lowestConfidence: your lowest confidence (0-1) across the key fields; 0.6 or less for anything guessed."
+                                    "value": "You read scanned Transfer Authorization forms. Always open and read the attached file first; if you cannot read it, return clientName empty, accountNumber empty and lowestConfidence 0. Never guess. formType: CA56 = 'Transfer Authorization for Non-Registered Investments', CA63 = 'Transfer Authorization for Registered Investments'. accountNumber: the account number at the relinquishing institution (Woodgrove Bank), e.g. WG-4471203. accountType: the registered type ticked on a CA63 (RSP->RRSP, Spousal RSP->Spousal RRSP, RIF->RRIF, LIRA, LIF, TFSA, RESP); a CA56 is Non-registered. transferMethod/currency: the ticked box; 'Not specified' if none is ticked (Cdn $ only = CAD, US $ only = USD). amount: number in CAD. signatureDate: YYYY-MM-DD or empty string if the date box is blank. fieldConfidence: for each field, how sure you are (0-1) of the value you returned, based on how legible it is; 0.6 or less for anything guessed. For a blank or unticked field, score how sure you are that it is blank. Score each field on its own; don't repeat one number for all of them. lowestConfidence: the lowest score in fieldConfidence."
                                   }
                                 ]
                               },
                               "output": {
                                 "$kind": "StructuredAgentOutput",
-                                "schema": "{\"type\": \"object\", \"properties\": {\"formType\": {\"type\": \"string\", \"enum\": [\"CA56\", \"CA63\", \"Unknown\"]}, \"clientName\": {\"type\": \"string\"}, \"sinLast3\": {\"type\": \"string\"}, \"accountNumber\": {\"type\": \"string\"}, \"accountType\": {\"type\": \"string\", \"enum\": [\"TFSA\", \"RRSP\", \"Spousal RRSP\", \"RRIF\", \"LIRA\", \"LIF\", \"RESP\", \"Non-registered\"]}, \"receivingInstitution\": {\"type\": \"string\"}, \"receivingAccountNumber\": {\"type\": \"string\"}, \"transferMethod\": {\"type\": \"string\", \"enum\": [\"All in cash\", \"All in kind\", \"Mixed\", \"Partial\", \"Not specified\"]}, \"currency\": {\"type\": \"string\", \"enum\": [\"CAD\", \"USD\", \"All\", \"Not specified\"]}, \"amount\": {\"type\": \"number\"}, \"signaturePresent\": {\"type\": \"boolean\"}, \"signatureDate\": {\"type\": \"string\"}, \"lowestConfidence\": {\"type\": \"number\"}}, \"required\": [\"formType\", \"clientName\", \"accountNumber\", \"accountType\", \"transferMethod\", \"currency\", \"amount\", \"signaturePresent\", \"signatureDate\", \"lowestConfidence\"]}"
+                                "schema": "{\"type\": \"object\", \"properties\": {\"formType\": {\"type\": \"string\", \"enum\": [\"CA56\", \"CA63\", \"Unknown\"]}, \"clientName\": {\"type\": \"string\"}, \"sinLast3\": {\"type\": \"string\"}, \"accountNumber\": {\"type\": \"string\"}, \"accountType\": {\"type\": \"string\", \"enum\": [\"TFSA\", \"RRSP\", \"Spousal RRSP\", \"RRIF\", \"LIRA\", \"LIF\", \"RESP\", \"Non-registered\"]}, \"receivingInstitution\": {\"type\": \"string\"}, \"receivingAccountNumber\": {\"type\": \"string\"}, \"transferMethod\": {\"type\": \"string\", \"enum\": [\"All in cash\", \"All in kind\", \"Mixed\", \"Partial\", \"Not specified\"]}, \"currency\": {\"type\": \"string\", \"enum\": [\"CAD\", \"USD\", \"All\", \"Not specified\"]}, \"amount\": {\"type\": \"number\"}, \"signaturePresent\": {\"type\": \"boolean\"}, \"signatureDate\": {\"type\": \"string\"}, \"fieldConfidence\": {\"type\": \"object\", \"properties\": {\"clientName\": {\"type\": \"number\"}, \"sinLast3\": {\"type\": \"number\"}, \"accountNumber\": {\"type\": \"number\"}, \"accountType\": {\"type\": \"number\"}, \"receivingInstitution\": {\"type\": \"number\"}, \"receivingAccountNumber\": {\"type\": \"number\"}, \"transferMethod\": {\"type\": \"number\"}, \"currency\": {\"type\": \"number\"}, \"amount\": {\"type\": \"number\"}, \"signaturePresent\": {\"type\": \"number\"}, \"signatureDate\": {\"type\": \"number\"}}, \"required\": [\"clientName\", \"sinLast3\", \"accountNumber\", \"accountType\", \"receivingInstitution\", \"receivingAccountNumber\", \"transferMethod\", \"currency\", \"amount\", \"signaturePresent\", \"signatureDate\"]}, \"lowestConfidence\": {\"type\": \"number\"}}, \"required\": [\"formType\", \"clientName\", \"accountNumber\", \"accountType\", \"transferMethod\", \"currency\", \"amount\", \"signaturePresent\", \"signatureDate\", \"fieldConfidence\", \"lowestConfidence\"]}"
                               }
                             }
                           }

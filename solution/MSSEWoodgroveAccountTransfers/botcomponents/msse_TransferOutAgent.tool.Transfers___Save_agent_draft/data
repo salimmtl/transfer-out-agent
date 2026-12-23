@@ -1,2 +1,30 @@
 kind: WorkflowTool
 workflowId: 0afdabe2-31f4-f111-a5ed-7c1e5240ac7b
+toolInputs:
+  - name: requestId
+    description: requestId returned by 'Transfers - Process transfer request'
+
+  - name: draftType
+    description: RetentionBrief or Outreach
+
+  - name: content
+    description: The retention brief (markdown) or the fix-up email body (plain text)
+
+  - name: outreachRecipient
+    description: "Outreach only: Client or Receiving firm"
+
+  - name: outreachTo
+    description: "Outreach only: recipient email address"
+
+  - name: outreachSubject
+    description: "Outreach only: email subject"
+
+toolOutputs:
+  - name: saved
+
+  - name: recordUrl
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker

@@ -1,14 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26113.148" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.148" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00148">
+<ImportExportXml version="9.2.26121.138" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26121.138" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26121.00138">
   <SolutionManifest>
     <UniqueName>MSSEWoodgroveAccountTransfers</UniqueName>
     <LocalizedNames>
-      <LocalizedName description="MSSE Woodgrove Account Transfers" languagecode="1033" />
+      <LocalizedName description="MSSE Investment Account Transfer Accelerator" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
       <Description description="Woodgrove Bank transfer-out agent with retention: demo built on Copilot Studio (Microsoft Copilot harness), workflows, Dataverse and a model-driven app." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.0</Version>
+    <Version>2.0.0.0</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>MicrosoftSolutionEngineerSA</UniqueName>
@@ -83,6 +83,7 @@
     </Publisher>
     <RootComponents>
       <RootComponent type="1" schemaName="msse_clientaccount" behavior="0" />
+      <RootComponent type="1" schemaName="msse_demoscenario" behavior="0" />
       <RootComponent type="1" schemaName="msse_transferauditlog" behavior="0" />
       <RootComponent type="1" schemaName="msse_transferoutprocess" behavior="0" />
       <RootComponent type="1" schemaName="msse_transferrequest" behavior="0" />
@@ -135,10 +136,40 @@
         <Dependent type="29" displayName="Transfers - Process transfer request" id="{ee1402d8-31f4-f111-a5ed-7c1e5240ac7b}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="Active Connection References" displayName="Active Connection References" parentSchemaName="connectionreference" parentDisplayName="Connection Reference" solution="PowerPlatformConnectionReferences (1.3.14.0)" id="{14a2786d-8a6a-43fa-9e65-3436f8f77880}">
+          <package appName="PowerPlatformConnectionReferences" version="1.12.22.0">PowerPlatformConnectionReferencesAnchor (1.12.22.0)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Environment Variable Definitions" displayName="Active Environment Variable Definitions" parentSchemaName="environmentvariabledefinition" parentDisplayName="Environment Variable Definition" solution="EnvironmentVariables (1.0.2406.4)" id="{2f5b7d2a-7cd6-41c5-85e6-6e1613394380}">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Environment Variable Values" displayName="Active Environment Variable Values" parentSchemaName="environmentvariablevalue" parentDisplayName="Environment Variable Value" solution="EnvironmentVariables (1.0.2406.4)" id="{cd633370-33ba-449d-905f-1dc61ce2fe66}">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="Information" parentDisplayName="Environment Variable Definition" solution="EnvironmentVariables (1.0.2406.4)" id="{03176bcf-70bb-4ec6-b79f-24e297666554}">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="Information" parentDisplayName="Environment Variable Value" solution="EnvironmentVariables (1.0.2406.4)" id="{f574a3ab-1060-43ee-a95f-9aa922b497db}">
+          <package appName="EnvironmentVariables" version="1.0.2406.4">EnvironmentVariablesSolutionAnchor (1.0.2406.4)</package>
+        </Required>
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
           <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
         </Required>
-        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Woodgrove Transfers Hub" />
+        <Dependent type="80" schemaName="msse_WoodgroveTransfersHub" displayName="Investment Account Transfer Hub" />
       </MissingDependency>
       <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
